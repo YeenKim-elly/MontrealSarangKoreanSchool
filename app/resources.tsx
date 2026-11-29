@@ -2,7 +2,7 @@
 
 import {useRef,useState} from "react";
 import {Dices,Landmark,MessagesSquare,ScrollText} from "lucide-react";
-import {SiteLink} from "../lib/site-paths";
+import {ui,type Language} from "../lib/site-language";
 
 const activities = [
  {id:"yutnori", title:"윷놀이", description:"윷을 던지고 말을 움직이는 전통 놀이", href:"/activities/yutnori.html", embed:true, Icon:Dices},
@@ -12,21 +12,39 @@ const activities = [
 ];
 
 type Activity = (typeof activities)[number];
+const translated: Record<"en"|"fr",Record<string,[title:string,description:string]>> = {
+ en: {
+  "yutnori": ["Yutnori", "Throw the sticks and move your pieces in this traditional Korean game"],
+  "admiral-yi": ["Admiral Yi Sun-sin", "Explore the turtle ship and the crane-wing formation"],
+  "hangeul-party": ["Hangul Party", "Celebrate Hangul with a classroom quiz"],
+  "mock-trial": ["A Trial of Feelings", "Take on courtroom roles and consider how each character feels"],
+ },
+ fr: {
+  "yutnori": ["Yutnori", "Lancez les bâtons et déplacez vos pions dans ce jeu traditionnel coréen"],
+  "admiral-yi": ["L’amiral Yi Sun-sin", "Explorez le bateau-tortue et la formation en ailes de grue"],
+  "hangeul-party": ["La fête du hangeul", "Célébrez le hangeul avec un jeu-questionnaire"],
+  "mock-trial": ["Le procès des émotions", "Jouez les rôles d’un procès et explorez les émotions des personnages"],
+ },
+};
 
-export default function Resources({basePath}:{basePath:string}) {
+export default function Resources({basePath,language}:{basePath:string;language:Language}) {
  const [selected,setSelected] = useState<Activity | null>(null);
  const viewerHeading = useRef<HTMLHeadingElement>(null);
+ const copy=ui[language];
+ const activityHref=(href:string)=>href.startsWith("/")?basePath.replace(/\/$/,"")+href:href;
 
  return <section className="section resources-section" aria-labelledby="resources-title">
   <div className="section-head left">
-   <h1 id="resources-title">자료실</h1>
-   <p>놀이와 이야기로 배우는 한글학교 수업 활동을 골라 보세요.</p>
+   <h1 id="resources-title">{copy.resources}</h1>
+   <p>{copy.resourcesIntro} {copy.activityLanguage}</p>
   </div>
   <ul className="resource-grid">
-   {activities.map(activity => {
-    const {id,title,description,href,embed,Icon} = activity;
+   {activities.map(original => {
+    const [title,description]=language==="ko"?[original.title,original.description]:translated[language][original.id];
+    const activity={...original,title,description};
+    const {id,href,embed,Icon} = activity;
     return <li key={id}>
-     <SiteLink href={href} target="_blank" rel="noopener noreferrer"
+     <a href={activityHref(href)} target="_blank" rel="noopener noreferrer"
       className={"resource-card"+(selected?.id===id?" selected":"")}
       aria-current={selected?.id===id?"true":undefined}
       onClick={event => {
@@ -38,18 +56,18 @@ export default function Resources({basePath}:{basePath:string}) {
       <span className="resource-icon"><Icon size={26} aria-hidden="true"/></span>
       <strong>{title}</strong>
       <span className="resource-description">{description}</span>
-      <span className="resource-action">{embed?"활동 열기":"새 탭에서 열기"}</span>
-     </SiteLink>
+      <span className="resource-action">{embed?copy.openActivity:copy.openTab}</span>
+     </a>
     </li>;
    })}
   </ul>
   {selected&&<section className="resource-viewer" aria-labelledby="activity-title">
    <div className="resource-viewer-bar">
     <h2 id="activity-title" tabIndex={-1} ref={viewerHeading}>{selected.title}</h2>
-    <SiteLink href={selected.href} target="_blank" rel="noopener noreferrer">새 탭에서 크게 보기</SiteLink>
+    <a href={activityHref(selected.href)} target="_blank" rel="noopener noreferrer">{copy.openLarge}</a>
    </div>
    <iframe key={selected.id} title={selected.title} allowFullScreen
-    src={selected.href.startsWith("/")?basePath.replace(/\/$/,"")+selected.href:selected.href}/>
+    src={activityHref(selected.href)}/>
   </section>}
  </section>;
 }

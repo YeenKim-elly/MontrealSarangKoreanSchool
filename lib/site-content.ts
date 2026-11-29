@@ -1,5 +1,12 @@
 export type ClassInfo={id:string;name:string;focus:string;description:string;skills:string[];goals?:string;activities?:string};
 export type Teacher={id:string;name:string;role:string;bio:string;photo?:string};
+export function teacherRank(role:string){
+ if(role==="교장")return 0;
+ if(role==="교감")return 1;
+ const numbered=role.match(/^(\d+)반/);
+ if(numbered)return 10+Number(numbered[1]);
+ return role.startsWith("성인반")?90:80;
+}
 export type Program={id:string;name:string;description:string;icon:string};
 export type GalleryPhoto={id:string;src:string;alt:string;caption?:string};
 export type SiteContent={schoolName:string;heroTitle:string;heroText:string;aboutTitle:string;aboutText:string;affiliation:string;location:string;schedule:string;yearStructure:string;classes:ClassInfo[];teachers:Teacher[];programs:Program[];gallery:GalleryPhoto[];contentVersion?:number;pageText?:Record<string,string>};

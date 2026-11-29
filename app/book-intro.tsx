@@ -2,10 +2,12 @@
 
 import {useEffect,useRef,useState} from "react";
 import {SiteImage} from "../lib/site-paths";
+import {ui,type Language} from "../lib/site-language";
 import {ArrowRight} from "lucide-react";
 import {advanceBookClock,BOOK_END,BOOK_HOLD,TURN_DURATION,coverFrame,turnProgress,type BookClock} from "../lib/book-motion";
 
-export default function BookIntro({schoolName,title,onComplete}:{schoolName:string;title:string;onComplete:()=>void}) {
+export default function BookIntro({schoolName,title,language,onComplete}:{schoolName:string;title:string;language:Language;onComplete:()=>void}) {
+ const copy=ui[language];
  const [ready,setReady]=useState(false);
  const root=useRef<HTMLDivElement>(null),cover=useRef<HTMLDivElement>(null),printing=useRef<HTMLDivElement>(null);
  const curl=useRef<SVGSVGElement>(null),fold=useRef<SVGPathElement>(null),light=useRef<SVGLinearGradientElement>(null);
@@ -63,7 +65,7 @@ export default function BookIntro({schoolName,title,onComplete}:{schoolName:stri
     <div className="book-cover-shade"/>
     <div ref={printing} className="book-cover-printing">
      <div className="book-cover-content">
-      <span className="book-edition">MONTRÉAL · KOREAN LANGUAGE SCHOOL</span>
+      <span className="book-edition">{copy.introEdition}</span>
       <span className="book-cover-name">{schoolName}</span>
       <span className="book-cover-caption">{title}</span>
       <span className="book-cover-rule"/>
@@ -80,7 +82,7 @@ export default function BookIntro({schoolName,title,onComplete}:{schoolName:stri
    </defs>
    <path ref={fold} fill="url(#book-curl-light)"/>
   </svg>
-  <h2 id="book-intro-title" className="sr-only">{schoolName} · 책이 열리면 홈페이지가 나타납니다.</h2>
-  <button ref={skip} type="button" className="book-skip" onClick={onComplete}>건너뛰기<ArrowRight size={16}/></button>
+  <h2 id="book-intro-title" className="sr-only">{schoolName} · {copy.introDescription}</h2>
+  <button ref={skip} type="button" className="book-skip" onClick={onComplete}>{copy.skipIntro}<ArrowRight size={16}/></button>
  </div>;
 }

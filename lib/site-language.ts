@@ -1,0 +1,78 @@
+export const languages = {
+ ko: "한국어",
+ en: "English",
+ fr: "Français",
+} as const;
+
+export type Language = keyof typeof languages;
+export const locales = Object.keys(languages) as Language[];
+
+export function languagePath(base: string, language: Language, path: string) {
+ const prefix = base.replace(/\/$/, "") + (language === "ko" ? "" : "/" + language);
+ const clean = path.replace(/^\/+|\/+$/g, "");
+ return prefix + (clean ? "/" + clean : "") + "/";
+}
+
+const ko = {
+ home: "홈", about: "학교 소개", classes: "한글 수업", teachers: "교직원 소개",
+ programs: "방과후 수업", gallery: "학교 사진첩", schedule: "수업·학기 안내", resources: "자료실",
+ language: "언어 선택", skipContent: "본문으로 이동", mainMenu: "주 메뉴", menu: "전체 메뉴 열기",
+ mobileMenu: "모바일 주 메뉴", menuDescription: "학교와 수업 안내", allClasses: "전체 반 보기",
+ affiliation: "소속", location: "장소", morning: "오전 한글 수업", academicYear: "연간 운영",
+ noPhoto: "사진 미등록", photoOf: "사진", introEdition: "몬트리올 · 한글학교", introDescription: "책이 열리면 홈페이지가 나타납니다.",
+ skipIntro: "건너뛰기", replayIntro: "책 열기 다시 보기", heroImage: "초록빛 붓결과 노란 잎사귀가 펼쳐진 책 위로 흐르는 한글 배움의 일러스트",
+ exploreClasses: "우리 반 알아보기", whereWeMeet: "함께 배우는 곳", schoolMission: "소속과 교육 방향",
+ meetTeam: "교장·교감과 선생님 만나기", teamSummary: "교장·교감과 담당 교사", afternoonSummary: "다양한 방과후 수업",
+ registration: "오전 한글반 신청", registrationHelp: "Google 신청서를 작성해 주세요.", registerNow: "지금 신청하기",
+ adultBadge: "성인", courseDetails: "학습 내용 자세히 보기", otherClasses: "다른 반 보기",
+ skills: "핵심 학습 내용", goals: "이런 힘을 기릅니다", examples: "학습 활동 예시",
+ leadership: "교장·교감", instructors: "담당 선생님", teachersPending: "담당 선생님 소개는 준비 중입니다.",
+ galleryPending: "사진을 준비하고 있습니다", gallerySoon: "사랑한글학교의 즐거운 배움 순간을 곧 소개하겠습니다.",
+ classesSummary: "0–4반과 성인반 학습 안내", programsSummary: "학기별 프로그램 살펴보기",
+ resourcesIntro: "놀이와 이야기로 배우는 한글학교 수업 활동을 골라 보세요.",
+ openActivity: "활동 열기", openTab: "새 탭에서 열기", openLarge: "새 탭에서 크게 보기", activityLanguage: "",
+};
+
+export const ui: Record<Language, typeof ko> = {
+ ko,
+ en: {
+  home: "Home", about: "About", classes: "Korean classes", teachers: "Our team",
+  programs: "After-school", gallery: "Photo gallery", schedule: "Schedule", resources: "Resources",
+  language: "Choose a language", skipContent: "Skip to content", mainMenu: "Main menu", menu: "Open menu",
+  mobileMenu: "Mobile menu", menuDescription: "School and class information", allClasses: "View all classes",
+  affiliation: "Affiliation", location: "Location", morning: "Morning Korean classes", academicYear: "School year",
+  noPhoto: "No portrait available", photoOf: "Portrait", introEdition: "MONTRÉAL · KOREAN LANGUAGE SCHOOL",
+  introDescription: "The home page appears when the book opens.", skipIntro: "Skip", replayIntro: "Replay the book opening",
+  heroImage: "An open book with green brushstrokes, yellow leaves and Korean lettering",
+  exploreClasses: "Explore our classes", whereWeMeet: "Where we meet", schoolMission: "Our church and approach to learning",
+  meetTeam: "Meet our school team", teamSummary: "School leadership and teachers", afternoonSummary: "Activities for a range of interests",
+  registration: "Register for morning Korean classes", registrationHelp: "Please complete the Google Form.", registerNow: "Register now",
+  adultBadge: "Adults", courseDetails: "View class details", otherClasses: "Browse other classes",
+  skills: "Core skills", goals: "Learning goals", examples: "Sample activities", leadership: "School leadership",
+  instructors: "Classroom teachers", teachersPending: "Teacher profiles are coming soon.",
+  galleryPending: "Photos are coming soon", gallerySoon: "We’ll share moments from Sarang Korean School here.",
+  classesSummary: "Levels 0–4 and adult classes", programsSummary: "Explore the programs offered each term",
+  resourcesIntro: "Choose an activity to learn through games and stories.",
+  openActivity: "Open activity", openTab: "Open in a new tab", openLarge: "Open full size in a new tab", activityLanguage: "Activities are in Korean.",
+ },
+ fr: {
+  home: "Accueil", about: "À propos", classes: "Cours de coréen", teachers: "Notre équipe",
+  programs: "Activités parascolaires", gallery: "Galerie photo", schedule: "Horaire", resources: "Ressources",
+  language: "Choisir la langue", skipContent: "Aller au contenu", mainMenu: "Menu principal", menu: "Ouvrir le menu",
+  mobileMenu: "Menu mobile", menuDescription: "Renseignements sur l’école et les cours", allClasses: "Voir tous les cours",
+  affiliation: "Affiliation", location: "Lieu", morning: "Cours de coréen du matin", academicYear: "Année scolaire",
+  noPhoto: "Aucun portrait disponible", photoOf: "Portrait", introEdition: "MONTRÉAL · ÉCOLE DE CORÉEN",
+  introDescription: "La page d’accueil apparaît à l’ouverture du livre.", skipIntro: "Passer", replayIntro: "Rejouer l’ouverture du livre",
+  heroImage: "Un livre ouvert avec des coups de pinceau verts, des feuilles jaunes et des caractères coréens",
+  exploreClasses: "Découvrir nos cours", whereWeMeet: "Lieu des cours", schoolMission: "Notre église et notre approche pédagogique",
+  meetTeam: "Rencontrer l’équipe de l’école", teamSummary: "La direction et le personnel enseignant", afternoonSummary: "Des activités pour divers intérêts",
+  registration: "Inscription aux cours de coréen du matin", registrationHelp: "Veuillez remplir le formulaire Google.", registerNow: "S’inscrire",
+  adultBadge: "Adultes", courseDetails: "Voir le détail du cours", otherClasses: "Voir les autres cours",
+  skills: "Compétences essentielles", goals: "Objectifs d’apprentissage", examples: "Exemples d’activités", leadership: "Direction de l’école",
+  instructors: "Personnel enseignant", teachersPending: "Les portraits du personnel enseignant seront bientôt disponibles.",
+  galleryPending: "Les photos seront bientôt disponibles", gallerySoon: "Nous partagerons ici des moments vécus à l’École de coréen Sarang.",
+  classesSummary: "Niveaux 0 à 4 et cours pour adultes", programsSummary: "Découvrir les activités offertes chaque session",
+  resourcesIntro: "Choisissez une activité pour apprendre en jouant ou en découvrant des histoires.",
+  openActivity: "Ouvrir l’activité", openTab: "Ouvrir dans un nouvel onglet", openLarge: "Agrandir dans un nouvel onglet", activityLanguage: "Les activités sont en coréen.",
+ },
+};
