@@ -5,8 +5,9 @@ import {DropdownMenu,DropdownMenuTrigger,DropdownMenuContent,DropdownMenuItem} f
 import {Sheet,SheetTrigger,SheetContent,SheetHeader,SheetTitle,SheetDescription} from "@/components/ui/sheet";
 import {SitePaths,SiteLink,SiteImage} from "../lib/site-paths";
 import BookIntro from "./book-intro";
+import Resources from "./resources";
 import type {ClassInfo,Program,SiteContent,Teacher} from "../lib/site-content";
-export type SitePage="home"|"classes"|"class-detail"|"teachers"|"programs"|"about"|"schedule"|"gallery";
+export type SitePage="home"|"classes"|"class-detail"|"teachers"|"programs"|"about"|"schedule"|"gallery"|"resources";
 const clone=<T,>(v:T):T=>JSON.parse(JSON.stringify(v));
 const classUrl=(id:string)=>"/classes/"+encodeURIComponent(id);
 function Field({label,value,onChange,multiline=false}:{label:string;value:string;onChange:(v:string)=>void;multiline?:boolean}){
@@ -122,15 +123,17 @@ export default function SiteClient({initialContent,page="home",classId,staticMod
      <MenuLink href="/programs">방과후 수업 안내</MenuLink>
      {current.programs.map(p=><MenuLink key={p.id} href={"/programs#program-"+encodeURIComponent(p.id)}>{p.name}</MenuLink>)}
     </Menu>
+    <SiteLink href="/resources" className={"home-link"+(page==="resources"?" selected":"")} aria-current={page==="resources"?"page":undefined}>자료실</SiteLink>
    </nav>
    <div className="header-actions">
    {!staticMode&&(admin?<button className="admin-pill active" aria-label="운영자 종료" disabled={saving||uploading} onClick={logout}><LogOut size={15}/><span>운영자 종료</span></button>:<button className="admin-pill" aria-label="운영자 모드 열기" onClick={()=>{setMessage("");setShowLogin(true)}}><LockKeyhole size={15}/><span>운영자</span></button>)}
-   <Sheet><SheetTrigger asChild><button type="button" className="mobile-menu-button" aria-label="전체 메뉴 열기"><MenuIcon size={23}/></button></SheetTrigger><SheetContent className="mobile-navigation" side="right"><SheetHeader><SheetTitle>{current.schoolName}</SheetTitle><SheetDescription>학교와 수업 안내</SheetDescription></SheetHeader><nav className="mobile-links" aria-label="모바일 주 메뉴"><SiteLink href="/">홈</SiteLink><div><span>학교 소개</span><SiteLink href="/about">학교 이야기</SiteLink><SiteLink href="/teachers">교장·교감과 선생님</SiteLink><SiteLink href="/gallery">학교 사진첩</SiteLink><SiteLink href="/schedule">수업·학기 안내</SiteLink></div><div><span>오전 한글 수업</span><SiteLink href="/classes">전체 반 보기</SiteLink>{current.classes.map(c=><SiteLink key={c.id} href={classUrl(c.id)}>{c.name}<small>{c.focus}</small></SiteLink>)}</div><div><span>오후 방과후 수업</span><SiteLink href="/programs">프로그램 알아보기</SiteLink></div></nav></SheetContent></Sheet>
+   <Sheet><SheetTrigger asChild><button type="button" className="mobile-menu-button" aria-label="전체 메뉴 열기"><MenuIcon size={23}/></button></SheetTrigger><SheetContent className="mobile-navigation" side="right"><SheetHeader><SheetTitle>{current.schoolName}</SheetTitle><SheetDescription>학교와 수업 안내</SheetDescription></SheetHeader><nav className="mobile-links" aria-label="모바일 주 메뉴"><SiteLink href="/">홈</SiteLink><div><span>학교 소개</span><SiteLink href="/about">학교 이야기</SiteLink><SiteLink href="/teachers">교장·교감과 선생님</SiteLink><SiteLink href="/gallery">학교 사진첩</SiteLink><SiteLink href="/schedule">수업·학기 안내</SiteLink></div><div><span>오전 한글 수업</span><SiteLink href="/classes">전체 반 보기</SiteLink>{current.classes.map(c=><SiteLink key={c.id} href={classUrl(c.id)}>{c.name}<small>{c.focus}</small></SiteLink>)}</div><div><span>오후 방과후 수업</span><SiteLink href="/programs">프로그램 알아보기</SiteLink></div><SiteLink href="/resources" aria-current={page==="resources"?"page":undefined}>자료실</SiteLink></nav></SheetContent></Sheet>
    </div>
   </header>
   {admin&&<div className="editbar"><span>{dirty?"저장하지 않은 변경사항이 있습니다.":"운영자 모드 · 이 페이지의 내용을 수정할 수 있습니다."}</span><span className="edit-actions"><em role="status">{message}</em><button className="secondary" disabled={saving||uploading} onClick={()=>{setDraft(clone(content));setMessage("")}}>되돌리기</button><button onClick={save} disabled={saving||uploading}><Save size={16}/>{saving?"저장 중…":uploading?"사진 업로드 중…":"모두 저장"}</button></span></div>}
   <div id="page-content" tabIndex={-1} className={"page-body page-"+page}>
-   {page!=="home"&&<div className="breadcrumb"><SiteLink href="/">홈</SiteLink><span>/</span>{page==="class-detail"?<><SiteLink href="/classes">오전 한글반</SiteLink><span>/</span><span>{detail?.name}</span></>:<span>{{classes:"오전 한글반",teachers:"교직원 소개",programs:"오후 프로그램",about:"학교 소개",schedule:"수업·학기 안내",gallery:"학교 사진첩"}[page]}</span>}</div>}
+   {page!=="home"&&<div className="breadcrumb"><SiteLink href="/">홈</SiteLink><span>/</span>{page==="class-detail"?<><SiteLink href="/classes">오전 한글반</SiteLink><span>/</span><span>{detail?.name}</span></>:<span>{{classes:"오전 한글반",teachers:"교직원 소개",programs:"오후 프로그램",about:"학교 소개",schedule:"수업·학기 안내",gallery:"학교 사진첩",resources:"자료실"}[page]}</span>}</div>}
+   {page==="resources"&&<Resources basePath={basePath}/>}
    {page==="home"&&<>
     <section className="hero home-hero">
      <div className="hero-copy"><span className="eyebrow">사랑한글학교 <span aria-hidden="true"> / </span> MONTRÉAL</span>
