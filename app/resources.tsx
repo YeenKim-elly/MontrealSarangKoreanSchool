@@ -5,7 +5,7 @@ import {Dices,Landmark,MessagesSquare,ScrollText} from "lucide-react";
 import {SiteLink} from "../lib/site-paths";
 
 const activities = [
- {id:"yutnori", title:"윷놀이", description:"윷을 던지고 말을 움직이는 전통 놀이", href:"https://sites.google.com/view/yutnoridomo/full-page-embed", embed:false, Icon:Dices},
+ {id:"yutnori", title:"윷놀이", description:"윷을 던지고 말을 움직이는 전통 놀이", href:"/activities/yutnori.html", embed:true, Icon:Dices},
  {id:"admiral-yi", title:"이순신 장군", description:"거북선과 학익진을 살펴보는 역사 체험", href:"https://yeenkim-elly.github.io/AdmiralYi/", embed:true, Icon:ScrollText},
  {id:"hangeul-party", title:"한글파티", description:"퀴즈로 함께 즐기는 한글 대잔치", href:"https://hangeulparty.netlify.app/", embed:true, Icon:MessagesSquare},
  {id:"mock-trial", title:"마음재판", description:"인물의 마음을 살펴보는 역할극 모의재판", href:"/activities/mock-trial.html", embed:true, Icon:Landmark},

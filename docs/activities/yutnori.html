@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>한글날 특집! 킹받는 훈민정음 윷놀이 대첩</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      letter-spacing: -0.02em;
+    }
+    /* 가독성 최우선: 굵고 또렷한 모던 헤드라인 폰트 */
+    .font-cute {
+      font-family: 'Pretendard', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    /* 세련된 모던 도트 & 그리드 스튜디오 배경 */
+    .bg-hangul-pop {
+      background-color: #f1f5f9;
+      background-image: 
+        radial-gradient(#cbd5e1 1.5px, transparent 1.5px),
+        linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 32px 32px, 64px 64px, 64px 64px;
+    }
+
+    /* 윷판 비주얼: 모던 클린 네오 브루탈리즘 보드 */
+    .pop-board {
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+      box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.12), 0 0 0 4px #0f172a;
+    }
+
+    /* 점핑 없이 제자리에 또렷하게 자리잡는 하이라이트 가이드 */
+    .movable-target {
+      cursor: pointer;
+    }
+    .movable-target circle {
+      transition: stroke-width 0.2s ease, opacity 0.2s ease;
+    }
+    .movable-target:hover circle {
+      stroke-width: 8;
+      opacity: 1;
+    }
+
+    /* 윷가락 3D 애니메이션 */
+    @keyframes yut-spin {
+      0% { transform: translateY(0) rotate(0deg); }
+      30% { transform: translateY(-80px) rotate(200deg); }
+      60% { transform: translateY(-40px) rotate(420deg); }
+      85% { transform: translateY(6px) rotate(640deg); }
+      100% { transform: translateY(0) rotate(720deg); }
+    }
+    .is-tossing {
+      animation: yut-spin 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    /* 팝업 펀치 효과 */
+    @keyframes pop-punch {
+      0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+      50% { transform: scale(1.15) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-punch {
+      animation: pop-punch 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    /* 토큰 부드러운 반응 */
+    .token-piece {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .token-piece:hover {
+      transform: scale(1.15);
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
+    }
+
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #64748b;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-hangul-pop min-h-screen text-slate-900 flex flex-col justify-between overflow-x-hidden">
+
+  <!-- 👑 시작 메뉴 (인트로 오버레이 화면) -->
+  <div id="start-screen" class="fixed inset-0 z-50 bg-hangul-pop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border-4 border-slate-900 rounded-3xl max-w-2xl w-full p-8 sm:p-12 text-center shadow-[0_16px_0_#0f172a] animate-punch my-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-800 font-black text-sm sm:text-base mb-5 border-2 border-indigo-300">
+        <span>👑</span>
+        <span>세종 28년 한글날 특별 에디션</span>
+      </div>
+      
+      <h1 class="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-tight mb-4">
+        세종대왕의<br><span class="text-indigo-600">킹받는 윷놀이 대첩</span>
+      </h1>
+      
+      <p class="text-base sm:text-xl text-slate-600 font-bold mb-8 leading-relaxed bg-slate-50 py-4 px-5 rounded-2xl border-2 border-slate-200">
+        "나랏말싸미 윷가락에 달아 말판과 서로 사맛디 아니할쎄"
+      </p>
+
+      <!-- 훈민정음 4글자 데코 배지 -->
+      <div class="grid grid-cols-4 gap-3 max-w-md mx-auto mb-8">
+        <div class="bg-blue-600 text-white font-black text-2xl sm:text-3xl py-4 rounded-2xl border-3 border-slate-900 shadow-[0_5px_0_#0f172a]">훈</div>
+        <div class="bg-indigo-600 text-white font-black text-2xl sm:text-3xl py-4 rounded-2xl border-3 border-slate-900 shadow-[0_5px_0_#0f172a]">민</div>
+        <div class="bg-purple-600 text-white font-black text-2xl sm:text-3xl py-4 rounded-2xl border-3 border-slate-900 shadow-[0_5px_0_#0f172a]">정</div>
+        <div class="bg-rose-600 text-white font-black text-2xl sm:text-3xl py-4 rounded-2xl border-3 border-slate-900 shadow-[0_5px_0_#0f172a]">음</div>
+      </div>
+
+      <!-- 대전 모드 선택 -->
+      <div class="max-w-md mx-auto mb-8">
+        <div class="text-sm sm:text-base font-black text-slate-700 mb-3">⚔️ 플레이 모드를 선택하시게</div>
+        <div class="grid grid-cols-2 gap-4">
+          <button id="start-mode-ai" type="button" class="py-4 px-4 rounded-2xl font-black text-base sm:text-lg border-3 border-slate-900 bg-indigo-600 text-white shadow-[0_5px_0_#0f172a] transition cursor-pointer flex flex-col items-center gap-1">
+            <span class="text-2xl">🤖</span>
+            <span>집현전 AI 대전</span>
+          </button>
+          <button id="start-mode-pvp" type="button" class="py-4 px-4 rounded-2xl font-black text-base sm:text-lg border-3 border-slate-900 bg-white text-slate-800 hover:bg-slate-100 shadow-[0_5px_0_#0f172a] transition cursor-pointer flex flex-col items-center gap-1">
+            <span class="text-2xl">👥</span>
+            <span>2인 로컬 대전</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 핵심 규칙 요약 -->
+      <div class="text-left bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 mb-8 text-sm sm:text-base font-bold text-slate-700 space-y-1.5">
+        <div>💡 <strong>맞춤법 찬스권 (팀당 3회):</strong> 정답 시 <span class="text-indigo-700 font-black">[훈·민·정·음] 4장</span>의 병맛 찬스카드 중 1장 뽑기!</div>
+        <div>⚡ <strong>윷판 위 황금 찬스 칸 (2곳):</strong> 북2·남2 <span class="text-amber-700 font-black">[⚡찬스]</span> 칸에 도착하면 횟수 차감 없이 즉시 찬스 뽑기 발동!</div>
+      </div>
+
+      <button id="btn-start-game" type="button" class="w-full py-5 bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-black text-2xl sm:text-3xl rounded-2xl shadow-[0_8px_0_#881337] border-3 border-slate-900 transition flex items-center justify-center gap-3 cursor-pointer">
+        <span>🚀</span>
+        <span>훈민정음 대첩 시작하기!</span>
+      </button>
+    </div>
+  </div>
+
+  <header class="bg-slate-900 text-white px-6 py-4 shadow-xl border-b-4 border-indigo-500">
+    <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-4">
+      <div class="flex items-center space-x-3.5">
+        <span class="text-4xl">👑</span>
+        <div>
+          <div class="flex items-center gap-3">
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+              세종대왕의 킹받는 윷놀이
+            </h1>
+            <span class="text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-indigo-500 text-white shadow-sm">한글날 에디션</span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-300 font-medium mt-0.5 hidden sm:block">"나랏말싸미 윷가락에 달아 말판과 서로 사맛디 아니할쎄"</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <button id="btn-quiz-chance" class="px-4 py-2.5 text-sm sm:text-base bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold rounded-2xl shadow-md border-2 border-indigo-400 transition active:scale-95 flex items-center gap-2 cursor-pointer">
+          <span>💡</span>
+          <span id="btn-quiz-chance-text">맞춤법 찬스 (3/3)</span>
+        </button>
+        <button id="btn-sound" class="px-4 py-2.5 text-sm sm:text-base bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold rounded-2xl border-2 border-slate-600 shadow-sm transition cursor-pointer flex items-center gap-1.5">
+          <span id="sound-icon">🔊</span>
+          <span class="hidden sm:inline" id="sound-text">소리 켬</span>
+        </button>
+        <button id="btn-restart" class="px-4 py-2.5 text-sm sm:text-base bg-rose-600 hover:bg-rose-500 text-white font-extrabold rounded-2xl shadow-md border-2 border-rose-400 transition active:scale-95 cursor-pointer">
+          새 판 짜기
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex-1 flex flex-col lg:flex-row gap-8 items-stretch justify-center">
+    
+    <!-- 좌측: 대시보드 및 고화질 윷판 -->
+    <div class="flex-1 flex flex-col items-center justify-center">
+      
+      <!-- 점수 및 턴 안내 전광판 -->
+      <div class="w-full max-w-[700px] mb-5 flex items-center justify-between bg-white border-4 border-slate-900 rounded-3xl p-4 sm:p-5 shadow-[0_8px_0_#0f172a]">
+        
+        <!-- 청팀 (1P) 세종 힙스터즈 -->
+        <div id="p1-card" class="flex items-center space-x-3.5 px-4 py-3 rounded-2xl transition duration-200 bg-blue-50 border-3 border-blue-600 shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center text-white text-3xl font-black shadow-md">
+            ㄱ
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-lg sm:text-xl text-slate-900 font-black">훈민 청팀</span>
+              <span id="p1-turn-badge" class="text-xs sm:text-sm bg-blue-600 text-white font-extrabold px-2.5 py-0.5 rounded-full">내 차례</span>
+            </div>
+            <div class="text-sm sm:text-base text-slate-600 font-bold flex items-center gap-2 mt-0.5">
+              <span>완주: <strong id="p1-score" class="font-black text-blue-600 text-xl sm:text-2xl">0</strong><span class="text-slate-400">/4</span></span>
+              <span class="text-xs sm:text-sm bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-lg font-extrabold">💡찬스 <span id="p1-chance-left">3</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 중앙 VS 배지 -->
+        <div class="flex flex-col items-center px-2">
+          <span class="text-sm sm:text-base font-black text-white bg-slate-900 px-3.5 py-1 rounded-full tracking-wider">VS</span>
+          <div id="match-mode-display" class="text-xs sm:text-sm font-extrabold mt-1.5 text-slate-500">
+            인공지능 대전
+          </div>
+        </div>
+
+        <!-- 홍팀 (2P/AI) 집현전 학자들 -->
+        <div id="p2-card" class="flex items-center space-x-3.5 px-4 py-3 rounded-2xl transition duration-200 opacity-50 bg-rose-50 border-2 border-rose-200">
+          <div class="text-right">
+            <div class="flex items-center justify-end gap-2">
+              <span id="p2-turn-badge" class="hidden text-xs sm:text-sm bg-rose-600 text-white font-extrabold px-2.5 py-0.5 rounded-full">내 차례</span>
+              <span id="p2-name" class="text-lg sm:text-xl text-slate-900 font-black">정음 홍팀(AI)</span>
+            </div>
+            <div class="text-sm sm:text-base text-slate-600 font-bold flex items-center justify-end gap-2 mt-0.5">
+              <span class="text-xs sm:text-sm bg-rose-100 text-rose-800 px-2 py-0.5 rounded-lg font-extrabold">💡찬스 <span id="p2-chance-left">3</span></span>
+              <span>완주: <strong id="p2-score" class="font-black text-rose-600 text-xl sm:text-2xl">0</strong><span class="text-slate-400">/4</span></span>
+            </div>
+          </div>
+          <div class="w-14 h-14 rounded-2xl bg-rose-600 flex items-center justify-center text-white text-3xl font-black shadow-md">
+            ㅎ
+          </div>
+        </div>
+      </div>
+
+      <div class="relative w-full max-w-[700px] aspect-square pop-board rounded-3xl p-3 sm:p-6 overflow-hidden">
+        
+        <!-- 세련된 워터마크 배경 -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03]">
+          <span class="text-[140px] font-black text-slate-900 select-none tracking-tighter">훈민정음</span>
+        </div>
+        <div class="absolute top-4 left-6 text-slate-300 font-black text-2xl select-none tracking-widest">ㄱ ㄴ ㄷ ㄹ</div>
+        <div class="absolute bottom-4 right-6 text-slate-300 font-black text-2xl select-none tracking-widest">ㅁ ㅂ ㅅ ㅇ</div>
+
+        <!-- SVG 메인 보드 -->
+        <svg id="yut-board-svg" class="w-full h-full" viewBox="0 0 1000 1000">
+          <defs>
+            <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.16"/>
+            </filter>
+            <radialGradient id="center-pop" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#818cf8"/>
+              <stop offset="100%" stop-color="#4f46e5"/>
+            </radialGradient>
+          </defs>
+
+          <!-- 보드 연결선: 깔끔한 모던 슬레이트 라인 -->
+          <g id="board-lines" stroke="#cbd5e1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="120" y="120" width="760" height="760" fill="none" rx="30" stroke="#94a3b8" stroke-width="14"/>
+            <line x1="880" y1="120" x2="120" y2="880" stroke="#cbd5e1" stroke-width="12" stroke-dasharray="18 10"/>
+            <line x1="120" y1="120" x2="880" y2="880" stroke="#cbd5e1" stroke-width="12" stroke-dasharray="18 10"/>
+          </g>
+
+          <!-- 출발 안내 라벨 -->
+          <g>
+            <rect x="765" y="925" width="215" height="52" rx="16" fill="#0f172a" />
+            <text x="872" y="959" font-size="26" font-family="'Pretendard', sans-serif" font-weight="900" fill="#ffffff" text-anchor="middle">🏁 출발 / 조퇴</text>
+          </g>
+
+          <!-- 1. 거점 노드 레이어 -->
+          <g id="nodes-layer"></g>
+
+          <!-- 2. 제자리에 안정적으로 머무는 이동 가능 타겟 레이어 -->
+          <g id="highlights-layer"></g>
+
+          <!-- 3. 말(토큰) 레이어 -->
+          <g id="pieces-layer"></g>
+        </svg>
+
+        <!-- 병맛 텍스트 펀치 오버레이 (잡기 / 업기 / 골인 전용) -->
+        <div id="effect-overlay" class="absolute inset-0 pointer-events-none flex items-center justify-center hidden z-30 p-4">
+          <div id="effect-banner" class="animate-punch bg-slate-900 text-white border-4 border-indigo-400 px-8 py-6 rounded-3xl shadow-2xl font-black text-2xl sm:text-4xl text-center">
+            메시지
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 말 대기실 -->
+      <div class="w-full max-w-[700px] mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- 청팀 대기실 -->
+        <div class="bg-white border-3 border-slate-900 rounded-2xl p-4 flex items-center justify-between shadow-[0_5px_0_#0f172a]">
+          <div class="text-base sm:text-lg text-slate-900 font-black">
+            청팀 대기실 (<span id="p1-wait-count" class="text-blue-600">4</span>)
+          </div>
+          <div id="p1-waiting-tokens" class="flex space-x-2"></div>
+        </div>
+        <!-- 홍팀 대기실 -->
+        <div class="bg-white border-3 border-slate-900 rounded-2xl p-4 flex items-center justify-between shadow-[0_5px_0_#0f172a]">
+          <div class="text-base sm:text-lg text-slate-900 font-black">
+            홍팀 대기실 (<span id="p2-wait-count" class="text-rose-600">4</span>)
+          </div>
+          <div id="p2-waiting-tokens" class="flex space-x-2"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 우측: 윷 던지기 스테이지 & 보유 패 & 로그 -->
+    <div class="w-full lg:w-[440px] flex flex-col gap-5">
+      
+      <!-- 윷 던지는 스테이지 -->
+      <div class="bg-white border-4 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-[0_8px_0_#0f172a] flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-lg sm:text-xl text-slate-900 flex items-center gap-2 font-black">
+            <span>🎲</span> 훈민정음 윷 스테이지
+          </span>
+          <span id="toss-indicator" class="text-sm font-extrabold px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border-2 border-emerald-400">
+            던질 차례!
+          </span>
+        </div>
+
+        <!-- 윷가락 4개 표시 영역 -->
+        <div id="yut-sticks-stage" class="bg-slate-100 rounded-2xl p-4 border-2 border-slate-300 shadow-inner flex justify-around items-center h-48 relative">
+          
+          <!-- 윷 1 (빽도 전용) -->
+          <div id="stick-0" class="yut-stick w-16 h-40 rounded-2xl bg-white border-3 border-slate-800 flex flex-col items-center justify-center shadow-md select-none">
+            <div class="text-3xl font-black text-rose-600">X</div>
+            <div class="text-sm font-black text-rose-600 mt-1">빽도</div>
+            <div class="text-lg mt-1">👅</div>
+          </div>
+
+          <!-- 윷 2 -->
+          <div id="stick-1" class="yut-stick w-16 h-40 rounded-2xl bg-white border-3 border-slate-800 flex flex-col items-center justify-center shadow-md select-none">
+            <div class="text-2xl font-black text-slate-800">ㅇ</div>
+            <div class="text-sm font-bold text-indigo-600 my-1">^‿^</div>
+            <div class="text-2xl font-black text-slate-800">ㅇ</div>
+          </div>
+
+          <!-- 윷 3 -->
+          <div id="stick-2" class="yut-stick w-16 h-40 rounded-2xl bg-white border-3 border-slate-800 flex flex-col items-center justify-center shadow-md select-none">
+            <div class="text-2xl font-black text-slate-800">ㅅ</div>
+            <div class="text-sm font-bold text-indigo-600 my-1">^‿^</div>
+            <div class="text-2xl font-black text-slate-800">ㅅ</div>
+          </div>
+
+          <!-- 윷 4 -->
+          <div id="stick-3" class="yut-stick w-16 h-40 rounded-2xl bg-white border-3 border-slate-800 flex flex-col items-center justify-center shadow-md select-none">
+            <div class="text-2xl font-black text-slate-800">ㅎ</div>
+            <div class="text-sm font-bold text-indigo-600 my-1">^‿^</div>
+            <div class="text-2xl font-black text-slate-800">ㅎ</div>
+          </div>
+
+        </div>
+
+        <!-- 결과 알림 및 음성 재청취 버튼 -->
+        <div class="mt-4 mb-2 text-center min-h-[54px] flex items-center justify-between gap-2 bg-slate-50 px-4 py-3 rounded-2xl border-2 border-slate-200">
+          <div id="toss-result-text" class="text-lg sm:text-xl font-black text-slate-900 flex-1 text-left">
+            어서 윷을 냅다 던져보시게!
+          </div>
+          <button id="btn-speak-cue" type="button" title="안내 음성 다시 듣기" class="px-3.5 py-2 text-sm bg-slate-900 hover:bg-slate-700 active:scale-95 text-white font-extrabold rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer shrink-0">
+            <span>🔊</span>
+            <span>음성</span>
+          </button>
+        </div>
+
+        <!-- 던지기 버튼 -->
+        <button id="btn-toss" class="mt-2 w-full py-4 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-black text-xl sm:text-2xl rounded-2xl shadow-[0_6px_0_#312e81] border-2 border-indigo-900 transition flex items-center justify-center gap-2.5 cursor-pointer">
+          <span>🚀</span>
+          <span id="btn-toss-label">윷 냅다 던지기!</span>
+        </button>
+      </div>
+
+      <!-- 나온 패 보관함 -->
+      <div class="bg-white border-4 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-[0_8px_0_#0f172a] flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-base sm:text-lg text-slate-900 flex items-center gap-1.5 font-black">
+            <span>🎁</span> 획득한 윷 패 <span class="text-xs sm:text-sm font-bold text-slate-500">(먼저 쓸 패 클릭)</span>
+          </span>
+          <span id="queue-count" class="text-sm sm:text-base font-extrabold text-indigo-600">0개 대기</span>
+        </div>
+
+        <div id="pending-moves-list" class="flex flex-wrap gap-2.5 min-h-[60px] items-center p-3 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-300">
+          <span class="text-sm sm:text-base text-slate-400 font-bold px-2">윷을 던지면 이곳에 패가 모입니다!</span>
+        </div>
+
+        <div class="mt-3 text-sm text-slate-700 bg-indigo-50 border border-indigo-200 p-3 rounded-xl font-bold">
+          💡 <strong class="text-indigo-900">팁:</strong> 윷이나 모가 나오거나 상대를 잡으면 윷을 또 던집니다!
+        </div>
+      </div>
+
+      <!-- 게임 모드 & 꿀잼 로그 -->
+      <div class="bg-white border-4 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-[0_8px_0_#0f172a] flex-1 flex flex-col">
+        <div class="flex items-center justify-between border-b-2 border-slate-200 pb-3 mb-3">
+          <span class="text-base sm:text-lg text-slate-900 font-black">📜 세종대왕 실록 실시간 중계</span>
+          <label class="text-sm sm:text-base text-slate-800 font-extrabold cursor-pointer flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl hover:bg-slate-200 transition">
+            <input type="checkbox" id="mode-checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-0">
+            <span>2인 로컬 대전</span>
+          </label>
+        </div>
+
+        <!-- 로그 창 -->
+        <div id="game-logs" class="flex-1 max-h-44 overflow-y-auto space-y-2 text-sm sm:text-base text-slate-700 pr-1 font-medium leading-relaxed">
+          <div class="text-indigo-700 font-extrabold">✨ 세종 28년, 신명나는 훈민정음 판세가 시작되었도다!</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- 한글 맞춤법 퀴즈 모달 -->
+  <div id="quiz-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white border-4 border-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 text-center shadow-[0_12px_0_#0f172a] transform scale-100 animate-punch relative">
+      <button id="btn-quiz-close" type="button" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-lg flex items-center justify-center cursor-pointer">✕</button>
+      
+      <!-- 1단계: 문제 풀이 뷰 -->
+      <div id="quiz-step-question">
+        <div class="text-5xl mb-2">✍️ 📜</div>
+        <span id="quiz-tag" class="inline-block text-sm font-extrabold px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-300">
+          세종대왕의 불시 맞춤법 검문!
+        </span>
+        <h3 id="quiz-title" class="text-2xl sm:text-3xl font-black text-slate-900 mt-3 mb-2">
+          올바른 맞춤법을 고르시오!
+        </h3>
+        <p id="quiz-desc" class="text-sm sm:text-base text-slate-600 mb-5 font-bold">
+          맞히면 킹받는 병맛 찬스카드 뽑기! 틀리면 눈물의 패널티!
+        </p>
+
+        <div class="bg-slate-100 p-6 rounded-2xl border-2 border-slate-300 mb-6">
+          <p id="quiz-question" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+            다음 중 알맞은 표현은?
+          </p>
+        </div>
+
+        <div id="quiz-options" class="grid grid-cols-2 gap-4 mb-3"></div>
+        <p class="text-xs sm:text-sm text-slate-400 font-bold mt-3">한글날에는 올바른 맞춤법을 씁시다 🇰🇷</p>
+      </div>
+
+      <!-- 2단계: 정답/오답 판정 및 해설 뷰 -->
+      <div id="quiz-step-result" class="hidden">
+        <div id="quiz-res-emoji" class="text-6xl mb-3 animate-bounce">⭕</div>
+        <h3 id="quiz-res-title" class="text-2xl sm:text-3xl font-black text-emerald-700 mb-3">정답이오! 어진 백성이로다!</h3>
+        <div id="quiz-res-box" class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-5 mb-6 text-base sm:text-lg font-bold text-slate-800 leading-relaxed">
+          해설 메시지
+        </div>
+        <button id="btn-quiz-next" type="button" class="w-full py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xl rounded-2xl shadow-[0_6px_0_#312e81] transition active:scale-95 cursor-pointer">
+          🎁 훈민정음 4대 찬스카드 뽑으러 가기!
+        </button>
+      </div>
+
+      <!-- 3단계: 훈·민·정·음 병맛 찬스카드 4장 뽑기 뷰 -->
+      <div id="quiz-step-cards" class="hidden">
+        <div class="text-4xl mb-2">🃏 ✨ 🃏</div>
+        <span class="inline-block text-sm font-extrabold px-4 py-1 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-300">
+          집현전 비밀 금고 개방! (훈·민·정·음 완성)
+        </span>
+        <h3 class="text-2xl sm:text-3xl font-black text-slate-900 mt-3 mb-2">
+          훈·민·정·음 4장 중 운명의 카드를 고르시오!
+        </h3>
+        <p class="text-sm sm:text-base text-slate-600 mb-5 font-bold">
+          4장의 뒷면 카드 중 마음이 끌리는 글자 카드를 딱 한 장만 터치하시게!
+        </p>
+
+        <div id="chance-cards-container" class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4">
+          <!-- JS로 훈·민·정·음 4장 렌더링 -->
+        </div>
+
+        <!-- 뽑은 카드 결과 상세 알림 -->
+        <div id="drawn-card-result" class="hidden bg-slate-900 text-white border-4 border-indigo-400 rounded-2xl p-5 mt-4 animate-punch">
+          <div id="drawn-card-title" class="text-xl sm:text-2xl font-black text-indigo-300 mb-2">카드 이름</div>
+          <div id="drawn-card-desc" class="text-sm sm:text-base font-bold text-slate-200 mb-4 leading-relaxed">카드 효과 설명</div>
+          <button id="btn-apply-card" type="button" class="w-full py-3.5 bg-indigo-500 hover:bg-indigo-400 text-white font-black text-lg rounded-xl shadow-md cursor-pointer">
+            ⚡ 찬스 효과 즉시 발동!
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 승리 모달 -->
+  <div id="victory-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white border-4 border-slate-900 rounded-3xl max-w-md w-full p-8 text-center shadow-[0_12px_0_#0f172a] animate-punch">
+      <div class="text-6xl mb-3">🎊 👑 🎊</div>
+      <h3 id="victory-title" class="text-3xl sm:text-4xl font-black text-slate-900 mb-2">청팀 조퇴 성공!</h3>
+      <p id="victory-desc" class="text-base sm:text-lg text-slate-600 mb-6 font-bold">모든 말이 세종대왕의 가호 아래 무사히 판을 탈출했습니다!</p>
+      <button id="btn-victory-restart" class="w-full py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xl rounded-2xl shadow-[0_6px_0_#312e81] transition cursor-pointer">
+        새 판으로 다시 대결!
+      </button>
+    </div>
+  </div>
+
+  <!-- 세련된 토스트 알림 -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-3.5 rounded-full shadow-2xl text-base sm:text-lg font-extrabold pointer-events-none opacity-0 transition-opacity duration-200 z-50 flex items-center gap-2.5 border-2 border-indigo-400">
+    <span id="toast-icon">✨</span>
+    <span id="toast-msg">알림</span>
+  </div>
+
+  <script>
+    /* 사운드 효과음 엔진 */
+    class SoundFX {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            this.ctx = new AudioContext();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+      playClack() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        for (let i = 0; i < 4; i++) {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const delay = now + i * 0.035;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(360 + Math.random() * 200, delay);
+          osc.frequency.exponentialRampToValueAtTime(70, delay + 0.08);
+          gain.gain.setValueAtTime(0.3, delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, delay + 0.08);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(delay);
+          osc.stop(delay + 0.09);
+        }
+      }
+      playStep() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(950, now);
+        osc.frequency.exponentialRampToValueAtTime(300, now + 0.08);
+        gain.gain.setValueAtTime(0.35, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      }
+      playSpring() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.linearRampToValueAtTime(900, now + 0.25);
+        gain.gain.setValueAtTime(0.4, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      }
+      playSmash() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(40, now + 0.3);
+        gain.gain.setValueAtTime(0.5, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.31);
+      }
+      playCorrect() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const delay = now + idx * 0.08;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, delay);
+          gain.gain.setValueAtTime(0.25, delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, delay + 0.16);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(delay);
+          osc.stop(delay + 0.17);
+        });
+      }
+      playWrong() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.linearRampToValueAtTime(80, now + 0.3);
+        gain.gain.setValueAtTime(0.35, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.31);
+      }
+    }
+
+    const sfx = new SoundFX();
+
+    /**
+     * 한국어 음성(TTS) 전역 출력 함수
+     * Web Speech API를 활용하여 브라우저 환경에서 실감 나는 한국어 안내를 재생합니다.
+     */
+    function speakText(text) {
+      if (!sfx || !sfx.enabled) return;
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ko-KR';
+        utterance.rate = 1.05;
+        utterance.pitch = 1.0;
+
+        const voices = window.speechSynthesis.getVoices();
+        if (voices && voices.length > 0) {
+          const koVoice = voices.find(v => v.lang === 'ko-KR' || v.lang.startsWith('ko'));
+          if (koVoice) {
+            utterance.voice = koVoice;
+          }
+        }
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        console.warn('음성 합성 출력 오류:', err);
+      }
+    }
+    window.speakText = speakText;
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        try { window.speechSynthesis.getVoices(); } catch (_) {}
+      };
+    }
+
+    const NODES = {
+      0:  { id: 0,  x: 880, y: 880, name: '출발/참먹이', type: 'start' },
+      1:  { id: 1,  x: 880, y: 730, name: '도자리', type: 'norm' },
+      2:  { id: 2,  x: 880, y: 580, name: '개자리', type: 'norm' },
+      3:  { id: 3,  x: 880, y: 430, name: '걸자리', type: 'norm' },
+      4:  { id: 4,  x: 880, y: 280, name: '윷자리', type: 'norm' },
+      5:  { id: 5,  x: 880, y: 120, name: '북서모퉁이', type: 'corner' },
+      6:  { id: 6,  x: 730, y: 120, name: '북1', type: 'norm' },
+      7:  { id: 7,  x: 580, y: 120, name: '북2(찬스)', type: 'chance' },
+      8:  { id: 8,  x: 430, y: 120, name: '북3', type: 'norm' },
+      9:  { id: 9,  x: 280, y: 120, name: '북4', type: 'norm' },
+      10: { id: 10, x: 120, y: 120, name: '북동모퉁이', type: 'corner' },
+      11: { id: 11, x: 120, y: 280, name: '서1', type: 'norm' },
+      12: { id: 12, x: 120, y: 430, name: '서2', type: 'norm' },
+      13: { id: 13, x: 120, y: 580, name: '서3', type: 'norm' },
+      14: { id: 14, x: 120, y: 730, name: '서4', type: 'norm' },
+      15: { id: 15, x: 120, y: 880, name: '남동모퉁이', type: 'corner' },
+      16: { id: 16, x: 280, y: 880, name: '남1', type: 'norm' },
+      17: { id: 17, x: 430, y: 880, name: '남2(찬스)', type: 'chance' },
+      18: { id: 18, x: 580, y: 880, name: '남3', type: 'norm' },
+      19: { id: 19, x: 730, y: 880, name: '남4', type: 'norm' },
+      // 대각선 1 (5 -> 15)
+      20: { id: 20, x: 750, y: 250, name: '지름1-1', type: 'inner' },
+      21: { id: 21, x: 630, y: 370, name: '지름1-2', type: 'inner' },
+      22: { id: 22, x: 500, y: 500, name: '방아(중앙)', type: 'center' },
+      23: { id: 23, x: 370, y: 630, name: '지름1-3', type: 'inner' },
+      24: { id: 24, x: 250, y: 750, name: '지름1-4', type: 'inner' },
+      // 대각선 2 (10 -> 0)
+      25: { id: 25, x: 250, y: 250, name: '지름2-1', type: 'inner' },
+      26: { id: 26, x: 370, y: 370, name: '지름2-2', type: 'inner' },
+      27: { id: 27, x: 630, y: 630, name: '지름2-3', type: 'inner' },
+      28: { id: 28, x: 750, y: 750, name: '지름2-4', type: 'inner' }
+    };
+    const GOAL_NODE_ID = 999;
+
+    // 한글 맞춤법 퀴즈 은행
+    const HANGUL_QUIZZES = [
+      { q: "이번 일은 정말 기가 막히고 ( ? )", opt: ["어이없다", "어의없다"], ans: 0, exp: "'어이없다'가 맞습니다! (맷돌 손잡이 '어이'가 빠져 황당하다는 뜻)" },
+      { q: "그렇게 막 먹으면 ( ? )", opt: ["안 돼", "안 되"], ans: 0, exp: "'되어'의 줄임말이므로 '돼'가 맞습니다! (하/해 대입법)" },
+      { q: "내일까지 과제를 ( ? ) 해요.", opt: ["해야 돼요", "해야 되요"], ans: 0, exp: "'되+어요'가 줄어든 말이므로 '돼요'가 항상 정답!" },
+      { q: "시간이 ( ? ) 지나갔네 벌써!", opt: ["금세", "금새"], ans: 0, exp: "'금시에'가 줄어든 말은 '금세'입니다!" },
+      { q: "감기가 어제보다 훨씬 ( ? ) 것 같아.", opt: ["나은", "낳은"], ans: 0, exp: "병이 고쳐지거나 더 좋은 것은 '나은'! (아기를 낳다 X)" },
+      { q: "오늘이 ( ? ) 인지 아는 사람?", opt: ["며칠", "몇일"], ans: 0, exp: "언제나 '며칠'만 표준어입니다! ('몇일'은 없는 말)" },
+      { q: "교수님, 내일 연구실에서 ( ? )", opt: ["봬요", "뵈요"], ans: 0, exp: "'뵈어요'의 줄임말이므로 '봬요'가 올바른 표현!" },
+      { q: "세상에 이런 ( ? ) 일이 다 있네!", opt: ["희한한", "희안한"], ans: 0, exp: "매우 드물고 신기하다는 뜻의 한자어는 '희한한'!" },
+      { q: "소풍 갈 생각에 가슴이 ( ? )", opt: ["설렌다", "설레인다"], ans: 0, exp: "기본형이 '설레다'이므로 '설렌다'가 맞습니다!" },
+      { q: "퀴즈 정답을 ( ? ) 상금을 탑니다.", opt: ["맞혀야", "맞추어야"], ans: 0, exp: "문제의 정답을 골라내는 것은 '맞히다(맞혀야)'!" },
+      { q: "오늘 점심 메뉴는 구수한 김치( ? )", opt: ["찌개", "찌게"], ans: 0, exp: "보글보글 끓이는 음식은 언제나 '찌개'!" },
+      { q: "짐이 아주 ( ? )해서 이동하기 편해.", opt: ["단출", "단촐"], ans: 0, exp: "식구나 짐이 간편하다는 뜻은 '단출하다'!" },
+      { q: "그 친구 태도가 참 ( ? ) 못마땅해.", opt: ["어쭙잖아", "어줍잖아"], ans: 0, exp: "비웃을 만하게 건방지다는 뜻은 '어쭙잖다'!" },
+      { q: "바람에 문이 쾅 ( ? )", opt: ["닫혔다", "닫쳤다"], ans: 0, exp: "'닫다'의 피동 표현은 '닫히다(닫혔다)'입니다!" },
+      { q: "친구에게 지우개를 ( ? )", opt: ["빌려줬다", "빌러줬다"], ans: 0, exp: "'빌리다 + 어 + 주다'이므로 '빌려줬다'가 맞습니다!" }
+    ];
+
+    // 병맛 찬스카드 목록 정의
+    const CHANCE_CARDS_POOL = [
+      {
+        id: 'king_stride',
+        icon: '🚀',
+        title: '세종대왕 축지법 (모 +5칸)',
+        desc: '집현전 로켓 부스터 가동! 즉시 5칸 전진하는 [축지법 모] 패를 획득하고 바로 이동할 수 있습니다!',
+        effect: () => {
+          GameState.pendingMoves.push({ id: Date.now() + Math.random(), name: '축지법(모)', steps: 5 });
+          triggerPunchBanner('🚀 세종대왕 축지법! +5칸 로켓 패 지급!', 'bg-amber-300');
+          addLog('🃏 <strong>[병맛 찬스카드]</strong> 세종대왕 축지법 발동! (+5칸 패 획득)');
+        }
+      },
+      {
+        id: 'center_warp',
+        icon: '🌪️',
+        title: '방아간 강제 워프권',
+        desc: '내 말 하나를 윷판 한가운데 [방아(중앙)] 거점으로 즉시 순간이동시킵니다!',
+        effect: () => {
+          const team = GameState.currentTurn === 'P1' ? 'P1' : (GameState.mode === 'pvp' ? 'P2' : 'P1');
+          const candidates = GameState.pieces[team].filter(p => !p.finished && p.nodeId !== 22);
+          if (candidates.length > 0) {
+            const target = candidates[0];
+            target.nodeId = 22;
+            target.route = 'center';
+            // 상대 말이 방아에 있으면 잡아버림
+            const oppTeam = team === 'P1' ? 'P2' : 'P1';
+            const opps = GameState.pieces[oppTeam].filter(o => !o.finished && o.nodeId === 22);
+            opps.forEach(o => { o.nodeId = null; o.route = 'outer'; o.carrying = [o.id]; });
+            triggerPunchBanner('🌪️ 훈민정음 블랙홀! 중앙 방아로 즉시 워프!', 'bg-sky-300');
+            addLog('🃏 <strong>[병맛 찬스카드]</strong> 아군 말이 중앙 방아(22번)로 순간이동했습니다!');
+          } else {
+            GameState.pendingMoves.push({ id: Date.now() + Math.random(), name: '보너스윷', steps: 4 });
+            triggerPunchBanner('🎁 워프할 말이 없어 +4칸 [윷] 패로 대체 지급!', 'bg-sky-300');
+          }
+        }
+      },
+      {
+        id: 'opp_backdo',
+        icon: '🦀',
+        title: '상대방 문워크 강제 후진',
+        desc: '윷판 위에 나와 있는 상대방 말 하나를 뒤로 1칸 강제 후진시킵니다! (없으면 내게 +3칸 걸 패 지급)',
+        effect: () => {
+          const myTeam = GameState.currentTurn === 'P1' ? 'P1' : (GameState.mode === 'pvp' ? 'P2' : 'P1');
+          const oppTeam = myTeam === 'P1' ? 'P2' : 'P1';
+          const activeOpps = GameState.pieces[oppTeam].filter(p => !p.finished && p.nodeId !== null);
+          if (activeOpps.length > 0) {
+            const victim = activeOpps[Math.floor(Math.random() * activeOpps.length)];
+            const backDest = calculateDestination(victim, -1);
+            if (backDest && !backDest.isGoal) {
+              victim.nodeId = backDest.destNodeId;
+              victim.route = backDest.nextRoute;
+            }
+            triggerPunchBanner('🦀 상대방 문워크 발동! 강제로 1칸 뒤로 밀어냄!', 'bg-rose-300');
+            addLog('🃏 <strong>[병맛 찬스카드]</strong> 상대방 말을 뒤로 1칸 강제 후진시켰습니다!');
+          } else {
+            GameState.pendingMoves.push({ id: Date.now() + Math.random(), name: '문워크대체(걸)', steps: 3 });
+            triggerPunchBanner('🦀 상대 말이 판에 없어 내게 +3칸 [걸] 패 지급!', 'bg-emerald-300');
+            addLog('🃏 <strong>[병맛 찬스카드]</strong> 판 위에 상대 말이 없어 +3칸 패를 획득했습니다!');
+          }
+        }
+      },
+      {
+        id: 'double_dog',
+        icon: '🐶',
+        title: '쌍개(2+2) 폭격 패키지',
+        desc: '원하는 말을 두 번 나눠 움직일 수 있는 [+2칸 개] 패 2개를 한꺼번에 지급합니다!',
+        effect: () => {
+          GameState.pendingMoves.push({ id: Date.now() + Math.random(), name: '보너스개1', steps: 2 });
+          GameState.pendingMoves.push({ id: Date.now() + Math.random() + 1, name: '보너스개2', steps: 2 });
+          triggerPunchBanner('🐶 멍멍! 쌍개(+2칸 x 2개) 연속 이동 패 획득!', 'bg-yellow-300');
+          addLog('🃏 <strong>[병맛 찬스카드]</strong> 쌍개(+2칸 패 2개) 폭격 패키지를 획득했습니다!');
+        }
+      },
+      {
+        id: 'early_leave',
+        icon: '🎓',
+        title: '집현전 조기 퇴근 도장',
+        desc: '대기실이나 판에 있는 내 말 1마리를 묻지도 따지지도 않고 즉시 조퇴(골인) 처리합니다!',
+        effect: () => {
+          const team = GameState.currentTurn === 'P1' ? 'P1' : (GameState.mode === 'pvp' ? 'P2' : 'P1');
+          const candidates = GameState.pieces[team].filter(p => !p.finished);
+          if (candidates.length > 0) {
+            const lucky = candidates[0];
+            const cnt = lucky.carrying ? lucky.carrying.length : 1;
+            lucky.finished = true;
+            lucky.nodeId = null;
+            GameState.scores[team] += cnt;
+            triggerPunchBanner(`🎓 프리패스 당선! 말 ${cnt}마리 즉시 조기 퇴근 골인!`, 'bg-emerald-300');
+            addLog(`🃏 <strong>[병맛 찬스카드]</strong> 집현전 조기 퇴근 도장으로 ${cnt}마리가 즉시 골인했습니다!`);
+            if (GameState.scores[team] >= 4) {
+              declareVictory(team);
+            }
+          }
+        }
+      },
+      {
+        id: 'extra_toss',
+        icon: '🎲',
+        title: '무한 리필 윷 던지기 + 걸',
+        desc: '즉시 [+3칸 걸] 패를 받고, 윷을 한 번 더 던질 수 있는 기회까지 얻습니다!',
+        effect: () => {
+          GameState.pendingMoves.push({ id: Date.now() + Math.random(), name: '리필걸', steps: 3 });
+          GameState.canToss = true;
+          triggerPunchBanner('🎲 걸(+3칸) 패 지급 + 윷 1회 추가 던지기 획득!', 'bg-purple-300');
+          addLog('🃏 <strong>[병맛 찬스카드]</strong> +3칸 패와 추가 윷 던지기 권한을 획득했습니다!');
+        }
+      }
+    ];
+
+    const GameState = {
+      mode: 'ai', // 'ai' 또는 'pvp'
+      currentTurn: 'P1',
+      canToss: true,
+      pendingMoves: [],
+      selectedMoveIndex: 0,
+      scores: { P1: 0, P2: 0 },
+      chanceRemaining: { P1: 3, P2: 3 },
+      isGameOver: false,
+      isTossingAnim: false,
+      pieces: {
+        P1: [
+          { id: 0, owner: 'P1', nodeId: null, route: 'outer', carrying: [0], finished: false },
+          { id: 1, owner: 'P1', nodeId: null, route: 'outer', carrying: [1], finished: false },
+          { id: 2, owner: 'P1', nodeId: null, route: 'outer', carrying: [2], finished: false },
+          { id: 3, owner: 'P1', nodeId: null, route: 'outer', carrying: [3], finished: false }
+        ],
+        P2: [
+          { id: 0, owner: 'P2', nodeId: null, route: 'outer', carrying: [0], finished: false },
+          { id: 1, owner: 'P2', nodeId: null, route: 'outer', carrying: [1], finished: false },
+          { id: 2, owner: 'P2', nodeId: null, route: 'outer', carrying: [2], finished: false },
+          { id: 3, owner: 'P2', nodeId: null, route: 'outer', carrying: [3], finished: false }
+        ]
+      }
+    };
+
+    const DOM = {
+      nodesLayer: document.getElementById('nodes-layer'),
+      piecesLayer: document.getElementById('pieces-layer'),
+      highlightsLayer: document.getElementById('highlights-layer'),
+      effectOverlay: document.getElementById('effect-overlay'),
+      effectBanner: document.getElementById('effect-banner'),
+      btnToss: document.getElementById('btn-toss'),
+      btnTossLabel: document.getElementById('btn-toss-label'),
+      tossIndicator: document.getElementById('toss-indicator'),
+      tossResultText: document.getElementById('toss-result-text'),
+      pendingMovesList: document.getElementById('pending-moves-list'),
+      queueCount: document.getElementById('queue-count'),
+      p1Card: document.getElementById('p1-card'),
+      p2Card: document.getElementById('p2-card'),
+      p1TurnBadge: document.getElementById('p1-turn-badge'),
+      p2TurnBadge: document.getElementById('p2-turn-badge'),
+      p1Score: document.getElementById('p1-score'),
+      p2Score: document.getElementById('p2-score'),
+      p1ChanceLeft: document.getElementById('p1-chance-left'),
+      p2ChanceLeft: document.getElementById('p2-chance-left'),
+      btnQuizChanceText: document.getElementById('btn-quiz-chance-text'),
+      startScreen: document.getElementById('start-screen'),
+      btnStartGame: document.getElementById('btn-start-game'),
+      startModeAi: document.getElementById('start-mode-ai'),
+      startModePvp: document.getElementById('start-mode-pvp'),
+      p1WaitCount: document.getElementById('p1-wait-count'),
+      p2WaitCount: document.getElementById('p2-wait-count'),
+      p1WaitingTokens: document.getElementById('p1-waiting-tokens'),
+      p2WaitingTokens: document.getElementById('p2-waiting-tokens'),
+      gameLogs: document.getElementById('game-logs'),
+      modeCheckbox: document.getElementById('mode-checkbox'),
+      matchModeDisplay: document.getElementById('match-mode-display'),
+      p2Name: document.getElementById('p2-name'),
+      quizModal: document.getElementById('quiz-modal'),
+      quizTag: document.getElementById('quiz-tag'),
+      quizTitle: document.getElementById('quiz-title'),
+      quizDesc: document.getElementById('quiz-desc'),
+      quizQuestion: document.getElementById('quiz-question'),
+      quizOptions: document.getElementById('quiz-options'),
+      quizStepQuestion: document.getElementById('quiz-step-question'),
+      quizStepResult: document.getElementById('quiz-step-result'),
+      quizStepCards: document.getElementById('quiz-step-cards'),
+      quizResEmoji: document.getElementById('quiz-res-emoji'),
+      quizResTitle: document.getElementById('quiz-res-title'),
+      quizResBox: document.getElementById('quiz-res-box'),
+      btnQuizNext: document.getElementById('btn-quiz-next'),
+      btnQuizClose: document.getElementById('btn-quiz-close'),
+      chanceCardsContainer: document.getElementById('chance-cards-container'),
+      drawnCardResult: document.getElementById('drawn-card-result'),
+      drawnCardTitle: document.getElementById('drawn-card-title'),
+      drawnCardDesc: document.getElementById('drawn-card-desc'),
+      btnApplyCard: document.getElementById('btn-apply-card'),
+      btnQuizChance: document.getElementById('btn-quiz-chance'),
+      victoryModal: document.getElementById('victory-modal'),
+      victoryTitle: document.getElementById('victory-title'),
+      victoryDesc: document.getElementById('victory-desc'),
+      btnVictoryRestart: document.getElementById('btn-victory-restart'),
+      btnRestart: document.getElementById('btn-restart'),
+      btnSound: document.getElementById('btn-sound'),
+      soundIcon: document.getElementById('sound-icon'),
+      soundText: document.getElementById('sound-text'),
+      toast: document.getElementById('toast'),
+      toastMsg: document.getElementById('toast-msg'),
+      toastIcon: document.getElementById('toast-icon'),
+      sticks: [
+        document.getElementById('stick-0'),
+        document.getElementById('stick-1'),
+        document.getElementById('stick-2'),
+        document.getElementById('stick-3')
+      ]
+    };
+
+    let toastTimer = null;
+    function showToast(msg, icon = '✨') {
+      DOM.toastMsg.innerText = msg;
+      DOM.toastIcon.innerText = icon;
+      DOM.toast.classList.remove('opacity-0');
+      DOM.toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        DOM.toast.classList.remove('opacity-100');
+        DOM.toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function addLog(msg) {
+      const el = document.createElement('div');
+      el.innerHTML = msg;
+      DOM.gameLogs.appendChild(el);
+      DOM.gameLogs.scrollTop = DOM.gameLogs.scrollHeight;
+    }
+
+    function triggerPunchBanner(text, bgColor = 'bg-slate-900') {
+      DOM.effectBanner.className = `animate-punch bg-slate-900 text-white border-4 border-indigo-400 px-8 py-6 rounded-3xl shadow-2xl font-black text-2xl sm:text-3xl text-center`;
+      DOM.effectBanner.innerText = text;
+      DOM.effectOverlay.classList.remove('hidden');
+      setTimeout(() => {
+        DOM.effectOverlay.classList.add('hidden');
+      }, 1500);
+    }
+
+    function calculateDestination(piece, steps) {
+      const { nodeId, route } = piece;
+
+      // 1. 빽도(-1)
+      if (steps === -1) {
+        if (nodeId === null) return null;
+        if (nodeId === 1 && route === 'outer') return { destNodeId: 0, nextRoute: 'outer', isGoal: false };
+        if (nodeId === 0) return { destNodeId: 19, nextRoute: 'outer', isGoal: false };
+
+        const prevMap = {
+          1:0, 2:1, 3:2, 4:3, 5:4, 6:5, 7:6, 8:7, 9:8, 10:9,
+          11:10, 12:11, 13:12, 14:13, 15:14, 16:15, 17:16, 18:17, 19:18,
+          20:5, 21:20, 22:(route==='diag2'?26:21), 23:22, 24:23,
+          25:10, 26:25, 27:22, 28:27
+        };
+        const prev = prevMap[nodeId] !== undefined ? prevMap[nodeId] : (nodeId > 0 ? nodeId - 1 : 0);
+        return { destNodeId: prev, nextRoute: route, isGoal: false };
+      }
+
+      // 2. 대기 말의 첫 진입
+      if (nodeId === null) {
+        let current = steps;
+        let curRoute = (current === 5) ? 'corner5' : 'outer';
+        return { destNodeId: current, nextRoute: curRoute, isGoal: false };
+      }
+
+      // 3. 판 위에서의 이동
+      let cur = nodeId;
+      let curRoute = route;
+
+      if (cur === 5 && (curRoute === 'outer' || curRoute === 'corner5')) {
+        curRoute = 'diag1';
+      } else if (cur === 10 && (curRoute === 'outer' || curRoute === 'corner10')) {
+        curRoute = 'diag2';
+      } else if (cur === 22 && curRoute === 'center') {
+        curRoute = 'center-out';
+      }
+
+      for (let s = 1; s <= steps; s++) {
+        if (cur === 0 && s > 0) return { destNodeId: GOAL_NODE_ID, nextRoute: 'finished', isGoal: true };
+        if (cur === 28 && (curRoute.includes('diag2') || curRoute === 'center-out')) {
+          return { destNodeId: GOAL_NODE_ID, nextRoute: 'finished', isGoal: true };
+        }
+
+        if (curRoute === 'diag1') {
+          if (cur === 5) cur = 20;
+          else if (cur === 20) cur = 21;
+          else if (cur === 21) cur = 22;
+          else if (cur === 22) cur = 23;
+          else if (cur === 23) cur = 24;
+          else if (cur === 24) { cur = 15; curRoute = 'outer'; }
+          else if (cur === 15) cur = 16;
+          else cur = cur + 1;
+        } else if (curRoute === 'diag2' || curRoute === 'center-out') {
+          if (cur === 10) cur = 25;
+          else if (cur === 25) cur = 26;
+          else if (cur === 26) cur = 22;
+          else if (cur === 22) cur = 27;
+          else if (cur === 27) cur = 28;
+          else if (cur === 28) return { destNodeId: GOAL_NODE_ID, nextRoute: 'finished', isGoal: true };
+        } else {
+          if (cur === 19) cur = 0;
+          else if (cur === 0) return { destNodeId: GOAL_NODE_ID, nextRoute: 'finished', isGoal: true };
+          else cur = cur + 1;
+        }
+
+        if (cur === 0 && s < steps) return { destNodeId: GOAL_NODE_ID, nextRoute: 'finished', isGoal: true };
+      }
+
+      let finalRoute = curRoute;
+      if (cur === 5) finalRoute = 'corner5';
+      else if (cur === 10) finalRoute = 'corner10';
+      else if (cur === 22) finalRoute = 'center';
+
+      return { destNodeId: cur, nextRoute: finalRoute, isGoal: false };
+    }
+
+    function renderBoardNodes() {
+      DOM.nodesLayer.innerHTML = '';
+      Object.values(NODES).forEach(node => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        let r = 38;
+        let fill = '#ffffff';
+        let stroke = '#334155';
+        let strokeWidth = 6;
+        let textColor = '#0f172a';
+
+        if (node.type === 'corner' || node.type === 'start') {
+          r = 48;
+          fill = '#eef2ff';
+          stroke = '#4f46e5';
+          strokeWidth = 9;
+          textColor = '#312e81';
+        } else if (node.type === 'center') {
+          r = 60;
+          fill = 'url(#center-pop)';
+          stroke = '#1e1b4b';
+          strokeWidth = 10;
+          textColor = '#ffffff';
+        } else if (node.type === 'chance') {
+          r = 44;
+          fill = '#fef3c7';
+          stroke = '#d97706';
+          strokeWidth = 8;
+          textColor = '#92400e';
+        }
+
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', node.x);
+        circle.setAttribute('cy', node.y);
+        circle.setAttribute('r', r);
+        circle.setAttribute('fill', fill);
+        circle.setAttribute('stroke', stroke);
+        circle.setAttribute('stroke-width', strokeWidth);
+        circle.setAttribute('filter', 'url(#soft-shadow)');
+
+        g.appendChild(circle);
+
+        // 찬스 칸인 경우 특별 아이콘/배지 표시
+        if (node.type === 'chance') {
+          const badge = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          badge.setAttribute('x', node.x - 36);
+          badge.setAttribute('y', node.y - 62);
+          badge.setAttribute('width', 72);
+          badge.setAttribute('height', 24);
+          badge.setAttribute('rx', 10);
+          badge.setAttribute('fill', '#d97706');
+          g.appendChild(badge);
+
+          const bTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          bTxt.setAttribute('x', node.x);
+          bTxt.setAttribute('y', node.y - 45);
+          bTxt.setAttribute('text-anchor', 'middle');
+          bTxt.setAttribute('font-family', "'Pretendard', sans-serif");
+          bTxt.setAttribute('font-size', '14');
+          bTxt.setAttribute('font-weight', '900');
+          bTxt.setAttribute('fill', '#ffffff');
+          bTxt.textContent = '⚡찬스';
+          g.appendChild(bTxt);
+        }
+
+        // 노드 중앙의 큼직하고 가독성 높은 프리텐다드 블랙 자음 글씨
+        const hChar = node.type === 'chance'
+          ? '💡'
+          : (['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ','ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ','★','훈','민','정','음'][node.id] || '•');
+        const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        txt.setAttribute('x', node.x);
+        txt.setAttribute('y', node.y + (node.type === 'center' ? 13 : 10));
+        txt.setAttribute('text-anchor', 'middle');
+        txt.setAttribute('font-family', "'Pretendard', sans-serif");
+        txt.setAttribute('font-size', node.type === 'center' ? '38' : (node.type === 'corner' || node.type === 'start' ? '32' : '28'));
+        txt.setAttribute('font-weight', '900');
+        txt.setAttribute('fill', textColor);
+        txt.setAttribute('pointer-events', 'none');
+        txt.textContent = hChar;
+        g.appendChild(txt);
+
+        DOM.nodesLayer.appendChild(g);
+      });
+    }
+
+    function rollYutSticks() {
+      const pBelly = 0.55;
+      const sticksState = [
+        Math.random() < pBelly,
+        Math.random() < pBelly,
+        Math.random() < pBelly,
+        Math.random() < pBelly
+      ];
+
+      const bellyCount = sticksState.filter(Boolean).length;
+      let name = '';
+      let steps = 0;
+      let extraTurn = false;
+
+      if (bellyCount === 1) {
+        if (sticksState[0]) {
+          name = '빽도';
+          steps = -1;
+        } else {
+          name = '도';
+          steps = 1;
+        }
+      } else if (bellyCount === 2) {
+        name = '개';
+        steps = 2;
+      } else if (bellyCount === 3) {
+        name = '걸';
+        steps = 3;
+      } else if (bellyCount === 4) {
+        name = '윷';
+        steps = 4;
+        extraTurn = true;
+      } else if (bellyCount === 0) {
+        name = '모';
+        steps = 5;
+        extraTurn = true;
+      }
+
+      return { sticksState, name, steps, extraTurn };
+    }
+
+    function handleTossAction() {
+      if (!GameState.canToss || GameState.isTossingAnim || GameState.isGameOver) return;
+      if (GameState.mode === 'ai' && GameState.currentTurn === 'P2') return;
+      performToss();
+    }
+
+    function performToss() {
+      GameState.isTossingAnim = true;
+      GameState.canToss = false;
+      updateControlUI();
+      sfx.playClack();
+
+      DOM.sticks.forEach((st, i) => {
+        st.classList.add('is-tossing');
+        st.style.animationDelay = `${i * 0.05}s`;
+      });
+
+      const res = rollYutSticks();
+
+      setTimeout(() => {
+        DOM.sticks.forEach((st, i) => {
+          st.classList.remove('is-tossing');
+          const isBelly = res.sticksState[i];
+
+          if (isBelly) {
+            st.className = 'yut-stick w-16 h-40 rounded-2xl bg-white border-3 border-slate-900 flex flex-col items-center justify-center shadow-md select-none';
+            if (i === 0) {
+              st.innerHTML = `<div class="text-3xl font-black text-rose-600">X</div><div class="text-sm font-black text-rose-600 mt-1">빽도</div><div class="text-lg mt-1">👅</div>`;
+            } else {
+              st.innerHTML = `<div class="text-xl font-black text-indigo-600">^‿^</div><div class="text-sm font-extrabold text-slate-900 mt-1">배</div><div class="text-xl font-black text-rose-500">♥</div>`;
+            }
+          } else {
+            st.className = 'yut-stick w-16 h-40 rounded-2xl bg-slate-800 border-3 border-slate-950 flex flex-col items-center justify-center shadow-md text-white select-none';
+            st.innerHTML = `<div class="text-sm font-extrabold text-slate-300">등</div><div class="w-2.5 h-14 bg-indigo-400/50 rounded-full my-1.5"></div><div class="text-sm font-bold text-slate-300">(ㅠ_ㅠ)</div>`;
+          }
+        });
+
+        if (res.extraTurn) {
+          sfx.playCorrect();
+          showToast(`🎉 윷/모 대박 터짐! 한 번 더 던지시게!`, '🔥');
+        }
+
+        DOM.tossResultText.innerHTML = `<span class="text-slate-600 font-extrabold">[${GameState.currentTurn === 'P1' ? '청팀' : '홍팀'}]</span> <span class="text-2xl sm:text-3xl text-indigo-600 font-black ml-1">${res.name}</span> <span class="text-base sm:text-lg font-bold text-slate-700">(${res.steps > 0 ? '+' + res.steps : res.steps}칸)</span>`;
+
+        // 생생한 음성 출력
+        const voiceText = res.extraTurn ? `${res.name}이요! 한 번 더 던지시게!` : `${res.name}이요!`;
+        speakText(voiceText);
+
+        GameState.pendingMoves.push({
+          id: Date.now() + Math.random(),
+          name: res.name,
+          steps: res.steps
+        });
+
+        addLog(`<strong>${GameState.currentTurn === 'P1' ? '청팀' : '홍팀'}</strong>: <strong>${res.name}</strong> (${res.steps > 0 ? '+' + res.steps : res.steps}칸)`);
+
+        GameState.isTossingAnim = false;
+
+        if (res.extraTurn) {
+          GameState.canToss = true;
+          GameState.selectedMoveIndex = 0;
+          updateControlUI();
+          renderPendingMoves();
+          highlightPossibleMoves();
+          if (GameState.mode === 'ai' && GameState.currentTurn === 'P2') {
+            setTimeout(aiTossOrMove, 850);
+          }
+        } else {
+          GameState.canToss = false;
+          GameState.selectedMoveIndex = 0;
+          updateControlUI();
+          renderPendingMoves();
+          highlightPossibleMoves();
+          checkValidMovesAvailable();
+        }
+
+      }, 800);
+    }
+
+    function renderPendingMoves() {
+      DOM.pendingMovesList.innerHTML = '';
+      DOM.queueCount.innerText = `${GameState.pendingMoves.length}개 보유`;
+
+      if (GameState.pendingMoves.length === 0) {
+        DOM.pendingMovesList.innerHTML = `<span class="text-sm sm:text-base text-slate-400 font-bold px-2">현재 사용할 수 있는 패가 없습니다.</span>`;
+        return;
+      }
+
+      GameState.pendingMoves.forEach((m, idx) => {
+        const btn = document.createElement('button');
+        const isSel = idx === GameState.selectedMoveIndex;
+        btn.className = `px-4 py-2 rounded-xl text-base font-black transition flex items-center gap-1.5 shadow-sm border-2 cursor-pointer ${
+          isSel 
+            ? 'bg-indigo-600 text-white border-slate-900 ring-4 ring-indigo-200 scale-105' 
+            : 'bg-white hover:bg-slate-100 text-slate-800 border-slate-300'
+        }`;
+        btn.innerHTML = `<span>${m.name}</span> <span class="text-sm font-bold opacity-90">(${m.steps > 0 ? '+' + m.steps : m.steps}칸)</span>`;
+        btn.onclick = () => {
+          if (GameState.isTossingAnim) return;
+          GameState.selectedMoveIndex = idx;
+          renderPendingMoves();
+          highlightPossibleMoves();
+        };
+        DOM.pendingMovesList.appendChild(btn);
+      });
+    }
+
+    function renderPieces() {
+      DOM.piecesLayer.innerHTML = '';
+      const nodeOccupancy = {};
+
+      ['P1', 'P2'].forEach(team => {
+        GameState.pieces[team].forEach(p => {
+          if (!p.finished && p.nodeId !== null) {
+            if (!nodeOccupancy[p.nodeId]) nodeOccupancy[p.nodeId] = [];
+            nodeOccupancy[p.nodeId].push(p);
+          }
+        });
+      });
+
+      Object.keys(nodeOccupancy).forEach(nid => {
+        const list = nodeOccupancy[nid];
+        const node = NODES[nid];
+        if (!node) return;
+
+        list.forEach((p, i) => {
+          let ox = 0, oy = 0;
+          if (list.length > 1) {
+            const ang = (i / list.length) * Math.PI * 2;
+            ox = Math.cos(ang) * 26;
+            oy = Math.sin(ang) * 26;
+          }
+
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('class', 'token-piece cursor-pointer');
+          g.setAttribute('transform', `translate(${node.x + ox}, ${node.y + oy})`);
+
+          const isCurrent = p.owner === GameState.currentTurn;
+          const isP1 = p.owner === 'P1';
+
+          // 더욱 크고 선명한 원형 말 (반지름 38)
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('r', 38);
+          circle.setAttribute('fill', isP1 ? '#2563eb' : '#e11d48');
+          circle.setAttribute('stroke', '#ffffff');
+          circle.setAttribute('stroke-width', '6');
+          circle.setAttribute('filter', 'url(#soft-shadow)');
+
+          // 또렷한 자음 글자 (폰트 34px)
+          const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          txt.setAttribute('y', 12);
+          txt.setAttribute('text-anchor', 'middle');
+          txt.setAttribute('fill', '#ffffff');
+          txt.setAttribute('font-family', "'Pretendard', sans-serif");
+          txt.setAttribute('font-size', '34');
+          txt.setAttribute('font-weight', '900');
+          txt.textContent = isP1 ? 'ㄱ' : 'ㅎ';
+
+          g.appendChild(circle);
+          g.appendChild(txt);
+
+          // 업힌 말 콤보 뱃지
+          if (p.carrying && p.carrying.length > 1) {
+            const bBg = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            bBg.setAttribute('cx', 28);
+            bBg.setAttribute('cy', -28);
+            bBg.setAttribute('r', 19);
+            bBg.setAttribute('fill', '#0f172a');
+            bBg.setAttribute('stroke', '#ffffff');
+            bBg.setAttribute('stroke-width', '3.5');
+
+            const bTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            bTxt.setAttribute('x', 28);
+            bTxt.setAttribute('y', -21);
+            bTxt.setAttribute('text-anchor', 'middle');
+            bTxt.setAttribute('fill', '#38bdf8');
+            bTxt.setAttribute('font-family', "'Pretendard', sans-serif");
+            bTxt.setAttribute('font-size', '18');
+            bTxt.setAttribute('font-weight', '900');
+            bTxt.textContent = `x${p.carrying.length}`;
+
+            g.appendChild(bBg);
+            g.appendChild(bTxt);
+          }
+
+          g.onclick = () => {
+            if (isCurrent && GameState.pendingMoves.length > 0) {
+              handlePieceSelectAndMove(p);
+            }
+          };
+
+          DOM.piecesLayer.appendChild(g);
+        });
+      });
+
+      renderWaitingRooms();
+    }
+
+    function renderWaitingRooms() {
+      const p1Wait = GameState.pieces.P1.filter(p => !p.finished && p.nodeId === null);
+      DOM.p1WaitCount.innerText = p1Wait.length;
+      DOM.p1WaitingTokens.innerHTML = '';
+      p1Wait.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = `w-12 h-12 rounded-2xl bg-blue-600 border-2 border-slate-900 shadow text-white font-black text-2xl flex items-center justify-center transition active:scale-95 cursor-pointer ${
+          GameState.currentTurn === 'P1' && GameState.pendingMoves.length > 0 ? 'hover:scale-110 ring-4 ring-blue-300 animate-bounce' : 'opacity-85'
+        }`;
+        btn.innerText = 'ㄱ';
+        btn.onclick = () => {
+          if (GameState.currentTurn === 'P1' && GameState.pendingMoves.length > 0) {
+            handlePieceSelectAndMove(p);
+          }
+        };
+        DOM.p1WaitingTokens.appendChild(btn);
+      });
+
+      const p2Wait = GameState.pieces.P2.filter(p => !p.finished && p.nodeId === null);
+      DOM.p2WaitCount.innerText = p2Wait.length;
+      DOM.p2WaitingTokens.innerHTML = '';
+      p2Wait.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = `w-12 h-12 rounded-2xl bg-rose-600 border-2 border-slate-900 shadow text-white font-black text-2xl flex items-center justify-center transition active:scale-95 cursor-pointer ${
+          GameState.currentTurn === 'P2' && GameState.mode === 'pvp' && GameState.pendingMoves.length > 0 ? 'hover:scale-110 ring-4 ring-rose-300 animate-bounce' : 'opacity-85'
+        }`;
+        btn.innerText = 'ㅎ';
+        btn.onclick = () => {
+          if (GameState.currentTurn === 'P2' && GameState.mode === 'pvp' && GameState.pendingMoves.length > 0) {
+            handlePieceSelectAndMove(p);
+          }
+        };
+        DOM.p2WaitingTokens.appendChild(btn);
+      });
+
+      DOM.p1Score.innerText = GameState.scores.P1;
+      DOM.p2Score.innerText = GameState.scores.P2;
+    }
+
+    function highlightPossibleMoves() {
+      DOM.highlightsLayer.innerHTML = '';
+      if (GameState.pendingMoves.length === 0 || GameState.isGameOver) return;
+
+      const curMove = GameState.pendingMoves[GameState.selectedMoveIndex || 0];
+      if (!curMove) return;
+
+      const myPieces = GameState.pieces[GameState.currentTurn].filter(p => !p.finished);
+      const targets = new Map();
+
+      myPieces.forEach(p => {
+        const d = calculateDestination(p, curMove.steps);
+        if (d) {
+          if (!targets.has(d.destNodeId)) {
+            targets.set(d.destNodeId, { d, piece: p });
+          }
+        }
+      });
+
+      targets.forEach(({ d, piece }, dId) => {
+        if (d.isGoal) {
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('class', 'movable-target');
+
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', 925);
+          circle.setAttribute('cy', 835);
+          circle.setAttribute('r', 52);
+          circle.setAttribute('fill', 'rgba(16, 185, 129, 0.25)');
+          circle.setAttribute('stroke', '#059669');
+          circle.setAttribute('stroke-width', '7');
+
+          const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          txt.setAttribute('x', 925);
+          txt.setAttribute('y', 844);
+          txt.setAttribute('text-anchor', 'middle');
+          txt.setAttribute('fill', '#065f46');
+          txt.setAttribute('font-family', "'Pretendard', sans-serif");
+          txt.setAttribute('font-size', '26');
+          txt.setAttribute('font-weight', '900');
+          txt.textContent = '조퇴!';
+
+          g.appendChild(circle);
+          g.appendChild(txt);
+          g.onclick = () => handlePieceSelectAndMove(piece);
+          DOM.highlightsLayer.appendChild(g);
+        } else {
+          const n = NODES[dId];
+          if (!n) return;
+
+          // 제자리에 고정된 선명하고 세련된 인디고 가이드 링
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('class', 'movable-target');
+
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', n.x);
+          circle.setAttribute('cy', n.y);
+          circle.setAttribute('r', 52);
+          circle.setAttribute('fill', 'rgba(79, 70, 229, 0.22)');
+          circle.setAttribute('stroke', '#4f46e5');
+          circle.setAttribute('stroke-width', '7');
+          circle.setAttribute('stroke-dasharray', '12 6');
+
+          g.appendChild(circle);
+          g.onclick = () => handlePieceSelectAndMove(piece);
+          DOM.highlightsLayer.appendChild(g);
+        }
+      });
+    }
+
+    function checkValidMovesAvailable() {
+      if (GameState.pendingMoves.length === 0) {
+        if (!GameState.canToss) endTurnAndSwitch();
+        return;
+      }
+
+      const myPieces = GameState.pieces[GameState.currentTurn].filter(p => !p.finished);
+      let canMove = false;
+      for (let m of GameState.pendingMoves) {
+        for (let p of myPieces) {
+          if (calculateDestination(p, m.steps) !== null) {
+            canMove = true;
+            break;
+          }
+        }
+        if (canMove) break;
+      }
+
+      if (!canMove) {
+        showToast('움직일 말이 없어 패가 증발했습니다 ㅠㅠ', '💨');
+        addLog(`갈 수 있는 말이 없어 패가 모두 무효 처리되었습니다.`);
+        GameState.pendingMoves = [];
+        updateControlUI();
+        renderPendingMoves();
+        setTimeout(endTurnAndSwitch, 800);
+      } else {
+        if (GameState.mode === 'ai' && GameState.currentTurn === 'P2') {
+          setTimeout(aiPerformBestMove, 700);
+        }
+      }
+    }
+
+    function handlePieceSelectAndMove(piece) {
+      if (GameState.pendingMoves.length === 0) return;
+      const idx = GameState.selectedMoveIndex || 0;
+      const move = GameState.pendingMoves[idx];
+      if (!move) return;
+
+      const dest = calculateDestination(piece, move.steps);
+      if (!dest) {
+        showToast('대기 중인 말은 빽도로 나갈 수 없습니다!', '❌');
+        return;
+      }
+
+      GameState.pendingMoves.splice(idx, 1);
+      GameState.selectedMoveIndex = 0;
+
+      // 완주 조퇴
+      if (dest.isGoal) {
+        const count = piece.carrying ? piece.carrying.length : 1;
+        piece.finished = true;
+        piece.nodeId = null;
+        GameState.scores[piece.owner] += count;
+
+        sfx.playCorrect();
+        triggerPunchBanner(`🎓 세종대왕 극락 승천! ${count}마리 완주 조퇴!`, 'bg-emerald-300');
+        addLog(`🎉 <strong>${piece.owner === 'P1' ? '청팀' : '홍팀'}</strong> 말 ${count}마리가 완주 조퇴했습니다! (+${count}점)`);
+
+        if (GameState.scores[piece.owner] >= 4) {
+          declareVictory(piece.owner);
+          return;
+        }
+
+        finishPieceStep(false);
+        return;
+      }
+
+      // 일반 이동
+      piece.nodeId = dest.destNodeId;
+      piece.route = dest.nextRoute;
+      const otherTeam = piece.owner === 'P1' ? 'P2' : 'P1';
+
+      // 1. [상대 말 포획] -> 맞춤법 참교육
+      const opps = GameState.pieces[otherTeam].filter(o => !o.finished && o.nodeId === piece.nodeId);
+      if (opps.length > 0) {
+        if (piece.owner === 'P1' || GameState.mode === 'pvp') {
+          promptCatchQuiz(piece, opps);
+          return;
+        } else {
+          executeCatchSuccess(piece, opps);
+          return;
+        }
+      }
+
+      // 2. [아군 말 업기] -> 합체
+      const allies = GameState.pieces[piece.owner].filter(a => !a.finished && a.id !== piece.id && a.nodeId === piece.nodeId);
+      if (allies.length > 0) {
+        const ally = allies[0];
+        const combined = [...new Set([...piece.carrying, ...ally.carrying])];
+        piece.carrying = combined;
+        ally.finished = true;
+        ally.nodeId = null;
+
+        sfx.playSpring();
+        triggerPunchBanner(`🚀 업혀가기 개꿀! ${combined.length}단 합체 로봇 가동!`, 'bg-sky-300');
+        showToast(`🤝 말을 업었습니다! (${combined.length}마리 합체)`, '✨');
+        addLog(`🤝 <strong>${piece.owner === 'P1' ? '청팀' : '홍팀'}</strong> 말이 업혔습니다! (총 ${combined.length}마리 콤보)`);
+      } else {
+        sfx.playStep();
+      }
+
+      // 3. [윷판 위 맞춤법 찬스 칸(7번, 17번) 도착 시] -> 찬스권 차감 없이 즉시 맞춤법 찬스 발동!
+      const landedNode = NODES[piece.nodeId];
+      if (landedNode && landedNode.type === 'chance') {
+        renderPieces();
+        renderPendingMoves();
+        highlightPossibleMoves();
+        updateControlUI();
+
+        if (piece.owner === 'P2' && GameState.mode === 'ai') {
+          // AI가 찬스 칸에 도착한 경우 자동 보너스 처리
+          addLog(`⚡ <strong>홍팀(AI)</strong>이 황금 맞춤법 찬스 칸(${landedNode.name})에 도착했습니다!`);
+          showToast(`⚡ 홍팀(AI)이 찬스 칸에 도착해 보너스를 노립니다!`, '💡');
+          finishPieceStep(false);
+          return;
+        }
+
+        triggerPunchBanner(`⚡ 황금 맞춤법 찬스 칸 도착! 무료 찬스 발동!`, 'bg-amber-400');
+        addLog(`⚡ <strong>${piece.owner === 'P1' ? '청팀' : '홍팀'}</strong>이 윷판 위 <strong>[${landedNode.name}]</strong>에 도착하여 무료 맞춤법 찬스가 열립니다!`);
+        setTimeout(() => {
+          openSpellChanceModal(true, () => {
+            finishPieceStep(false);
+          });
+        }, 700);
+        return;
+      }
+
+      finishPieceStep(false);
+    }
+
+    function executeCatchSuccess(piece, opps) {
+      sfx.playSmash();
+      let captured = 0;
+      opps.forEach(o => {
+        captured += o.carrying ? o.carrying.length : 1;
+        o.nodeId = null;
+        o.route = 'outer';
+        o.carrying = [o.id];
+      });
+
+      triggerPunchBanner(`🚨 퇴근 압수! 응~ 원위치로 슝~ (+${captured}마리 포획)`, 'bg-rose-400');
+      showToast(`💥 상대를 잡아 윷을 한 번 더 던집니다!`, '⚔️');
+      addLog(`💥 <strong>${piece.owner === 'P1' ? '청팀' : '홍팀'}</strong>이 상대 말을 잡았습니다! (추가 윷 획득!)`);
+      
+      GameState.canToss = true;
+      finishPieceStep(true);
+    }
+
+    function promptCatchQuiz(piece, opps) {
+      const q = HANGUL_QUIZZES[Math.floor(Math.random() * HANGUL_QUIZZES.length)];
+      
+      // 1단계 화면만 표시
+      DOM.quizStepQuestion.classList.remove('hidden');
+      DOM.quizStepResult.classList.add('hidden');
+      DOM.quizStepCards.classList.add('hidden');
+
+      DOM.quizTag.innerText = "🚨 상대 말 포획 판정 시험!";
+      DOM.quizTitle.innerText = "맞춤법을 맞혀야 포획 인정!";
+      DOM.quizDesc.innerText = "정답 시: 완벽 포획 + 윷 1회 추가 던지기! / 오답 시: 상대 방생 ㅠㅠ";
+      DOM.quizQuestion.innerText = q.q;
+
+      speakText("상대 말을 잡으려면 맞춤법 시험을 통과해야 하느니라!");
+
+      DOM.quizOptions.innerHTML = '';
+      q.opt.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = "py-4 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-black text-lg sm:text-xl rounded-2xl shadow-[0_5px_0_#312e81] transition active:scale-95 cursor-pointer";
+        btn.innerText = optText;
+        btn.onclick = () => {
+          const isCorrect = (optIdx === q.ans);
+          DOM.quizStepQuestion.classList.add('hidden');
+          DOM.quizStepResult.classList.remove('hidden');
+
+          if (isCorrect) {
+            sfx.playCorrect();
+            speakText("정답이오! 상대 말을 시원하게 잡아냈도다!");
+            DOM.quizResEmoji.innerText = "⭕ 🎉";
+            DOM.quizResTitle.innerText = "정답! 완벽하게 맞혔도다!";
+            DOM.quizResTitle.className = "text-2xl sm:text-3xl font-black text-emerald-700 mb-3";
+            DOM.quizResBox.className = "bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-5 mb-6 text-base sm:text-lg font-bold text-slate-800";
+            DOM.quizResBox.innerHTML = `<div class="text-emerald-900 text-lg sm:text-xl mb-1.5">✅ 정답: <strong>${q.opt[q.ans]}</strong></div><div class="text-sm sm:text-base text-slate-600">${q.exp || ''}</div>`;
+            DOM.btnQuizNext.innerText = "⚔️ 상대 말 퇴근 압수하기!";
+            DOM.btnQuizNext.onclick = () => {
+              DOM.quizModal.classList.add('hidden');
+              executeCatchSuccess(piece, opps);
+            };
+          } else {
+            sfx.playWrong();
+            speakText("틀렸도다! 맞춤법을 몰라 상대를 놓쳤구나!");
+            DOM.quizResEmoji.innerText = "❌ 😭";
+            DOM.quizResTitle.innerText = "오답! 세종대왕 뒷목 잡는 소리!";
+            DOM.quizResTitle.className = "text-2xl sm:text-3xl font-black text-rose-700 mb-3";
+            DOM.quizResBox.className = "bg-rose-50 border-2 border-rose-400 rounded-2xl p-5 mb-6 text-base sm:text-lg font-bold text-slate-800";
+            DOM.quizResBox.innerHTML = `<div class="text-rose-900 text-lg sm:text-xl mb-1.5">❌ 정답은 <strong>[${q.opt[q.ans]}]</strong> 이오!</div><div class="text-sm sm:text-base text-slate-600">${q.exp || ''}</div>`;
+            DOM.btnQuizNext.innerText = "😭 눈물을 닦고 계속하기 (포획 실패)";
+            DOM.btnQuizNext.onclick = () => {
+              DOM.quizModal.classList.add('hidden');
+              triggerPunchBanner("세종대왕 분노! 맞춤법 틀려서 방생 🤣", "bg-slate-900");
+              addLog(`❌ 맞춤법 문제에 틀려 상대 말을 잡는 데 실패했습니다...`);
+              finishPieceStep(false);
+            };
+          }
+        };
+        DOM.quizOptions.appendChild(btn);
+      });
+
+      DOM.quizModal.classList.remove('hidden');
+    }
+
+    function finishPieceStep(gotExtraTurn) {
+      renderPieces();
+      renderPendingMoves();
+      highlightPossibleMoves();
+      updateControlUI();
+
+      if (GameState.pendingMoves.length > 0) {
+        checkValidMovesAvailable();
+      } else if (GameState.canToss) {
+        DOM.tossResultText.innerText = '추가 윷을 시원하게 던져주세요!';
+        if (GameState.mode === 'ai' && GameState.currentTurn === 'P2') {
+          setTimeout(aiTossOrMove, 850);
+        }
+      } else {
+        endTurnAndSwitch();
+      }
+    }
+
+    function endTurnAndSwitch() {
+      if (GameState.isGameOver) return;
+      GameState.currentTurn = GameState.currentTurn === 'P1' ? 'P2' : 'P1';
+      GameState.canToss = true;
+      GameState.pendingMoves = [];
+      GameState.selectedMoveIndex = 0;
+
+      const nextName = GameState.currentTurn === 'P1' ? '청팀' : '홍팀';
+      DOM.tossResultText.innerText = `[${nextName}] 어서 윷을 냅다 던져보시게!`;
+
+      renderPieces();
+      renderPendingMoves();
+      highlightPossibleMoves();
+      updateControlUI();
+
+      if (GameState.mode === 'ai' && GameState.currentTurn === 'P2') {
+        setTimeout(aiTossOrMove, 850);
+      } else {
+        speakText(`${nextName}, 어서 윷을 냅다 던져보시게!`);
+      }
+    }
+
+    // 맞춤법 찬스 버튼 클릭 또는 찬스 칸 도착 시 동작 (정답/오답 판정 + 훈·민·정·음 4장 뽑기)
+    function openSpellChanceModal(isBoardTrigger = false, onCompleteCallback = null) {
+      if (GameState.isGameOver) return;
+      sfx.init();
+
+      const activeTeam = GameState.currentTurn;
+
+      // 상단 버튼으로 직접 눌렀을 때의 검증 및 횟수(팀당 3회) 체크
+      if (!isBoardTrigger) {
+        if (GameState.mode === 'ai' && activeTeam === 'P2') {
+          showToast("내 차례(청팀 차례)에 맞춤법 찬스를 써보시게!", "💡");
+          speakText("그대의 차례에 맞춤법 찬스를 써보시게!");
+          return;
+        }
+        if (GameState.chanceRemaining[activeTeam] <= 0) {
+          showToast("이 팀의 맞춤법 찬스권(3회)을 모두 소진하였소!", "🚫");
+          speakText("맞춤법 찬스 세 번을 이미 모두 사용하였도다!");
+          return;
+        }
+        // 찬스권 1회 차감
+        GameState.chanceRemaining[activeTeam] -= 1;
+        updateControlUI();
+      }
+
+      const q = HANGUL_QUIZZES[Math.floor(Math.random() * HANGUL_QUIZZES.length)];
+
+      // 모달 1단계 초기화
+      DOM.quizStepQuestion.classList.remove('hidden');
+      DOM.quizStepResult.classList.add('hidden');
+      DOM.quizStepCards.classList.add('hidden');
+      DOM.drawnCardResult.classList.add('hidden');
+
+      if (isBoardTrigger) {
+        DOM.quizTag.innerText = "⚡ 윷판 황금 찬스 칸 도착! (찬스권 무제한 보너스)";
+        DOM.quizTitle.innerText = "찬스 칸 특별 맞춤법 시험!";
+      } else {
+        const leftCnt = GameState.chanceRemaining[activeTeam];
+        DOM.quizTag.innerText = `💡 세종대왕의 특별 맞춤법 찬스! (남은 횟수: ${leftCnt}/3)`;
+        DOM.quizTitle.innerText = "맞히면 [훈·민·정·음] 찬스카드 뽑기!";
+      }
+      DOM.quizDesc.innerText = "정답 시: [훈·민·정·음] 4장의 비밀 카드 중 1장 뽑기! / 오답 시: 킹받는 혼쭐 빽도(-1) 강제 지급!";
+      DOM.quizQuestion.innerText = q.q;
+
+      speakText(isBoardTrigger ? "황금 찬스 칸에 도착하였구나! 문제를 맞히면 훈민정음 네 장의 카드를 내리겠노라!" : "맞춤법 문제를 맞히면 훈민정음 네 장의 찬스카드를 내리겠노라!");
+
+      DOM.quizOptions.innerHTML = '';
+      q.opt.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = "py-4 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-black text-lg sm:text-xl rounded-2xl shadow-[0_5px_0_#312e81] transition active:scale-95 cursor-pointer";
+        btn.innerText = optText;
+        btn.onclick = () => {
+          const isCorrect = (optIdx === q.ans);
+          DOM.quizStepQuestion.classList.add('hidden');
+          DOM.quizStepResult.classList.remove('hidden');
+
+          if (isCorrect) {
+            sfx.playCorrect();
+            speakText("정답이오! 이제 훈, 민, 정, 음 네 장의 카드 중 하나를 골라보시게!");
+            DOM.quizResEmoji.innerText = "⭕ 🎊";
+            DOM.quizResTitle.innerText = "정답이오! 한글 천재 인정!";
+            DOM.quizResTitle.className = "text-2xl sm:text-3xl font-black text-emerald-700 mb-3";
+            DOM.quizResBox.className = "bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-5 mb-6 text-base sm:text-lg font-bold text-slate-800";
+            DOM.quizResBox.innerHTML = `<div class="text-emerald-900 text-lg sm:text-xl mb-1.5">✅ 정답: <strong>${q.opt[q.ans]}</strong></div><div class="text-sm sm:text-base text-slate-600">${q.exp || ''}</div>`;
+            DOM.btnQuizNext.innerText = "🃏 [훈·민·정·음] 4장 카드 뽑으러 가기!";
+            DOM.btnQuizNext.onclick = () => {
+              showChanceCardSelection(onCompleteCallback);
+            };
+          } else {
+            sfx.playWrong();
+            speakText("틀렸도다! 세종대왕이 노하여 혼쭐 빽도 패를 내리노라!");
+            DOM.quizResEmoji.innerText = "❌ ⚡";
+            DOM.quizResTitle.innerText = "틀렸도다! 에끼 이 사람아!";
+            DOM.quizResTitle.className = "text-2xl sm:text-3xl font-black text-rose-700 mb-3";
+            DOM.quizResBox.className = "bg-rose-50 border-2 border-rose-400 rounded-2xl p-5 mb-6 text-base sm:text-lg font-bold text-slate-800";
+            DOM.quizResBox.innerHTML = `<div class="text-rose-900 text-lg sm:text-xl mb-1.5">❌ 정답은 <strong>[${q.opt[q.ans]}]</strong> 이오!</div><div class="text-sm sm:text-base text-slate-600">${q.exp || ''}</div>`;
+            DOM.btnQuizNext.innerText = "😭 벌칙 받기 (혼쭐 빽도 -1 패 수령)";
+            DOM.btnQuizNext.onclick = () => {
+              DOM.quizModal.classList.add('hidden');
+              triggerPunchBanner("세종대왕 극대노! 혼쭐 빽도(-1) 패 강제 증정 ㅠㅠ", "bg-slate-900");
+              GameState.pendingMoves.push({ id: Date.now() + Math.random(), name: '혼쭐빽도', steps: -1 });
+              GameState.selectedMoveIndex = GameState.pendingMoves.length - 1;
+              renderPendingMoves();
+              highlightPossibleMoves();
+              updateControlUI();
+              if (onCompleteCallback) onCompleteCallback();
+            };
+          }
+        };
+        DOM.quizOptions.appendChild(btn);
+      });
+
+      DOM.quizModal.classList.remove('hidden');
+    }
+
+    // 4장의 랜덤 병맛 찬스카드 뒷면(훈·민·정·음)을 보여주고 뽑게 하는 함수
+    function showChanceCardSelection(onCompleteCallback = null) {
+      DOM.quizStepResult.classList.add('hidden');
+      DOM.quizStepCards.classList.remove('hidden');
+      DOM.drawnCardResult.classList.add('hidden');
+
+      // 카드 풀에서 무작위 4장 추출하여 훈·민·정·음 완성!
+      const shuffled = [...CHANCE_CARDS_POOL].sort(() => Math.random() - 0.5).slice(0, 4);
+      DOM.chanceCardsContainer.innerHTML = '';
+
+      let hasPicked = false;
+      const labels = ['훈(訓)', '민(民)', '정(正)', '음(音)'];
+      const badgeColors = ['bg-blue-600', 'bg-indigo-600', 'bg-purple-600', 'bg-rose-600'];
+
+      shuffled.forEach((card, idx) => {
+        const cardBtn = document.createElement('button');
+        cardBtn.type = 'button';
+        cardBtn.className = "h-44 rounded-2xl bg-slate-900 hover:bg-slate-800 border-4 border-indigo-400 shadow-lg flex flex-col items-center justify-center p-3 text-white transition transform hover:-translate-y-1 active:scale-95 cursor-pointer";
+        cardBtn.innerHTML = `
+          <div class="text-3xl sm:text-4xl mb-2">👑</div>
+          <div class="font-black text-base sm:text-lg text-white ${badgeColors[idx]} px-3.5 py-1 rounded-full shadow">${labels[idx]}</div>
+          <div class="text-xs font-bold mt-2.5 text-slate-300">터치하여 개봉!</div>
+        `;
+
+        cardBtn.onclick = () => {
+          if (hasPicked) return;
+          hasPicked = true;
+          sfx.playSpring();
+          speakText(`${labels[idx]} 카드 개봉! ${card.title} 당첨이오!`);
+
+          // 선택한 카드를 앞면으로 뒤집기 연출
+          cardBtn.className = "h-44 rounded-2xl bg-indigo-50 border-4 border-indigo-600 shadow-xl flex flex-col items-center justify-center p-3 text-slate-900 scale-105 ring-4 ring-indigo-300";
+          cardBtn.innerHTML = `
+            <div class="text-4xl mb-2 animate-bounce">${card.icon}</div>
+            <div class="font-black text-xs sm:text-sm text-indigo-950 leading-snug break-keep">${card.title}</div>
+          `;
+
+          // 결과 안내 박스에 상세 설명 노출
+          DOM.drawnCardTitle.innerText = `${card.icon} ${card.title}`;
+          DOM.drawnCardDesc.innerText = card.desc;
+          DOM.drawnCardResult.classList.remove('hidden');
+
+          DOM.btnApplyCard.onclick = () => {
+            DOM.quizModal.classList.add('hidden');
+            card.effect();
+            GameState.selectedMoveIndex = Math.max(0, GameState.pendingMoves.length - 1);
+            renderPieces();
+            renderPendingMoves();
+            highlightPossibleMoves();
+            updateControlUI();
+            showToast("훈민정음 찬스카드 효과가 적용되었습니다!", "✨");
+            if (onCompleteCallback) onCompleteCallback();
+          };
+        };
+
+        DOM.chanceCardsContainer.appendChild(cardBtn);
+      });
+    }
+
+    function aiTossOrMove() {
+      if (GameState.isGameOver || GameState.currentTurn !== 'P2' || GameState.mode !== 'ai') return;
+      if (GameState.canToss) {
+        performToss();
+      } else if (GameState.pendingMoves.length > 0) {
+        aiPerformBestMove();
+      }
+    }
+
+    function aiPerformBestMove() {
+      if (GameState.isGameOver || GameState.currentTurn !== 'P2' || GameState.pendingMoves.length === 0) return;
+
+      const aiPieces = GameState.pieces.P2.filter(p => !p.finished);
+      const p1Pieces = GameState.pieces.P1.filter(p => !p.finished && p.nodeId !== null);
+
+      let bestChoice = null;
+      let bestScore = -9999;
+
+      GameState.pendingMoves.forEach((move, mIdx) => {
+        aiPieces.forEach(piece => {
+          const dest = calculateDestination(piece, move.steps);
+          if (!dest) return;
+
+          let score = 0;
+          if (dest.isGoal) {
+            score += 500 * (piece.carrying ? piece.carrying.length : 1);
+          } else {
+            const canCatch = p1Pieces.some(op => op.nodeId === dest.destNodeId);
+            if (canCatch) score += 300;
+
+            const canStack = aiPieces.some(al => al.id !== piece.id && al.nodeId === dest.destNodeId);
+            if (canStack) score += 120;
+
+            if ([5, 10, 22].includes(dest.destNodeId)) score += 80;
+            if (piece.nodeId !== null) score += 30;
+            score += move.steps * 5;
+          }
+
+          if (score > bestScore) {
+            bestScore = score;
+            bestChoice = { mIdx, piece };
+          }
+        });
+      });
+
+      if (bestChoice) {
+        GameState.selectedMoveIndex = bestChoice.mIdx;
+        renderPendingMoves();
+        handlePieceSelectAndMove(bestChoice.piece);
+      } else {
+        GameState.pendingMoves = [];
+        endTurnAndSwitch();
+      }
+    }
+
+    function updateControlUI() {
+      const isP1 = GameState.currentTurn === 'P1';
+      DOM.p1Card.className = `flex items-center space-x-3.5 px-4 py-3 rounded-2xl transition duration-200 ${
+        isP1 ? 'bg-blue-50 border-3 border-blue-600 shadow-md scale-105' : 'opacity-50 bg-slate-50 border-2 border-slate-200'
+      }`;
+      DOM.p2Card.className = `flex items-center space-x-3.5 px-4 py-3 rounded-2xl transition duration-200 ${
+        !isP1 ? 'bg-rose-50 border-3 border-rose-600 shadow-md scale-105' : 'opacity-50 bg-slate-50 border-2 border-slate-200'
+      }`;
+
+      DOM.p1TurnBadge.classList.toggle('hidden', !isP1);
+      DOM.p2TurnBadge.classList.toggle('hidden', isP1);
+
+      // 팀별 남은 맞춤법 찬스권 표시 업데이트
+      if (DOM.p1ChanceLeft) DOM.p1ChanceLeft.innerText = GameState.chanceRemaining.P1;
+      if (DOM.p2ChanceLeft) DOM.p2ChanceLeft.innerText = GameState.chanceRemaining.P2;
+      const curTeamChance = GameState.chanceRemaining[GameState.currentTurn];
+      if (DOM.btnQuizChanceText) {
+        DOM.btnQuizChanceText.innerText = `맞춤법 찬스 (${curTeamChance}/3)`;
+      }
+      if (DOM.btnQuizChance) {
+        const disableChance = curTeamChance <= 0 || (GameState.mode === 'ai' && !isP1);
+        DOM.btnQuizChance.classList.toggle('opacity-50', disableChance);
+      }
+
+      const isAITurn = (GameState.mode === 'ai' && GameState.currentTurn === 'P2');
+      const canClickToss = GameState.canToss && !GameState.isTossingAnim && !GameState.isGameOver && !isAITurn;
+
+      DOM.btnToss.disabled = !canClickToss;
+      if (canClickToss) {
+        DOM.btnToss.classList.remove('opacity-50', 'cursor-not-allowed');
+        DOM.btnTossLabel.innerText = '윷 냅다 던지기!';
+        DOM.tossIndicator.innerText = '던질 차례!';
+        DOM.tossIndicator.className = 'text-sm font-extrabold px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border-2 border-emerald-400';
+      } else {
+        DOM.btnToss.classList.add('opacity-50', 'cursor-not-allowed');
+        if (isAITurn) {
+          DOM.btnTossLabel.innerText = '집현전 AI 학자 고민 중...';
+          DOM.tossIndicator.innerText = 'AI 차례';
+        } else if (GameState.pendingMoves.length > 0) {
+          DOM.btnTossLabel.innerText = '말을 클릭해 이동하세요!';
+          DOM.tossIndicator.innerText = '말 이동 대기';
+        } else {
+          DOM.btnTossLabel.innerText = '잠시만 기다리시게...';
+          DOM.tossIndicator.innerText = '진행 중';
+        }
+        DOM.tossIndicator.className = 'text-sm font-extrabold px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-800 border-2 border-indigo-300';
+      }
+    }
+
+    function declareVictory(winnerTeam) {
+      GameState.isGameOver = true;
+      sfx.playCorrect();
+      const winName = winnerTeam === 'P1' ? '훈민 청팀' : (GameState.mode === 'ai' ? '정음 홍팀(AI)' : '정음 홍팀(2P)');
+      DOM.victoryTitle.innerText = `${winName} 조퇴 성공!`;
+      DOM.victoryDesc.innerText = `모든 말이 세종대왕의 가호 아래 무사히 퇴근에 성공했습니다!`;
+      DOM.victoryModal.classList.remove('hidden');
+      speakText(`축하하오! ${winName}이 최종 승리하였도다!`);
+      addLog(`🏆 <strong>${winName}</strong>이 4개의 말을 모두 완주시켜 최종 승리했습니다!`);
+      updateControlUI();
+    }
+
+    function resetGame() {
+      GameState.currentTurn = 'P1';
+      GameState.canToss = true;
+      GameState.pendingMoves = [];
+      GameState.selectedMoveIndex = 0;
+      GameState.scores = { P1: 0, P2: 0 };
+      GameState.chanceRemaining = { P1: 3, P2: 3 };
+      GameState.isGameOver = false;
+      GameState.isTossingAnim = false;
+
+      ['P1', 'P2'].forEach(team => {
+        GameState.pieces[team] = [0, 1, 2, 3].map(id => ({
+          id,
+          owner: team,
+          nodeId: null,
+          route: 'outer',
+          carrying: [id],
+          finished: false
+        }));
+      });
+
+      DOM.victoryModal.classList.add('hidden');
+      DOM.quizModal.classList.add('hidden');
+      DOM.tossResultText.innerText = '어서 윷을 냅다 던져보시게!';
+      DOM.gameLogs.innerHTML = `<div class="text-indigo-700 font-extrabold">✨ 세종 28년, 신명나는 훈민정음 판세가 새로 시작되었도다!</div>`;
+
+      renderPieces();
+      renderPendingMoves();
+      highlightPossibleMoves();
+      updateControlUI();
+    }
+
+    DOM.btnToss.addEventListener('click', handleTossAction);
+    DOM.btnRestart.addEventListener('click', () => {
+      resetGame();
+      showToast('새 판이 벌어졌습니다!', '🎲');
+      speakText('새 판이 벌어졌도다! 어서 윷을 냅다 던져보시게!');
+    });
+    DOM.btnVictoryRestart.addEventListener('click', () => {
+      resetGame();
+      showToast('새 판이 벌어졌습니다!', '🎲');
+      speakText('새 판이 벌어졌도다! 어서 윷을 냅다 던져보시게!');
+    });
+
+    const btnSpeakCue = document.getElementById('btn-speak-cue');
+    if (btnSpeakCue) {
+      btnSpeakCue.addEventListener('click', () => {
+        const currentMsg = DOM.tossResultText.innerText || '어서 윷을 냅다 던져보시게!';
+        speakText(currentMsg);
+      });
+    }
+
+    DOM.btnQuizChance.addEventListener('click', () => openSpellChanceModal(false, null));
+    if (DOM.btnQuizClose) {
+      DOM.btnQuizClose.addEventListener('click', () => {
+        DOM.quizModal.classList.add('hidden');
+      });
+    }
+
+    // 시작 화면(인트로 메뉴) 모드 선택 및 시작 버튼 이벤트 연결
+    if (DOM.startModeAi && DOM.startModePvp) {
+      DOM.startModeAi.addEventListener('click', () => {
+        GameState.mode = 'ai';
+        DOM.modeCheckbox.checked = false;
+        DOM.matchModeDisplay.innerText = '인공지능 대전';
+        DOM.p2Name.innerText = '정음 홍팀(AI)';
+        DOM.startModeAi.className = "py-4 px-4 rounded-2xl font-black text-base sm:text-lg border-3 border-slate-900 bg-indigo-600 text-white shadow-[0_5px_0_#0f172a] transition cursor-pointer flex flex-col items-center gap-1";
+        DOM.startModePvp.className = "py-4 px-4 rounded-2xl font-black text-base sm:text-lg border-3 border-slate-900 bg-white text-slate-800 hover:bg-slate-100 shadow-[0_5px_0_#0f172a] transition cursor-pointer flex flex-col items-center gap-1";
+      });
+
+      DOM.startModePvp.addEventListener('click', () => {
+        GameState.mode = 'pvp';
+        DOM.modeCheckbox.checked = true;
+        DOM.matchModeDisplay.innerText = '2인 맞고전';
+        DOM.p2Name.innerText = '정음 홍팀(2P)';
+        DOM.startModePvp.className = "py-4 px-4 rounded-2xl font-black text-base sm:text-lg border-3 border-slate-900 bg-indigo-600 text-white shadow-[0_5px_0_#0f172a] transition cursor-pointer flex flex-col items-center gap-1";
+        DOM.startModeAi.className = "py-4 px-4 rounded-2xl font-black text-base sm:text-lg border-3 border-slate-900 bg-white text-slate-800 hover:bg-slate-100 shadow-[0_5px_0_#0f172a] transition cursor-pointer flex flex-col items-center gap-1";
+      });
+    }
+
+    if (DOM.btnStartGame) {
+      DOM.btnStartGame.addEventListener('click', () => {
+        sfx.init();
+        sfx.playCorrect();
+        DOM.startScreen.classList.add('hidden');
+        resetGame();
+        showToast('나랏말싸미 윷가락에 달아 대첩이 시작되었도다!', '👑');
+        speakText('나랏말싸미 윷가락에 달아 말판과 서로 사맛디 아니할쎄!');
+      });
+    }
+
+    DOM.btnSound.addEventListener('click', () => {
+      sfx.enabled = !sfx.enabled;
+      DOM.soundIcon.innerText = sfx.enabled ? '🔊' : '🔇';
+      DOM.soundText.innerText = sfx.enabled ? '소리 켬' : '소리 끔';
+      showToast(sfx.enabled ? '사운드가 켜졌습니다.' : '사운드가 꺼졌습니다.', sfx.enabled ? '🔊' : '🔇');
+    });
+
+    DOM.modeCheckbox.addEventListener('change', (e) => {
+      GameState.mode = e.target.checked ? 'pvp' : 'ai';
+      DOM.matchModeDisplay.innerText = e.target.checked ? '2인 맞고전' : '인공지능 대전';
+      DOM.p2Name.innerText = e.target.checked ? '정음 홍팀(2P)' : '정음 홍팀(AI)';
+      showToast(e.target.checked ? '2인 친구 대전 모드로 변경!' : 'AI 대전 모드로 변경!', '👥');
+      resetGame();
+    });
+
+    window.addEventListener('load', () => {
+      renderBoardNodes();
+      resetGame();
+    });
+  </script>
+</body>
+</html>
