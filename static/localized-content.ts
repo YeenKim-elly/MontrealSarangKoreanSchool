@@ -77,6 +77,7 @@ const en: Translation = {
   art: ["Visual arts", "Creative projects using a variety of materials to express ideas and tell stories"],
   music: ["Music", "Explore sound and culture through instruments and song"],
   culture: ["Korean culture", "Explore living Korean traditions through history, games and seasonal celebrations"],
+  history: ["Korean history", "Explore key people and events in Korean history and see how different historical periods connect"],
  },
  roles: {"교장":"Principal", "교감":"Vice-principal", "성인반 담임":"Adult Korean teacher", "0반 담임":"Level 0 teacher", "1반 담임":"Level 1 teacher", "2반 담임":"Level 2 teacher", "3반 담임":"Level 3 teacher", "4반 담임":"Level 4 teacher"},
  bios: {
@@ -170,6 +171,7 @@ const fr: Translation = {
   art: ["Arts visuels", "Des projets créatifs pour exprimer des idées et raconter des histoires avec différents matériaux"],
   music: ["Musique", "Découvrir les sons et la culture par les instruments et le chant"],
   culture: ["Culture coréenne", "Découvrir les traditions vivantes de la Corée par l’histoire, les jeux et les fêtes saisonnières"],
+  history: ["Histoire de la Corée", "Découvrir les personnages et les événements marquants de l’histoire coréenne et comprendre les liens entre les grandes périodes"],
  },
  roles: {"교장":"Direction", "교감":"Direction adjointe", "성인반 담임":"Cours de coréen pour adultes", "0반 담임":"Groupe de niveau 0", "1반 담임":"Groupe de niveau 1", "2반 담임":"Groupe de niveau 2", "3반 담임":"Groupe de niveau 3", "4반 담임":"Groupe de niveau 4"},
  bios: {

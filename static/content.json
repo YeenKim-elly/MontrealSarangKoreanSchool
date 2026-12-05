@@ -181,6 +181,12 @@
       "name": "한국 문화",
       "description": "역사·놀이·절기를 통해 만나는 살아 있는 한국 문화",
       "icon": "한"
+    },
+    {
+      "id": "history",
+      "name": "한국사",
+      "description": "한국사의 주요 인물과 사건을 살펴보고, 시대의 흐름을 이해하는 수업",
+      "icon": "史"
     }
   ],
   "contentVersion": 2,
