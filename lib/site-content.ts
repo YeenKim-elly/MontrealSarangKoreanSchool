@@ -28,8 +28,8 @@ export const defaultContent:SiteContent={
 };
 
 const leadership:Teacher[]=[
- {id:"principal",name:"김성수 목사님",role:"교장",bio:""},
- {id:"vice-principal",name:"여진숙 권사님",role:"교감",bio:""}
+ {id:"principal",name:"김성수 목사",role:"교장",bio:""},
+ {id:"vice-principal",name:"여진숙 권사",role:"교감",bio:""}
 ];
 const classDetails:Record<string,{goals:string;activities:string}>={
  "class-0":{goals:"교사의 짧은 말을 듣고 따라 하며 익숙한 낱말과 표현을 사용합니다. 놀이 속에서 한글의 소리와 모양에 관심을 갖고 수업에 즐겁게 참여하는 습관을 기릅니다.",activities:"동요와 율동, 그림책 함께 읽기, 그림·낱말 카드 놀이, 자기 이름 찾기, 선 긋기와 색칠하기"},

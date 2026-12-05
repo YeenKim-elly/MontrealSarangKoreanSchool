@@ -110,14 +110,14 @@
     },
     {
       "id": "principal",
-      "name": "김성수 목사님",
+      "name": "김성수 목사",
       "role": "교장",
       "bio": "신앙의 본과 따뜻한 미소로 아이들의 배움을 늘 격려해 주시는 교장 선생님입니다.",
       "photo": "/images/teachers/principal.webp"
     },
     {
       "id": "vice-principal",
-      "name": "여진숙 권사님",
+      "name": "여진숙 권사",
       "role": "교감",
       "bio": "하나님과 아이들을 사랑하는 마음으로 다음 세대를 세우는 일에 헌신하는 교감 선생님입니다.",
       "photo": "/images/teachers/vice-principal.webp"
@@ -153,7 +153,8 @@
       "id": "8c9d4481-051a-4442-80e5-76213dbb81af",
       "name": "오종훈",
       "role": "2반 담임",
-      "bio": ""
+      "bio": "학생들의 작은 목소리에도 귀 기울이며, 아이들 스스로의 가능성을 믿고 나아갈 수 있도록, 긍정적인 에너지를 심어줄 수 있도록 최선을 다하겠습니다.",
+      "photo": "/images/teachers/oh-jonghun.webp"
     }
   ],
   "programs": [

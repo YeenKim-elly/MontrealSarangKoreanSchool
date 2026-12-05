@@ -199,6 +199,9 @@ footer strong{font-family:var(--calligraphy);font-size:26px;line-height:1.1;font
 .language-switch :focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .has-language-switch .brand span{white-space:normal}
 .has-language-switch .header-actions{margin-left:auto}
+.mobile-links .mobile-class-link{display:grid;grid-template-columns:minmax(6.5rem,36%) minmax(0,1fr);align-items:start;justify-content:stretch;column-gap:12px}
+.mobile-class-link span,.mobile-class-link small{min-width:0;line-height:1.4;overflow-wrap:break-word}
+.mobile-class-link small{padding-top:2px}
 html:is([lang="en"],[lang="fr"]) .book-cover-name{font-size:clamp(42px,7vw,100px);white-space:normal;overflow-wrap:anywhere}
 @media(max-width:600px){html:is([lang="en"],[lang="fr"]) .has-language-switch .brand{font-size:21px}}
 @media(max-width:1140px){html[lang="fr"] .has-language-switch .desktop-nav{display:none}html[lang="fr"] .has-language-switch .mobile-menu-button{display:flex}}

@@ -86,6 +86,7 @@ const en: Translation = {
   "d1f72cc4-b11a-478d-be67-a2066c54b251": "Drawing on experience as a university teaching assistant and years of tutoring and mentoring, this teacher explains ideas clearly and kindly at a level children can follow.",
   "16a6220a-8147-4664-b9e9-5c12057ab94f": "With years of experience in language education and writing instruction, this teacher helps children read closely and organize their ideas. Students learn to compare viewpoints, explain their opinions with evidence and build clear, well-supported arguments.",
   "7164916b-99ae-44c3-855d-3e6c98514657": "Let's take your Korean skills to the next level through fun and practical lessons!",
+  "8c9d4481-051a-4442-80e5-76213dbb81af": "I’ll listen to every student, including those who speak up quietly, and do my best to encourage children to believe in what they can do and move forward with confidence.",
  },
  photos: {
   "06": ["Students smiling for a classroom photo", "A happy moment in class"],
@@ -178,6 +179,7 @@ const fr: Translation = {
   "d1f72cc4-b11a-478d-be67-a2066c54b251": "Forte de son expérience comme auxiliaire d’enseignement à l’université et de plusieurs années de tutorat et de mentorat, cette enseignante explique les notions avec clarté et bienveillance, à la portée des enfants.",
   "16a6220a-8147-4664-b9e9-5c12057ab94f": "Grâce à plusieurs années d’expérience en enseignement des langues et de l’écriture, cette personne aide les enfants à lire en profondeur et à structurer leurs idées. Les élèves comparent des points de vue, justifient leurs opinions et apprennent à rédiger des textes clairs et bien argumentés.",
   "7164916b-99ae-44c3-855d-3e6c98514657": "Améliorons ensemble votre coréen grâce à des cours amusants et pratiques!",
+  "8c9d4481-051a-4442-80e5-76213dbb81af": "Je serai à l’écoute de chaque élève, y compris des plus discrets, et je ferai de mon mieux pour encourager les enfants à croire en leurs capacités et à avancer avec confiance.",
  },
  photos: {
   "06": ["Des élèves sourient pour une photo en classe", "Un beau moment en classe"],
