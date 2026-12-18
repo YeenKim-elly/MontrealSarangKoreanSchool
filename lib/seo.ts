@@ -16,8 +16,8 @@ export function pageMetadata(content:SiteContent,{path="/",title,description}:{p
   metadataBase:new URL(origin),title:pageTitle,description:summary,
   alternates:{canonical:new URL(path,origin).href},
   robots:{index:true,follow:true},
-  openGraph:{type:"website",locale:"ko_KR",siteName:name,title:pageTitle,description:summary,url:new URL(path,origin).href,images:[{url:"/images/sarang-ink-hero.webp",width:1536,height:1024,alt:`${name} · 한글로 이어지는 우리`}]},
-  twitter:{card:"summary_large_image",title:pageTitle,description:summary,images:["/images/sarang-ink-hero.webp"]},
+  openGraph:{type:"website",locale:"ko_KR",siteName:name,title:pageTitle,description:summary,url:new URL(path,origin).href,images:[{url:"/logo.png",width:1254,height:1254,type:"image/png",alt:name}]},
+  twitter:{card:"summary",title:pageTitle,description:summary,images:["/logo.png"]},
   ...(env.GOOGLE_SITE_VERIFICATION?{verification:{google:env.GOOGLE_SITE_VERIFICATION}}:{}),
  };
 }
