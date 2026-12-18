@@ -139,9 +139,9 @@ export default function SiteClient({initialContent,page="home",classId,staticMod
    {page==="resources"&&<Resources basePath={basePath} language={language}/>}
    {page==="home"&&<>
     <section className="hero home-hero">
-     <div className="hero-copy"><span className="eyebrow">{current.schoolName} <span aria-hidden="true"> / </span> MONTRÉAL</span>
+     <div className="hero-copy"><span className="eyebrow">MONTRÉAL · CANADA</span>
       {admin?<><Field label="홈 제목" value={current.heroTitle} onChange={v=>setField("heroTitle",v)}/><Field label="홈 소개" value={current.heroText} multiline onChange={v=>setField("heroText",v)}/></>:<><h1 className="home-title">{current.heroTitle==="한글로 이어지는 우리"?<>한글로 이어지는<br/><em>우리</em></>:current.heroTitle}</h1><p>{current.heroText}</p></>}
-      <div className="hero-actions"><SiteLink className="primary-link" href="/classes">{copy.exploreClasses}<ArrowRight size={18}/></SiteLink><SiteLink className="home-secondary-link" href="/about">{copy.about}</SiteLink></div>
+      <div className="hero-actions"><SiteLink className="primary-link" href="https://forms.gle/YRUp6xC3Z4L9cRTdA" target="_blank" rel="noopener noreferrer">{copy.registerNow}<ArrowRight size={18}/></SiteLink><SiteLink className="home-secondary-link" href="/classes">{copy.exploreClasses}</SiteLink></div>
      </div>
      <figure className="home-illustration">
       <SiteImage className="book-reveal-art" src="/images/sarang-ink-hero.webp" width="1536" height="1024" fetchPriority="high" alt={copy.heroImage}/>
