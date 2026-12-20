@@ -89,7 +89,7 @@
       border-radius: 9999px;
     }
   </style>
-  <link rel="stylesheet" href="./yutnori-layout.css?v=20261220-chance">
+  <link rel="stylesheet" href="./yutnori-layout.css?v=20261220-content">
 </head>
 <body class="yut-app bg-hangul-pop min-h-screen text-slate-900 flex flex-col justify-between overflow-x-hidden">
 
@@ -132,9 +132,15 @@
         </div>
       </div>
 
+      <div class="quiz-level-picker">
+        <label for="quiz-difficulty">맞춤법 난이도</label>
+        <select id="quiz-difficulty">
+          <option value="mixed">전체 (150문제)</option><option value="beginner">초급 (50문제)</option><option value="intermediate">중급 (50문제)</option><option value="advanced">고급 (50문제)</option>
+        </select>
+      </div>
       <!-- 핵심 규칙 요약 -->
       <div class="text-left bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 mb-8 text-sm sm:text-base font-bold text-slate-700 space-y-1.5">
-        <div>💡 <strong>맞춤법 찬스권:</strong> 자기 팀의 턴 5회 완료마다 1개 충전 (최대 3개, 시작 시 1개, 최대 보유 중 충전 정지). 윷·모와 잡기로 얻는 추가 던지기는 같은 턴입니다. 정답 시 <span class="text-indigo-700 font-black">[훈·민·정·음] 4장</span>의 병맛 찬스카드 중 1장 뽑기!</div>
+        <div>💡 <strong>맞춤법 찬스권:</strong> 자기 팀의 턴 5회 완료마다 1개 충전 (최대 3개, 시작 시 1개, 최대 보유 중 충전 정지). 윷·모와 잡기로 얻는 추가 던지기는 같은 턴입니다. 정답 시 <span class="text-indigo-700 font-black">[훈·민·정·음] 4장</span>의 찬스카드 중 1장 뽑기! 카드 20종: 행운 12 · 작은 벌칙 4 · 상황·모험 4.</div>
         <div>⚡ <strong>윷판 위 황금 찬스 칸 (2곳):</strong> 북2·남2 <span class="text-amber-700 font-black">[⚡찬스]</span> 칸에 도착하면 횟수 차감 없이 즉시 찬스 뽑기 발동!</div>
       </div>
 
@@ -495,6 +501,8 @@
   </div>
 
   <script src="./yutnori-chance.js?v=20261220-2"></script>
+  <script src="./yutnori-content.js?v=1"></script>
+  <script src="./yutnori-cards.js?v=1"></script>
   <script>
     const Chance = globalThis.YutChance;
     /* 사운드 효과음 엔진 */
@@ -695,134 +703,11 @@
     };
     const GOAL_NODE_ID = 999;
 
-    // 한글 맞춤법 퀴즈 은행
-    const HANGUL_QUIZZES = [
-      { q: "이번 일은 정말 기가 막히고 ( ? )", opt: ["어이없다", "어의없다"], ans: 0, exp: "'어이없다'가 맞습니다! (맷돌 손잡이 '어이'가 빠져 황당하다는 뜻)" },
-      { q: "그렇게 막 먹으면 ( ? )", opt: ["안 돼", "안 되"], ans: 0, exp: "'되어'의 줄임말이므로 '돼'가 맞습니다! (하/해 대입법)" },
-      { q: "내일까지 과제를 ( ? ) 해요.", opt: ["해야 돼요", "해야 되요"], ans: 0, exp: "'되+어요'가 줄어든 말이므로 '돼요'가 항상 정답!" },
-      { q: "시간이 ( ? ) 지나갔네 벌써!", opt: ["금세", "금새"], ans: 0, exp: "'금시에'가 줄어든 말은 '금세'입니다!" },
-      { q: "감기가 어제보다 훨씬 ( ? ) 것 같아.", opt: ["나은", "낳은"], ans: 0, exp: "병이 고쳐지거나 더 좋은 것은 '나은'! (아기를 낳다 X)" },
-      { q: "오늘이 ( ? ) 인지 아는 사람?", opt: ["며칠", "몇일"], ans: 0, exp: "언제나 '며칠'만 표준어입니다! ('몇일'은 없는 말)" },
-      { q: "교수님, 내일 연구실에서 ( ? )", opt: ["봬요", "뵈요"], ans: 0, exp: "'뵈어요'의 줄임말이므로 '봬요'가 올바른 표현!" },
-      { q: "세상에 이런 ( ? ) 일이 다 있네!", opt: ["희한한", "희안한"], ans: 0, exp: "매우 드물고 신기하다는 뜻의 한자어는 '희한한'!" },
-      { q: "소풍 갈 생각에 가슴이 ( ? )", opt: ["설렌다", "설레인다"], ans: 0, exp: "기본형이 '설레다'이므로 '설렌다'가 맞습니다!" },
-      { q: "퀴즈 정답을 ( ? ) 상금을 탑니다.", opt: ["맞혀야", "맞추어야"], ans: 0, exp: "문제의 정답을 골라내는 것은 '맞히다(맞혀야)'!" },
-      { q: "오늘 점심 메뉴는 구수한 김치( ? )", opt: ["찌개", "찌게"], ans: 0, exp: "보글보글 끓이는 음식은 언제나 '찌개'!" },
-      { q: "짐이 아주 ( ? )해서 이동하기 편해.", opt: ["단출", "단촐"], ans: 0, exp: "식구나 짐이 간편하다는 뜻은 '단출하다'!" },
-      { q: "그 친구 태도가 참 ( ? ) 못마땅해.", opt: ["어쭙잖아", "어줍잖아"], ans: 0, exp: "비웃을 만하게 건방지다는 뜻은 '어쭙잖다'!" },
-      { q: "바람에 문이 쾅 ( ? )", opt: ["닫혔다", "닫쳤다"], ans: 0, exp: "'닫다'의 피동 표현은 '닫히다(닫혔다)'입니다!" },
-      { q: "친구에게 지우개를 ( ? )", opt: ["빌려줬다", "빌러줬다"], ans: 0, exp: "'빌리다 + 어 + 주다'이므로 '빌려줬다'가 맞습니다!" }
-    ];
-
-    // 병맛 찬스카드 목록 정의
-    const CHANCE_CARDS_POOL = [
-      {
-        id: 'king_stride',
-        icon: '🚀',
-        title: '세종대왕 축지법 (모 +5칸)',
-        desc: '집현전 로켓 부스터 가동! 즉시 5칸 전진하는 [축지법 모] 패를 획득하고 바로 이동할 수 있습니다!',
-        effect: () => {
-          GameState.pendingMoves.push({ id: Date.now() + Math.random(), name: '축지법(모)', steps: 5 });
-          triggerPunchBanner('🚀 세종대왕 축지법! +5칸 로켓 패 지급!', 'bg-amber-300');
-          addLog('🃏 <strong>[병맛 찬스카드]</strong> 세종대왕 축지법 발동! (+5칸 패 획득)');
-        }
-      },
-      {
-        id: 'center_warp',
-        icon: '🌪️',
-        title: '방아간 강제 워프권',
-        desc: '내 말 하나를 윷판 한가운데 [방아(중앙)] 거점으로 즉시 순간이동시킵니다!',
-        effect: () => {
-          const team = GameState.currentTurn === 'P1' ? 'P1' : (GameState.mode === 'pvp' ? 'P2' : 'P1');
-          const candidates = GameState.pieces[team].filter(p => !p.finished && p.nodeId !== 22);
-          if (candidates.length > 0) {
-            const target = candidates[0];
-            target.nodeId = 22;
-            target.route = 'center';
-            // 상대 말이 방아에 있으면 잡아버림
-            const oppTeam = team === 'P1' ? 'P2' : 'P1';
-            const opps = GameState.pieces[oppTeam].filter(o => !o.finished && o.nodeId === 22);
-            opps.forEach(o => { o.nodeId = null; o.route = 'outer'; o.carrying = [o.id]; });
-            triggerPunchBanner('🌪️ 훈민정음 블랙홀! 중앙 방아로 즉시 워프!', 'bg-sky-300');
-            addLog('🃏 <strong>[병맛 찬스카드]</strong> 아군 말이 중앙 방아(22번)로 순간이동했습니다!');
-          } else {
-            GameState.pendingMoves.push({ id: Date.now() + Math.random(), name: '보너스윷', steps: 4 });
-            triggerPunchBanner('🎁 워프할 말이 없어 +4칸 [윷] 패로 대체 지급!', 'bg-sky-300');
-          }
-        }
-      },
-      {
-        id: 'opp_backdo',
-        icon: '🦀',
-        title: '상대방 문워크 강제 후진',
-        desc: '윷판 위에 나와 있는 상대방 말 하나를 뒤로 1칸 강제 후진시킵니다! (없으면 내게 +3칸 걸 패 지급)',
-        effect: () => {
-          const myTeam = GameState.currentTurn === 'P1' ? 'P1' : (GameState.mode === 'pvp' ? 'P2' : 'P1');
-          const oppTeam = myTeam === 'P1' ? 'P2' : 'P1';
-          const activeOpps = GameState.pieces[oppTeam].filter(p => !p.finished && p.nodeId !== null);
-          if (activeOpps.length > 0) {
-            const victim = activeOpps[Math.floor(Math.random() * activeOpps.length)];
-            const backDest = calculateDestination(victim, -1);
-            if (backDest && !backDest.isGoal) {
-              victim.nodeId = backDest.destNodeId;
-              victim.route = backDest.nextRoute;
-            }
-            triggerPunchBanner('🦀 상대방 문워크 발동! 강제로 1칸 뒤로 밀어냄!', 'bg-rose-300');
-            addLog('🃏 <strong>[병맛 찬스카드]</strong> 상대방 말을 뒤로 1칸 강제 후진시켰습니다!');
-          } else {
-            GameState.pendingMoves.push({ id: Date.now() + Math.random(), name: '문워크대체(걸)', steps: 3 });
-            triggerPunchBanner('🦀 상대 말이 판에 없어 내게 +3칸 [걸] 패 지급!', 'bg-emerald-300');
-            addLog('🃏 <strong>[병맛 찬스카드]</strong> 판 위에 상대 말이 없어 +3칸 패를 획득했습니다!');
-          }
-        }
-      },
-      {
-        id: 'double_dog',
-        icon: '🐶',
-        title: '쌍개(2+2) 폭격 패키지',
-        desc: '원하는 말을 두 번 나눠 움직일 수 있는 [+2칸 개] 패 2개를 한꺼번에 지급합니다!',
-        effect: () => {
-          GameState.pendingMoves.push({ id: Date.now() + Math.random(), name: '보너스개1', steps: 2 });
-          GameState.pendingMoves.push({ id: Date.now() + Math.random() + 1, name: '보너스개2', steps: 2 });
-          triggerPunchBanner('🐶 멍멍! 쌍개(+2칸 x 2개) 연속 이동 패 획득!', 'bg-yellow-300');
-          addLog('🃏 <strong>[병맛 찬스카드]</strong> 쌍개(+2칸 패 2개) 폭격 패키지를 획득했습니다!');
-        }
-      },
-      {
-        id: 'early_leave',
-        icon: '🎓',
-        title: '집현전 조기 퇴근 도장',
-        desc: '대기실이나 판에 있는 내 말 1마리를 묻지도 따지지도 않고 즉시 조퇴(골인) 처리합니다!',
-        effect: () => {
-          const team = GameState.currentTurn === 'P1' ? 'P1' : (GameState.mode === 'pvp' ? 'P2' : 'P1');
-          const candidates = GameState.pieces[team].filter(p => !p.finished);
-          if (candidates.length > 0) {
-            const lucky = candidates[0];
-            const cnt = lucky.carrying ? lucky.carrying.length : 1;
-            lucky.finished = true;
-            lucky.nodeId = null;
-            GameState.scores[team] += cnt;
-            triggerPunchBanner(`🎓 프리패스 당선! 말 ${cnt}마리 즉시 조기 퇴근 골인!`, 'bg-emerald-300');
-            addLog(`🃏 <strong>[병맛 찬스카드]</strong> 집현전 조기 퇴근 도장으로 ${cnt}마리가 즉시 골인했습니다!`);
-            if (GameState.scores[team] >= 4) {
-              declareVictory(team);
-            }
-          }
-        }
-      },
-      {
-        id: 'extra_toss',
-        icon: '🎲',
-        title: '무한 리필 윷 던지기 + 걸',
-        desc: '즉시 [+3칸 걸] 패를 받고, 윷을 한 번 더 던질 수 있는 기회까지 얻습니다!',
-        effect: () => {
-          GameState.pendingMoves.push({ id: Date.now() + Math.random(), name: '리필걸', steps: 3 });
-          GameState.canToss = true;
-          triggerPunchBanner('🎲 걸(+3칸) 패 지급 + 윷 1회 추가 던지기 획득!', 'bg-purple-300');
-          addLog('🃏 <strong>[병맛 찬스카드]</strong> +3칸 패와 추가 윷 던지기 권한을 획득했습니다!');
-        }
-      }
-    ];
+    const Quiz = globalThis.YutContent;
+    const CardContent = globalThis.YutCards;
+    let quizDeck = Quiz.createDeck("mixed");
+    function drawQuiz(){return quizDeck.next();}
+    function chanceCards(){return CardContent.createCards(GameState,{calculateDestination,declareVictory,capacity:Chance.capacity});}
 
     const GameState = {
       mode: 'ai', // 'ai' 또는 'pvp'
@@ -1155,7 +1040,7 @@
     }
 
     function handleTossAction() {
-      if (!GameState.canToss || GameState.isTossingAnim || GameState.isGameOver) return;
+      if (!GameState.canToss || GameState.isTossingAnim || GameState.isGameOver || !DOM.quizModal.classList.contains('hidden')) return;
       if (GameState.mode === 'ai' && GameState.currentTurn === 'P2') return;
       performToss();
     }
@@ -1518,7 +1403,7 @@
         renderPendingMoves();
         const completedSerial = GameState.turnSerial;
         setTimeout(() => {
-          if (GameState.turnSerial === completedSerial && !GameState.canToss && GameState.pendingMoves.length === 0) endTurnAndSwitch();
+          if (GameState.turnSerial === completedSerial && !GameState.canToss && GameState.pendingMoves.length === 0 && DOM.quizModal.classList.contains('hidden')) endTurnAndSwitch();
         }, 800);
       } else {
         if (GameState.mode === 'ai' && GameState.currentTurn === 'P2') {
@@ -1528,7 +1413,7 @@
     }
 
     function handlePieceSelectAndMove(piece) {
-      if (GameState.pendingMoves.length === 0) return;
+      if (GameState.pendingMoves.length === 0 || GameState.isGameOver || GameState.isTossingAnim || !DOM.quizModal.classList.contains('hidden') || piece.finished || piece.owner !== GameState.currentTurn) return;
       const idx = GameState.selectedMoveIndex || 0;
       const move = GameState.pendingMoves[idx];
       if (!move) return;
@@ -1614,11 +1499,9 @@
 
         triggerPunchBanner(`⚡ 황금 맞춤법 찬스 칸 도착! 무료 찬스 발동!`, 'bg-amber-400');
         addLog(`⚡ <strong>${piece.owner === 'P1' ? '청팀' : '홍팀'}</strong>이 윷판 위 <strong>[${landedNode.name}]</strong>에 도착하여 무료 맞춤법 찬스가 열립니다!`);
-        setTimeout(() => {
-          openSpellChanceModal(true, () => {
-            finishPieceStep(false);
-          });
-        }, 700);
+        openSpellChanceModal(true, () => {
+          finishPieceStep(false);
+        });
         return;
       }
 
@@ -1644,7 +1527,8 @@
     }
 
     function promptCatchQuiz(piece, opps) {
-      const q = HANGUL_QUIZZES[Math.floor(Math.random() * HANGUL_QUIZZES.length)];
+      DOM.btnQuizClose.classList.add('hidden');
+      const q = drawQuiz();
       
       // 1단계 화면만 표시
       DOM.quizStepQuestion.classList.remove('hidden');
@@ -1655,6 +1539,7 @@
       DOM.quizTitle.innerText = "맞춤법을 맞혀야 포획 인정!";
       DOM.quizDesc.innerText = "정답 시: 완벽 포획 + 윷 1회 추가 던지기! / 오답 시: 상대 방생 ㅠㅠ";
       DOM.quizQuestion.innerText = q.q;
+      DOM.quizTag.innerText += ' · ' + Quiz.levels[q.level];
 
       speakText("상대 말을 잡으려면 맞춤법 시험을 통과해야 하느니라!");
 
@@ -1665,6 +1550,7 @@
         btn.className = "py-4 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-black text-lg sm:text-xl rounded-2xl shadow-[0_5px_0_#312e81] transition active:scale-95 cursor-pointer";
         btn.innerText = optText;
         btn.onclick = () => {
+          DOM.btnQuizClose.classList.add('hidden');
           const isCorrect = (optIdx === q.ans);
           DOM.quizStepQuestion.classList.add('hidden');
           DOM.quizStepResult.classList.remove('hidden');
@@ -1724,7 +1610,7 @@
     }
 
     function endTurnAndSwitch() {
-      if (GameState.isGameOver || GameState.isTossingAnim) return;
+      if (GameState.isGameOver || GameState.isTossingAnim || !DOM.quizModal.classList.contains('hidden')) return;
       // A complete turn, including all extra throws, earns one unit of charge.
       const completedTeam = GameState.currentTurn;
       if (!(GameState.mode === 'ai' && completedTeam === 'P2') && Chance.finishTurn(GameState.chances, completedTeam)) {
@@ -1756,7 +1642,7 @@
 
     // 맞춤법 찬스 버튼 클릭 또는 찬스 칸 도착 시 동작 (정답/오답 판정 + 훈·민·정·음 4장 뽑기)
     function openSpellChanceModal(isBoardTrigger = false, onCompleteCallback = null) {
-      if (GameState.isGameOver) return;
+      if (GameState.isGameOver || !DOM.quizModal.classList.contains('hidden')) return;
       sfx.init();
 
       const activeTeam = GameState.currentTurn;
@@ -1778,7 +1664,8 @@
         updateControlUI();
       }
 
-      const q = HANGUL_QUIZZES[Math.floor(Math.random() * HANGUL_QUIZZES.length)];
+      const q = drawQuiz();
+      DOM.btnQuizClose.classList.toggle('hidden', isBoardTrigger);
 
       // 모달 1단계 초기화
       DOM.quizStepQuestion.classList.remove('hidden');
@@ -1796,6 +1683,7 @@
       }
       DOM.quizDesc.innerText = "정답 시: [훈·민·정·음] 4장의 비밀 카드 중 1장 뽑기! / 오답 시: 킹받는 혼쭐 빽도(-1) 강제 지급!";
       DOM.quizQuestion.innerText = q.q;
+      DOM.quizTag.innerText += ' · ' + Quiz.levels[q.level];
 
       speakText(isBoardTrigger ? "황금 찬스 칸에 도착하였구나! 문제를 맞히면 훈민정음 네 장의 카드를 내리겠노라!" : "맞춤법 문제를 맞히면 훈민정음 네 장의 찬스카드를 내리겠노라!");
 
@@ -1806,6 +1694,7 @@
         btn.className = "py-4 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-black text-lg sm:text-xl rounded-2xl shadow-[0_5px_0_#312e81] transition active:scale-95 cursor-pointer";
         btn.innerText = optText;
         btn.onclick = () => {
+          DOM.btnQuizClose.classList.add('hidden');
           const isCorrect = (optIdx === q.ans);
           DOM.quizStepQuestion.classList.add('hidden');
           DOM.quizStepResult.classList.remove('hidden');
@@ -1839,7 +1728,7 @@
               renderPendingMoves();
               highlightPossibleMoves();
               updateControlUI();
-              if (onCompleteCallback) onCompleteCallback();
+              if (!GameState.isGameOver) (onCompleteCallback || (() => finishPieceStep(false)))();
             };
           }
         };
@@ -1856,10 +1745,10 @@
       DOM.drawnCardResult.classList.add('hidden');
 
       // 카드 풀에서 무작위 4장 추출하여 훈·민·정·음 완성!
-      const shuffled = [...CHANCE_CARDS_POOL].sort(() => Math.random() - 0.5).slice(0, 4);
+      const shuffled = Quiz.drawCards(chanceCards());
       DOM.chanceCardsContainer.innerHTML = '';
 
-      let hasPicked = false;
+      let hasPicked = false, applied = false;
       const labels = ['훈(訓)', '민(民)', '정(正)', '음(音)'];
       const badgeColors = ['bg-blue-600', 'bg-indigo-600', 'bg-purple-600', 'bg-rose-600'];
 
@@ -1887,20 +1776,25 @@
           `;
 
           // 결과 안내 박스에 상세 설명 노출
-          DOM.drawnCardTitle.innerText = `${card.icon} ${card.title}`;
+          DOM.drawnCardTitle.innerText = `${card.icon} ${card.title} · ${CardContent.categories[card.category]}`;
           DOM.drawnCardDesc.innerText = card.desc;
           DOM.drawnCardResult.classList.remove('hidden');
 
           DOM.btnApplyCard.onclick = () => {
+            if (applied) return;
+            applied = true;
+            DOM.btnApplyCard.onclick = null;
             DOM.quizModal.classList.add('hidden');
-            card.effect();
+            const outcome = card.effect();
+            addLog(`🃏 <strong>${card.title}</strong>: ${outcome}`);
+            if(!GameState.isGameOver)triggerPunchBanner(outcome, 'bg-sky-300');
             GameState.selectedMoveIndex = Math.max(0, GameState.pendingMoves.length - 1);
             renderPieces();
             renderPendingMoves();
             highlightPossibleMoves();
             updateControlUI();
-            showToast("훈민정음 찬스카드 효과가 적용되었습니다!", "✨");
-            if (onCompleteCallback) onCompleteCallback();
+            showToast(outcome, card.icon);
+            if (!GameState.isGameOver) (onCompleteCallback || (() => finishPieceStep(false)))();
           };
         };
 
@@ -2043,6 +1937,7 @@
       GameState.selectedMoveIndex = 0;
       GameState.scores = { P1: 0, P2: 0 };
       GameState.chances = Chance.create();
+      quizDeck = Quiz.createDeck(document.getElementById('quiz-difficulty').value);
       GameState.turnSerial++;
       GameState.isGameOver = false;
       GameState.isTossingAnim = false;
@@ -2092,7 +1987,9 @@
     DOM.btnQuizChance.addEventListener('click', () => openSpellChanceModal(false, null));
     if (DOM.btnQuizClose) {
       DOM.btnQuizClose.addEventListener('click', () => {
+        if (DOM.btnQuizClose.classList.contains('hidden')) return;
         DOM.quizModal.classList.add('hidden');
+        updateControlUI();
       });
     }
 
