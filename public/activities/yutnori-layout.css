@@ -268,3 +268,12 @@ body.yut-app{grid-template-columns:minmax(0,1fr);justify-content:stretch;justify
 .quiz-level-picker{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 auto 8px;max-width:28rem;padding:7px 10px;border:1px solid #dbe3ef;border-radius:10px;background:#f8fafc;font-weight:800;font-size:13px;color:#334155}
 .quiz-level-picker select{max-width:65%;min-height:32px;background:white;border:1px solid #a5b4fc;border-radius:7px;padding:4px 8px;color:#312e81;font:inherit}
 #quiz-options button{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.4}
+
+/* Strategic power status and the one-per-match royal award. */
+.card-powers{font-size:10px!important;color:#334155;background:#fef3c7;border:1px solid #f2d381;border-radius:5px;padding:2px 4px;font-weight:800;white-space:nowrap}
+#chance-cards-container button.legendary-card{background:linear-gradient(145deg,#fff5ca,#f2b847);color:#713b08;border-color:#b77912;box-shadow:0 0 20px #e9b64caa;transform:none}
+#chance-cards-container button.legendary-card div{color:#713b08}
+#drawn-card-result.legendary-result{background:linear-gradient(145deg,#3b240e,#81550f);border-color:#f4c859;box-shadow:0 0 20px #e9b64c88}
+#drawn-card-result.legendary-result #drawn-card-title{color:#ffeaa2}
+#drawn-card-result.legendary-result #btn-apply-card{background:#f2bd52;color:#422b10}
+@media(prefers-reduced-motion:no-preference){#chance-cards-container button.legendary-card{animation:royal-reveal .38s ease-out both}@keyframes royal-reveal{from{opacity:.6;transform:scale(.88)}to{opacity:1;transform:scale(1)}}}
