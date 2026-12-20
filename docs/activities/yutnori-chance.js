@@ -3,7 +3,8 @@
  "use strict";
  const turnsPerChance=5,capacity=3,speed=.9;
  const timing=Object.freeze({speed,animationMs:640/speed,staggerMs:40/speed,settleMs:Math.round(800/speed)});
- function create(){return {remaining:{P1:0,P2:0},progress:{P1:0,P2:0}};}
+ const initial=1;
+ function create(){return {remaining:{P1:initial,P2:initial},progress:{P1:0,P2:0}};}
  function finishTurn(bank,team){
   if(bank.remaining[team]>=capacity){bank.progress[team]=0;return false;}
   bank.progress[team]++;
@@ -17,5 +18,5 @@
   bank.remaining[team]--;
   return true;
  }
- root.YutChance=Object.freeze({turnsPerChance,capacity,timing,create,finishTurn,spend});
+ root.YutChance=Object.freeze({turnsPerChance,capacity,initial,timing,create,finishTurn,spend});
 })(globalThis);

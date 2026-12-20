@@ -134,7 +134,7 @@
 
       <!-- 핵심 규칙 요약 -->
       <div class="text-left bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 mb-8 text-sm sm:text-base font-bold text-slate-700 space-y-1.5">
-        <div>💡 <strong>맞춤법 찬스권:</strong> 자기 팀의 턴 5회 완료마다 1개 충전 (최대 3개, 시작 시 0개). 윷·모와 잡기로 얻는 추가 던지기는 같은 턴입니다. 정답 시 <span class="text-indigo-700 font-black">[훈·민·정·음] 4장</span>의 병맛 찬스카드 중 1장 뽑기!</div>
+        <div>💡 <strong>맞춤법 찬스권:</strong> 자기 팀의 턴 5회 완료마다 1개 충전 (최대 3개, 시작 시 1개, 최대 보유 중 충전 정지). 윷·모와 잡기로 얻는 추가 던지기는 같은 턴입니다. 정답 시 <span class="text-indigo-700 font-black">[훈·민·정·음] 4장</span>의 병맛 찬스카드 중 1장 뽑기!</div>
         <div>⚡ <strong>윷판 위 황금 찬스 칸 (2곳):</strong> 북2·남2 <span class="text-amber-700 font-black">[⚡찬스]</span> 칸에 도착하면 횟수 차감 없이 즉시 찬스 뽑기 발동!</div>
       </div>
 
@@ -163,7 +163,7 @@
       <div class="game-tools flex items-center space-x-3">
         <button id="btn-quiz-chance" class="px-4 py-2.5 text-sm sm:text-base bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold rounded-2xl shadow-md border-2 border-indigo-400 transition active:scale-95 flex items-center gap-2 cursor-pointer">
           <span>💡</span>
-          <span id="btn-quiz-chance-text">맞춤법 찬스 (0/3)</span>
+          <span id="btn-quiz-chance-text">맞춤법 찬스 (1/3)</span>
         </button>
         <button id="btn-sound" class="px-4 py-2.5 text-sm sm:text-base bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold rounded-2xl border-2 border-slate-600 shadow-sm transition cursor-pointer flex items-center gap-1.5">
           <span id="sound-icon">🔊</span>
@@ -197,7 +197,7 @@
             </div>
             <div class="text-sm sm:text-base text-slate-600 font-bold flex items-center gap-2 mt-0.5">
               <span>완주: <strong id="p1-score" class="font-black text-blue-600 text-xl sm:text-2xl">0</strong><span class="text-slate-400">/4</span></span>
-              <span class="text-xs sm:text-sm bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-lg font-extrabold">💡 <span id="p1-chance-left">0/3</span> <span class="chance-charge-progress" id="p1-chance-progress">0/5턴</span></span>
+              <span class="text-xs sm:text-sm bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-lg font-extrabold">💡 <span id="p1-chance-left">1/3</span> <span class="chance-charge-progress" id="p1-chance-progress">+1: 5턴</span></span>
             </div>
           </div>
         </div>
@@ -218,7 +218,7 @@
               <span id="p2-name" class="text-lg sm:text-xl text-slate-900 font-black">정음 홍팀(AI)</span>
             </div>
             <div class="text-sm sm:text-base text-slate-600 font-bold flex items-center justify-end gap-2 mt-0.5">
-              <span class="text-xs sm:text-sm bg-rose-100 text-rose-800 px-2 py-0.5 rounded-lg font-extrabold">💡 <span id="p2-chance-left">0/3</span> <span class="chance-charge-progress" id="p2-chance-progress">0/5턴</span></span>
+              <span class="text-xs sm:text-sm bg-rose-100 text-rose-800 px-2 py-0.5 rounded-lg font-extrabold">💡 <span id="p2-chance-left">1/3</span> <span class="chance-charge-progress" id="p2-chance-progress">+1: 5턴</span></span>
               <span>완주: <strong id="p2-score" class="font-black text-rose-600 text-xl sm:text-2xl">0</strong><span class="text-slate-400">/4</span></span>
             </div>
           </div>
@@ -494,7 +494,7 @@
     <span id="toast-msg">알림</span>
   </div>
 
-  <script src="./yutnori-chance.js?v=20261220"></script>
+  <script src="./yutnori-chance.js?v=20261220-2"></script>
   <script>
     const Chance = globalThis.YutChance;
     /* 사운드 효과음 엔진 */
@@ -1982,7 +1982,7 @@
         const progress = document.getElementById(`p${number}-chance-progress`);
         const ai = GameState.mode === 'ai' && team === 'P2';
         left.textContent = ai ? '—' : `${bank.remaining[team]}/${Chance.capacity}`;
-        progress.textContent = ai ? 'AI' : bank.remaining[team] === Chance.capacity ? '충전 완료' : `${bank.progress[team]}/${Chance.turnsPerChance}턴`;
+        progress.textContent = ai ? 'AI' : bank.remaining[team] === Chance.capacity ? '충전 완료' : `+1: ${Chance.turnsPerChance-bank.progress[team]}턴`;
         progress.parentElement.title = ai ? 'AI 대전에서는 학습자만 맞춤법 찬스를 사용합니다.' : '자기 턴 5회 완료마다 1개 충전, 최대 3개 보유';
       }
       const curTeamChance = bank.remaining[GameState.currentTurn];
