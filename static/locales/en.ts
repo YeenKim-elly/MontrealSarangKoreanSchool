@@ -76,6 +76,8 @@ export const en: Translation = {
  },
  roles: {"교장":"Principal", "교감":"Vice-principal", "성인반 담임":"Adult Korean teacher", "0반 담임":"Level 0 teacher", "1반 담임":"Level 1 teacher", "2반 담임":"Level 2 teacher", "3반 담임":"Level 3 teacher", "4반 담임":"Level 4 teacher"},
  bios: {
+  "85eed71e-812b-4268-bda5-0a061e5f5815": "This teacher connects with children at their level and makes learning Hangul easy and enjoyable through play and a variety of learning activities.",
+  "d34b3fcd-9890-4b72-b70b-4f5d7ec31867": "This teacher respects each child’s learning pace and level, helping students develop an interest in Korean and build confidence through friendly, attentive guidance.",
   "teacher-1": "I want children to enjoy learning Korean in a welcoming space where they can express their ideas with confidence. I strive to care for each child with warmth and to help them grow through kindness and encouragement.",
   principal: "Our principal leads by example in faith and encourages children in their learning with a warm smile.",
   "vice-principal": "Our vice-principal is dedicated to supporting the next generation, guided by her love of God and of children.",

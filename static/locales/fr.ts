@@ -76,6 +76,8 @@ export const fr: Translation = {
  },
  roles: {"교장":"Direction", "교감":"Direction adjointe", "성인반 담임":"Cours de coréen pour adultes", "0반 담임":"Groupe de niveau 0", "1반 담임":"Groupe de niveau 1", "2반 담임":"Groupe de niveau 2", "3반 담임":"Groupe de niveau 3", "4반 담임":"Groupe de niveau 4"},
  bios: {
+  "85eed71e-812b-4268-bda5-0a061e5f5815": "À l’écoute des enfants, ce membre de l’équipe enseignante leur fait découvrir le hangeul de façon simple et ludique, à travers le jeu et des activités variées.",
+  "d34b3fcd-9890-4b72-b70b-4f5d7ec31867": "En respectant le rythme et le niveau de chaque enfant, ce membre de l’équipe enseignante développe leur intérêt pour le coréen et leur confiance grâce à un accompagnement attentif et bienveillant.",
   "teacher-1": "Je souhaite que les enfants apprennent le coréen avec plaisir, dans un cadre accueillant où ils peuvent exprimer leurs idées avec confiance. Je tiens à accueillir chaque enfant avec chaleur et à l’aider à grandir avec bienveillance et encouragement.",
   principal: "Notre directeur donne l’exemple par sa foi et encourage les enfants dans leurs apprentissages avec un sourire chaleureux.",
   "vice-principal": "Notre directrice adjointe se consacre à l’accompagnement de la prochaine génération, guidée par son amour de Dieu et des enfants.",
