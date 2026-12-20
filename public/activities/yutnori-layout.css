@@ -263,3 +263,8 @@ body.yut-app{grid-template-columns:minmax(0,1fr);justify-content:stretch;justify
 .chance-charge-progress{margin-left:2px;font-size:.85em;white-space:nowrap;font-weight:650;opacity:.8}
 #btn-quiz-chance:disabled{cursor:default}
 @media(max-width:740px){.chance-charge-progress{margin-left:1px;font-size:9px}}
+
+/* Compact difficulty picker and readable answer choices. */
+.quiz-level-picker{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 auto 8px;max-width:28rem;padding:7px 10px;border:1px solid #dbe3ef;border-radius:10px;background:#f8fafc;font-weight:800;font-size:13px;color:#334155}
+.quiz-level-picker select{max-width:65%;min-height:32px;background:white;border:1px solid #a5b4fc;border-radius:7px;padding:4px 8px;color:#312e81;font:inherit}
+#quiz-options button{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.4}

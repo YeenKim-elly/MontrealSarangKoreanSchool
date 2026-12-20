@@ -81,6 +81,9 @@ for(const file of expected){
  }
 }
 const yut=await read(dir,'activities/yutnori.html');
+assert.ok(yut.includes('yutnori-content.js')&&yut.includes('yutnori-cards.js')&&yut.includes('Quiz.drawCards(chanceCards())'),'Yutnori expanded content wiring');
+assert.ok(yut.includes('id="quiz-difficulty"')&&!yut.includes('HANGUL_QUIZZES[Math.floor')&&!yut.includes('sort(() => Math.random() - 0.5)'),'Yutnori difficulty and unbiased shuffle');
+for(const asset of ['yutnori-content.js','yutnori-cards.js'])assert.ok((await read(dir,'activities/'+asset)).length>1000,asset+' missing');
 assert.ok(!yut.includes('cdn.tailwindcss.com'),'Yutnori still depends on CDN');
 assert.ok(yut.includes('yutnori-utilities.css')&&yut.includes('yutnori-layout.css'),'Yutnori local CSS links');
 assert.ok(yut.includes('class="board-slot"')&&yut.includes('id="game-log-dialog"'),'Yutnori responsive layout');
