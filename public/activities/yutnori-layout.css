@@ -201,7 +201,7 @@ body.yut-app{grid-template-columns:minmax(0,1fr);justify-content:stretch;justify
 #yut-sticks-stage .yut-stick.bg-slate-800{background:linear-gradient(90deg,#744a2a,#b98650 48%,#754525);border-color:#5e391e;color:#fff}
 #yut-sticks-stage .yut-stick>div{font-size:clamp(7px,3.5cqw,18px);line-height:1.1;margin:0;white-space:nowrap}
 #yut-sticks-stage .yut-stick>div.w-2\.5{height:30%;width:12%;min-width:3px;flex-shrink:0;background:#f2d1a3}
-#yut-sticks-stage .is-tossing{animation:board-yut-roll .64s cubic-bezier(.23,.65,.28,1) both;background:linear-gradient(100deg,#b07b45,#fff1cb 49%,#b17b47)}
+#yut-sticks-stage .is-tossing{animation:board-yut-roll var(--yut-roll-duration,711.111ms) cubic-bezier(.23,.65,.28,1) both;background:linear-gradient(100deg,#b07b45,#fff1cb 49%,#b17b47)}
 @keyframes board-yut-roll{
  0%{transform:translate(-50%,85%) rotate(-110deg) rotateX(75deg) scale(.65)}
  33%{transform:translate(-50%,-135%) rotate(85deg) rotateX(265deg) scale(1.13)}
@@ -258,3 +258,8 @@ body.yut-app{grid-template-columns:minmax(0,1fr);justify-content:stretch;justify
 }
 @media(max-width:340px) and (orientation:portrait){.game-header-inner{flex-wrap:wrap}.game-heading{width:100%;justify-content:center}.game-tools{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){#yut-sticks-stage .is-tossing{animation:none!important}}
+
+/* Compact per-team charge countdown preserves the board area. */
+.chance-progress{font-size:9px;white-space:nowrap;font-weight:600;opacity:.86}
+#p1-chance-left,#p2-chance-left{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(min-width:1000px) and (min-height:650px){.chance-progress{font-size:11px}}

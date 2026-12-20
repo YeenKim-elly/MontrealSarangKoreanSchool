@@ -89,7 +89,8 @@
       border-radius: 9999px;
     }
   </style>
-  <link rel="stylesheet" href="./yutnori-layout.css">
+  <link rel="stylesheet" href="./yutnori-layout.css?v=20261220-3">
+  <script src="./yutnori-rules.js"></script>
 </head>
 <body class="yut-app bg-hangul-pop min-h-screen text-slate-900 flex flex-col justify-between overflow-x-hidden">
 
@@ -134,7 +135,7 @@
 
       <!-- 핵심 규칙 요약 -->
       <div class="text-left bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 mb-8 text-sm sm:text-base font-bold text-slate-700 space-y-1.5">
-        <div>💡 <strong>맞춤법 찬스권 (팀당 3회):</strong> 정답 시 <span class="text-indigo-700 font-black">[훈·민·정·음] 4장</span>의 병맛 찬스카드 중 1장 뽑기!</div>
+        <div>💡 <strong>맞춤법 찬스권:</strong> 처음 팀당 1개, 자기 팀의 턴 5번을 마칠 때마다 +1개 (최대 3개). 윷·모·잡기로 인한 추가 투척은 같은 턴이며, 최대 보유 시 충전이 멈춥니다. 정답 시 <span class="text-indigo-700 font-black">[훈·민·정·음] 4장</span>의 병맛 찬스카드 중 1장 뽑기!</div>
         <div>⚡ <strong>윷판 위 황금 찬스 칸 (2곳):</strong> 북2·남2 <span class="text-amber-700 font-black">[⚡찬스]</span> 칸에 도착하면 횟수 차감 없이 즉시 찬스 뽑기 발동!</div>
       </div>
 
@@ -163,7 +164,7 @@
       <div class="game-tools flex items-center space-x-3">
         <button id="btn-quiz-chance" class="px-4 py-2.5 text-sm sm:text-base bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold rounded-2xl shadow-md border-2 border-indigo-400 transition active:scale-95 flex items-center gap-2 cursor-pointer">
           <span>💡</span>
-          <span id="btn-quiz-chance-text">맞춤법 찬스 (3/3)</span>
+          <span id="btn-quiz-chance-text">맞춤법 찬스 (1/3)</span>
         </button>
         <button id="btn-sound" class="px-4 py-2.5 text-sm sm:text-base bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold rounded-2xl border-2 border-slate-600 shadow-sm transition cursor-pointer flex items-center gap-1.5">
           <span id="sound-icon">🔊</span>
@@ -197,7 +198,7 @@
             </div>
             <div class="text-sm sm:text-base text-slate-600 font-bold flex items-center gap-2 mt-0.5">
               <span>완주: <strong id="p1-score" class="font-black text-blue-600 text-xl sm:text-2xl">0</strong><span class="text-slate-400">/4</span></span>
-              <span class="text-xs sm:text-sm bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-lg font-extrabold">💡찬스 <span id="p1-chance-left">3</span></span>
+              <span class="text-xs sm:text-sm bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-lg font-extrabold">💡 <span id="p1-chance-left">1/3</span> <span class="chance-progress" id="p1-chance-progress">+1: 5턴</span></span>
             </div>
           </div>
         </div>
@@ -218,7 +219,7 @@
               <span id="p2-name" class="text-lg sm:text-xl text-slate-900 font-black">정음 홍팀(AI)</span>
             </div>
             <div class="text-sm sm:text-base text-slate-600 font-bold flex items-center justify-end gap-2 mt-0.5">
-              <span class="text-xs sm:text-sm bg-rose-100 text-rose-800 px-2 py-0.5 rounded-lg font-extrabold">💡찬스 <span id="p2-chance-left">3</span></span>
+              <span class="text-xs sm:text-sm bg-rose-100 text-rose-800 px-2 py-0.5 rounded-lg font-extrabold">💡 <span id="p2-chance-left">1/3</span> <span class="chance-progress" id="p2-chance-progress">+1: 5턴</span></span>
               <span>완주: <strong id="p2-score" class="font-black text-rose-600 text-xl sm:text-2xl">0</strong><span class="text-slate-400">/4</span></span>
             </div>
           </div>
@@ -822,6 +823,7 @@
       }
     ];
 
+    const ChanceRules = globalThis.YutChance;
     const GameState = {
       mode: 'ai', // 'ai' 또는 'pvp'
       currentTurn: 'P1',
@@ -829,7 +831,10 @@
       pendingMoves: [],
       selectedMoveIndex: 0,
       scores: { P1: 0, P2: 0 },
-      chanceRemaining: { P1: 3, P2: 3 },
+      chanceRemaining: { P1: ChanceRules.INITIAL, P2: ChanceRules.INITIAL },
+      chanceTurns: { P1: 0, P2: 0 },
+      turnEpoch: 0,
+      turnEnding: false,
       isGameOver: false,
       isTossingAnim: false,
       pieces: {
@@ -868,6 +873,8 @@
       p2Score: document.getElementById('p2-score'),
       p1ChanceLeft: document.getElementById('p1-chance-left'),
       p2ChanceLeft: document.getElementById('p2-chance-left'),
+      p1ChanceProgress: document.getElementById('p1-chance-progress'),
+      p2ChanceProgress: document.getElementById('p2-chance-progress'),
       btnQuizChanceText: document.getElementById('btn-quiz-chance-text'),
       startScreen: document.getElementById('start-screen'),
       btnStartGame: document.getElementById('btn-start-game'),
@@ -1158,6 +1165,7 @@
     }
 
     const tossStage = document.getElementById('yut-sticks-stage');
+    tossStage.style.setProperty('--yut-roll-duration', ChanceRules.ROLL_MS + 'ms');
     const boardTossResult = document.getElementById('board-toss-result');
     let tossTimer = null, tossHideTimer = null;
     function hideBoardToss() {
@@ -1189,7 +1197,7 @@
       DOM.sticks.forEach((st, i) => {
         st.className = 'yut-stick is-tossing';
         st.innerHTML = '';
-        st.style.animationDelay = `${i * 0.04}s`;
+        st.style.animationDelay = `${i * ChanceRules.STAGGER_MS}ms`;
       });
       tossStage.dataset.phase = 'rolling';
 
@@ -1257,7 +1265,7 @@
           checkValidMovesAvailable();
         }
 
-      }, 800);
+      }, ChanceRules.RESOLVE_MS);
     }
 
     function renderPendingMoves() {
@@ -1512,7 +1520,16 @@
         GameState.pendingMoves = [];
         updateControlUI();
         renderPendingMoves();
-        setTimeout(endTurnAndSwitch, 800);
+        if (GameState.canToss) {
+          finishPieceStep(false);
+          return;
+        }
+        GameState.turnEnding = true;
+        updateControlUI();
+        const epoch = GameState.turnEpoch;
+        setTimeout(() => {
+          if (GameState.turnEpoch === epoch && GameState.turnEnding) endTurnAndSwitch();
+        }, 800);
       } else {
         if (GameState.mode === 'ai' && GameState.currentTurn === 'P2') {
           setTimeout(aiPerformBestMove, 700);
@@ -1718,7 +1735,19 @@
 
     function endTurnAndSwitch() {
       if (GameState.isGameOver) return;
-      GameState.currentTurn = GameState.currentTurn === 'P1' ? 'P2' : 'P1';
+      // One credit tick for the team that actually completed its turn.
+      const completedTeam = GameState.currentTurn;
+      const recharge = ChanceRules.advance(GameState.chanceRemaining[completedTeam], GameState.chanceTurns[completedTeam]);
+      GameState.chanceRemaining[completedTeam] = recharge.held;
+      GameState.chanceTurns[completedTeam] = recharge.progress;
+      if (recharge.earned) {
+        const teamName = completedTeam === 'P1' ? '청팀' : '홍팀';
+        addLog(`💡 <strong>${teamName}</strong> 맞춤법 찬스 +1 (보유 ${recharge.held}/${ChanceRules.MAX})`);
+        showToast(`${teamName} 맞춤법 찬스 +1!`, '💡');
+      }
+      GameState.turnEpoch++;
+      GameState.turnEnding = false;
+      GameState.currentTurn = completedTeam === 'P1' ? 'P2' : 'P1';
       GameState.canToss = true;
       GameState.pendingMoves = [];
       GameState.selectedMoveIndex = 0;
@@ -1745,20 +1774,24 @@
 
       const activeTeam = GameState.currentTurn;
 
-      // 상단 버튼으로 직접 눌렀을 때의 검증 및 횟수(팀당 3회) 체크
+      // Manual use spends a credit; golden board squares remain free.
       if (!isBoardTrigger) {
+        if (GameState.isTossingAnim || GameState.turnEnding || !DOM.quizModal.classList.contains('hidden')) return;
         if (GameState.mode === 'ai' && activeTeam === 'P2') {
           showToast("내 차례(청팀 차례)에 맞춤법 찬스를 써보시게!", "💡");
           speakText("그대의 차례에 맞춤법 찬스를 써보시게!");
           return;
         }
         if (GameState.chanceRemaining[activeTeam] <= 0) {
-          showToast("이 팀의 맞춤법 찬스권(3회)을 모두 소진하였소!", "🚫");
-          speakText("맞춤법 찬스 세 번을 이미 모두 사용하였도다!");
+          const left = ChanceRules.untilNext(GameState.chanceRemaining[activeTeam], GameState.chanceTurns[activeTeam]);
+          showToast(`아직 찬스가 없소! 앞으로 ${left}턴을 마치면 +1!`, "💡");
+          speakText(`앞으로 ${left}턴을 마치면 맞춤법 찬스가 충전되오!`);
           return;
         }
-        // 찬스권 1회 차감
-        GameState.chanceRemaining[activeTeam] -= 1;
+        const spent = ChanceRules.spend(GameState.chanceRemaining[activeTeam], GameState.chanceTurns[activeTeam]);
+        if (!spent.spent) return;
+        GameState.chanceRemaining[activeTeam] = spent.held;
+        GameState.chanceTurns[activeTeam] = spent.progress;
         updateControlUI();
       }
 
@@ -1775,7 +1808,7 @@
         DOM.quizTitle.innerText = "찬스 칸 특별 맞춤법 시험!";
       } else {
         const leftCnt = GameState.chanceRemaining[activeTeam];
-        DOM.quizTag.innerText = `💡 세종대왕의 특별 맞춤법 찬스! (남은 횟수: ${leftCnt}/3)`;
+        DOM.quizTag.innerText = `💡 세종대왕의 특별 맞춤법 찬스! (보유: ${leftCnt}/${ChanceRules.MAX})`;
         DOM.quizTitle.innerText = "맞히면 [훈·민·정·음] 찬스카드 뽑기!";
       }
       DOM.quizDesc.innerText = "정답 시: [훈·민·정·음] 4장의 비밀 카드 중 1장 뽑기! / 오답 시: 킹받는 혼쭐 빽도(-1) 강제 지급!";
@@ -1960,15 +1993,26 @@
       DOM.p2TurnBadge.classList.toggle('hidden', isP1);
 
       // 팀별 남은 맞춤법 찬스권 표시 업데이트
-      if (DOM.p1ChanceLeft) DOM.p1ChanceLeft.innerText = GameState.chanceRemaining.P1;
-      if (DOM.p2ChanceLeft) DOM.p2ChanceLeft.innerText = GameState.chanceRemaining.P2;
+      for (const [team, count, progress] of [
+        ['P1', DOM.p1ChanceLeft, DOM.p1ChanceProgress],
+        ['P2', DOM.p2ChanceLeft, DOM.p2ChanceProgress]
+      ]) {
+        const held = GameState.chanceRemaining[team];
+        const remaining = ChanceRules.untilNext(held, GameState.chanceTurns[team]);
+        count.textContent = held + '/' + ChanceRules.MAX;
+        progress.textContent = remaining === null ? 'MAX' : '+1: ' + remaining + '턴';
+        count.parentElement.title = remaining === null ? '최대 보유량 도달 · 충전 정지' : '자기 팀의 턴을 ' + remaining + '번 더 마치면 찬스 +1';
+        count.parentElement.setAttribute('aria-label', '맞춤법 찬스 ' + held + '개, ' + count.parentElement.title);
+      }
       const curTeamChance = GameState.chanceRemaining[GameState.currentTurn];
       if (DOM.btnQuizChanceText) {
-        DOM.btnQuizChanceText.innerText = `맞춤법 찬스 (${curTeamChance}/3)`;
+        DOM.btnQuizChanceText.innerText = `맞춤법 찬스 (${curTeamChance}/${ChanceRules.MAX})`;
       }
       if (DOM.btnQuizChance) {
-        const disableChance = curTeamChance <= 0 || (GameState.mode === 'ai' && !isP1);
-        DOM.btnQuizChance.classList.toggle('opacity-50', disableChance);
+        const blocked = GameState.isGameOver || GameState.isTossingAnim || GameState.turnEnding || (GameState.mode === 'ai' && !isP1);
+        DOM.btnQuizChance.disabled = blocked;
+        DOM.btnQuizChance.classList.toggle('opacity-50', blocked || curTeamChance <= 0);
+        DOM.btnQuizChance.title = DOM[isP1?'p1ChanceLeft':'p2ChanceLeft'].parentElement.title;
       }
 
       const isAITurn = (GameState.mode === 'ai' && GameState.currentTurn === 'P2');
@@ -2015,7 +2059,10 @@
       GameState.pendingMoves = [];
       GameState.selectedMoveIndex = 0;
       GameState.scores = { P1: 0, P2: 0 };
-      GameState.chanceRemaining = { P1: 3, P2: 3 };
+      GameState.chanceRemaining = { P1: ChanceRules.INITIAL, P2: ChanceRules.INITIAL };
+      GameState.chanceTurns = { P1: 0, P2: 0 };
+      GameState.turnEpoch++;
+      GameState.turnEnding = false;
       GameState.isGameOver = false;
       GameState.isTossingAnim = false;
 

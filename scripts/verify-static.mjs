@@ -81,6 +81,12 @@ for(const file of expected){
  }
 }
 const yut=await read(dir,'activities/yutnori.html');
+assert.ok(yut.includes('src="./yutnori-rules.js"'),'Yutnori rules asset');
+assert.ok(yut.includes('ChanceRules.advance(GameState.chanceRemaining[completedTeam], GameState.chanceTurns[completedTeam])'),'Yutnori completed-turn credit');
+assert.ok(yut.includes('id="p1-chance-progress"')&&yut.includes('id="p2-chance-progress"'),'Yutnori charge progress');
+assert.ok(yut.includes('ChanceRules.RESOLVE_MS')&&yut.includes('ChanceRules.ROLL_MS'),'Yutnori synced throw timing');
+const yutRules=await read(dir,'activities/yutnori-rules.js');
+assert.ok(yutRules.includes('INTERVAL=5')&&yutRules.includes('SPEED=0.9'),'Yutnori rules');
 assert.ok(!yut.includes('cdn.tailwindcss.com'),'Yutnori still depends on CDN');
 assert.ok(yut.includes('yutnori-utilities.css')&&yut.includes('yutnori-layout.css'),'Yutnori local CSS links');
 assert.ok(yut.includes('class="board-slot"')&&yut.includes('id="game-log-dialog"'),'Yutnori responsive layout');

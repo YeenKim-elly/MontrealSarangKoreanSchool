@@ -41,9 +41,9 @@ jobs:
       - name: Compare refactor to published pages
         if: startsWith(github.ref_name, 'refactor/')
         run: node scripts/verify-static.mjs docs "$RUNNER_TEMP/site-before"
-      - run: node --experimental-strip-types --test tests/book-motion.test.mjs
+      - run: node --experimental-strip-types --test tests/book-motion.test.mjs tests/yutnori-rules.test.mjs
       - name: Upload Yutnori preview
-        if: github.ref_name == 'refactor/yutnori-viewport'
+        if: startsWith(github.ref_name, 'refactor/yutnori-')
         uses: actions/upload-artifact@v4
         with:
           name: yutnori-preview
