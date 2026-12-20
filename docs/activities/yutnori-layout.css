@@ -35,7 +35,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #7c
 #match-mode-display{font-size:9px;line-height:1.2;text-align:center;max-width:60px}
 .board-slot{min-width:0;min-height:0;display:grid;place-items:center;container-type:size}
 .game-board-frame{width:min(100cqw,100cqh);height:min(100cqw,100cqh);max-width:700px;max-height:700px;min-width:0;min-height:0;aspect-ratio:1;margin:0;padding:0;border:1px solid #bdc9d9;border-radius:16px;box-shadow:0 3px 12px #17233c15;background:#fff}
-.game-board-frame>div:not(#effect-overlay){display:none}
+.game-board-frame>div:not(#effect-overlay):not(#yut-sticks-stage){display:none}
 #yut-board-svg{display:block;width:100%;height:100%;max-height:100%;overflow:visible}
 #effect-banner{font-size:clamp(12px,2.2vw,24px);padding:10px 14px;border-width:2px;max-width:96%;overflow-wrap:anywhere}
 .game-waiting{max-width:none;width:100%;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -47,10 +47,6 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #7c
 .game-toss>div:first-child,.game-moves>div:first-child{margin:0;gap:5px;flex-wrap:wrap;align-items:center}
 .game-toss>div:first-child>span,.game-moves>div:first-child>span{font-size:13px}
 #toss-indicator,#queue-count{font-size:11px;padding:3px 7px;white-space:nowrap}
-#yut-sticks-stage{height:clamp(58px,22dvh,165px);padding:6px;gap:7px;overflow:hidden;border:1px solid #d6dfeb;border-radius:12px;box-shadow:none}
-#yut-sticks-stage .yut-stick{height:calc(100% - 4px);width:clamp(24px,11%,54px);min-width:24px;border-width:2px;border-radius:10px;gap:1px;line-height:1.05}
-#yut-sticks-stage .yut-stick>div{margin:0;font-size:clamp(10px,2dvh,17px);line-height:1.05}
-#yut-sticks-stage .yut-stick>div.w-2\.5{height:35%;width:5px}
 .game-result{margin:0;min-height:0;padding:6px 8px;gap:5px;border:1px solid var(--game-line);border-radius:10px}
 #toss-result-text{font-size:13px;line-height:1.3;min-width:0}
 #toss-result-text span{font-size:inherit}
@@ -123,7 +119,6 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #7c
  #match-mode-display{display:none}
  .game-toss,.game-moves{padding:7px;gap:4px;border-radius:11px}
  .game-toss>div:first-child>span:first-child{font-size:11px}
- #yut-sticks-stage{height:62px;padding:3px}
  .game-tip{display:none}
  .game-waiting>div{padding:4px 6px}
  #btn-toss{min-height:40px;font-size:15px;padding:6px}
@@ -161,9 +156,6 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #7c
  .game-toss{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch}
  .game-toss>div:first-child{grid-column:1/-1}
  .game-toss>div:first-child>span:first-child{font-size:11px}
- #yut-sticks-stage{grid-row:2/4;grid-column:1;height:auto;min-height:0;padding:2px;gap:3px}
- #yut-sticks-stage .yut-stick{width:20%;min-width:0;border-radius:6px;border-width:1px}
- #yut-sticks-stage .yut-stick>div{font-size:9px}
  .game-result{grid-column:2;grid-row:2;padding:3px;min-height:0}
  #toss-result-text{font-size:10px}
  #toss-result-text span.text-2xl{font-size:15px}
@@ -182,3 +174,87 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #7c
  .game-tools button{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.is-tossing,.animate-punch,.animate-bounce{animation:none!important}.token-piece{transition:none}}
+
+/* Board-first layout: the toss animation lives on the board and never takes a grid row. */
+body.yut-app{grid-template-columns:minmax(0,1fr);justify-content:stretch;justify-items:stretch}
+.game-layout{grid-template-columns:minmax(0,1fr) minmax(260px,340px);max-width:1360px}
+.game-board-frame{max-width:820px;max-height:820px}
+.game-board-frame #yut-sticks-stage{
+ position:absolute;inset:0;z-index:25;display:none;pointer-events:none;
+ overflow:visible;container-type:size;background:transparent;
+}
+.game-board-frame #yut-sticks-stage[data-phase]{display:block}
+#yut-sticks-stage .yut-stick{
+ position:absolute;left:var(--x);top:var(--y);width:9%;height:32%;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-width:0;gap:1px;box-sizing:border-box;border:1.5px solid #825630;
+ border-radius:42% 42% 28% 28% / 11% 11% 8% 8%;
+ background:linear-gradient(90deg,#e7c18b,#fff5d7 42%,#e8c895);
+ box-shadow:inset -3px 0 4px #915a3225,0 4px 7px #17233c45;
+ transform:translate(-50%,-50%) rotate(var(--angle));
+ font-family:system-ui,sans-serif;line-height:1.1;white-space:nowrap
+}
+#stick-0{--x:26%;--y:49%;--angle:-34deg}
+#stick-1{--x:43%;--y:53%;--angle:18deg}
+#stick-2{--x:59%;--y:47%;--angle:-18deg}
+#stick-3{--x:76%;--y:53%;--angle:34deg}
+#yut-sticks-stage .yut-stick.bg-slate-800{background:linear-gradient(90deg,#744a2a,#b98650 48%,#754525);border-color:#5e391e;color:#fff}
+#yut-sticks-stage .yut-stick>div{font-size:clamp(7px,3.5cqw,18px);line-height:1.1;margin:0;white-space:nowrap}
+#yut-sticks-stage .yut-stick>div.w-2\.5{height:30%;width:12%;min-width:3px;flex-shrink:0;background:#f2d1a3}
+#yut-sticks-stage .is-tossing{animation:board-yut-roll .64s cubic-bezier(.23,.65,.28,1) both;background:linear-gradient(100deg,#b07b45,#fff1cb 49%,#b17b47)}
+@keyframes board-yut-roll{
+ 0%{transform:translate(-50%,85%) rotate(-110deg) rotateX(75deg) scale(.65)}
+ 33%{transform:translate(-50%,-135%) rotate(85deg) rotateX(265deg) scale(1.13)}
+ 64%{transform:translate(-50%,-20%) rotate(235deg) rotateX(470deg) scale(.93)}
+ 82%{transform:translate(-50%,-75%) rotate(320deg) rotateX(580deg) scale(1.04)}
+ 100%{transform:translate(-50%,-50%) rotate(calc(360deg + var(--angle))) rotateX(720deg) scale(1)}
+}
+#board-toss-result{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);display:none;padding:5px 13px;border-radius:999px;background:#17233c;color:white;font-size:clamp(10px,4cqw,24px);font-weight:800;white-space:nowrap;box-shadow:0 3px 12px #17233c30}
+#yut-sticks-stage[data-phase="landed"] #board-toss-result{display:block}
+.control-column{grid-template-rows:auto auto;align-content:center}
+.game-toss{display:flex;flex-direction:column;grid-template-columns:none;grid-template-rows:none}
+.game-result{grid-column:auto;grid-row:auto}
+#btn-toss{grid-column:auto;grid-row:auto}
+.game-toss>div:first-child{grid-column:auto}
+@media(min-width:1000px) and (min-height:650px){
+ .game-layout{grid-template-columns:minmax(0,1fr) minmax(290px,360px);max-width:1380px}
+ .game-toss,.game-moves{gap:12px;padding:16px}
+}
+@media(max-width:740px) and (orientation:portrait){
+ .game-header-inner{justify-content:space-between;flex-wrap:nowrap;gap:4px}
+ .game-heading{width:auto;flex:1;justify-content:flex-start}
+ .game-heading .game-crown{display:none}
+ .game-heading>div{margin:0!important}
+ .game-heading h1{font-size:12px;white-space:nowrap}
+ .game-tools{flex-wrap:nowrap;gap:3px}
+ .game-tools button{font-size:10px;min-height:32px;padding:3px 5px}
+ #p1-card,#p2-card{padding:4px;gap:2px}
+ #p1-card .flex>span,#p2-card .flex>span{font-size:11px}
+ .game-waiting>div{gap:2px;padding:4px 6px}
+ #p1-waiting-tokens>button,#p2-waiting-tokens>button{height:29px}
+ .game-layout{grid-template-columns:minmax(0,1fr)}
+ .game-toss{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,.85fr);grid-template-rows:auto auto;gap:4px;align-items:stretch}
+ .game-toss>div:first-child{grid-column:1/-1}
+ .game-result{grid-column:1;grid-row:2;padding:4px;min-height:0}
+ #toss-result-text{font-size:11px}
+ #toss-result-text span.text-2xl{font-size:16px}
+ #btn-speak-cue{min-height:27px;padding:3px;font-size:10px}
+ #btn-speak-cue span:last-child{display:none}
+ #btn-toss{grid-column:2;grid-row:2;min-height:40px;font-size:13px;padding:4px}
+ #btn-toss>span:first-child{display:none}
+ .game-moves{display:grid;grid-template-columns:minmax(64px,auto) minmax(0,1fr);align-items:center;gap:5px}
+ .game-moves>div:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+ .game-moves>div:first-child>span{font-size:11px;white-space:nowrap}
+ .game-moves #queue-count{padding:0}
+ #pending-moves-list{min-height:34px}
+ #pending-moves-list>button{min-height:30px}
+}
+@media(max-height:580px) and (orientation:landscape){
+ .game-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .game-toss{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,.9fr);grid-template-rows:auto auto;align-content:center;gap:4px}
+ .game-toss>div:first-child{grid-column:1/-1}
+ .game-result{grid-row:2;grid-column:1}
+ #btn-toss{grid-row:2;grid-column:2;min-height:40px}
+}
+@media(max-width:340px) and (orientation:portrait){.game-header-inner{flex-wrap:wrap}.game-heading{width:100%;justify-content:center}.game-tools{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){#yut-sticks-stage .is-tossing{animation:none!important}}

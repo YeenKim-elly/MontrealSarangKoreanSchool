@@ -272,6 +272,40 @@
           <g id="pieces-layer"></g>
         </svg>
 
+        <!-- 윷판 위 실제 투척 장면: 말 선택을 가로막지 않는 일시적 레이어 -->
+        <div id="yut-sticks-stage" aria-hidden="true">
+          
+          <!-- 윷 1 (빽도 전용) -->
+          <div id="stick-0" class="yut-stick w-16 h-40 rounded-2xl bg-white border-3 border-slate-800 flex flex-col items-center justify-center shadow-md select-none">
+            <div class="text-3xl font-black text-rose-600">X</div>
+            <div class="text-sm font-black text-rose-600 mt-1">빽도</div>
+            <div class="text-lg mt-1">👅</div>
+          </div>
+
+          <!-- 윷 2 -->
+          <div id="stick-1" class="yut-stick w-16 h-40 rounded-2xl bg-white border-3 border-slate-800 flex flex-col items-center justify-center shadow-md select-none">
+            <div class="text-2xl font-black text-slate-800">ㅇ</div>
+            <div class="text-sm font-bold text-indigo-600 my-1">^‿^</div>
+            <div class="text-2xl font-black text-slate-800">ㅇ</div>
+          </div>
+
+          <!-- 윷 3 -->
+          <div id="stick-2" class="yut-stick w-16 h-40 rounded-2xl bg-white border-3 border-slate-800 flex flex-col items-center justify-center shadow-md select-none">
+            <div class="text-2xl font-black text-slate-800">ㅅ</div>
+            <div class="text-sm font-bold text-indigo-600 my-1">^‿^</div>
+            <div class="text-2xl font-black text-slate-800">ㅅ</div>
+          </div>
+
+          <!-- 윷 4 -->
+          <div id="stick-3" class="yut-stick w-16 h-40 rounded-2xl bg-white border-3 border-slate-800 flex flex-col items-center justify-center shadow-md select-none">
+            <div class="text-2xl font-black text-slate-800">ㅎ</div>
+            <div class="text-sm font-bold text-indigo-600 my-1">^‿^</div>
+            <div class="text-2xl font-black text-slate-800">ㅎ</div>
+          </div>
+
+          <span id="board-toss-result"></span>
+        </div>
+
         <!-- 병맛 텍스트 펀치 오버레이 (잡기 / 업기 / 골인 전용) -->
         <div id="effect-overlay" class="absolute inset-0 pointer-events-none flex items-center justify-center hidden z-30 p-4">
           <div id="effect-banner" class="animate-punch bg-slate-900 text-white border-4 border-indigo-400 px-8 py-6 rounded-3xl shadow-2xl font-black text-2xl sm:text-4xl text-center">
@@ -309,49 +343,16 @@
       <div class="game-toss bg-white border-4 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-[0_8px_0_#0f172a] flex flex-col">
         <div class="flex items-center justify-between mb-4">
           <span class="text-lg sm:text-xl text-slate-900 flex items-center gap-2 font-black">
-            <span>🎲</span> 훈민정음 윷 스테이지
+            <span>🎲</span> 윷 던지기
           </span>
           <span id="toss-indicator" class="text-sm font-extrabold px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border-2 border-emerald-400">
             던질 차례!
           </span>
         </div>
 
-        <!-- 윷가락 4개 표시 영역 -->
-        <div id="yut-sticks-stage" class="bg-slate-100 rounded-2xl p-4 border-2 border-slate-300 shadow-inner flex justify-around items-center h-48 relative">
-          
-          <!-- 윷 1 (빽도 전용) -->
-          <div id="stick-0" class="yut-stick w-16 h-40 rounded-2xl bg-white border-3 border-slate-800 flex flex-col items-center justify-center shadow-md select-none">
-            <div class="text-3xl font-black text-rose-600">X</div>
-            <div class="text-sm font-black text-rose-600 mt-1">빽도</div>
-            <div class="text-lg mt-1">👅</div>
-          </div>
-
-          <!-- 윷 2 -->
-          <div id="stick-1" class="yut-stick w-16 h-40 rounded-2xl bg-white border-3 border-slate-800 flex flex-col items-center justify-center shadow-md select-none">
-            <div class="text-2xl font-black text-slate-800">ㅇ</div>
-            <div class="text-sm font-bold text-indigo-600 my-1">^‿^</div>
-            <div class="text-2xl font-black text-slate-800">ㅇ</div>
-          </div>
-
-          <!-- 윷 3 -->
-          <div id="stick-2" class="yut-stick w-16 h-40 rounded-2xl bg-white border-3 border-slate-800 flex flex-col items-center justify-center shadow-md select-none">
-            <div class="text-2xl font-black text-slate-800">ㅅ</div>
-            <div class="text-sm font-bold text-indigo-600 my-1">^‿^</div>
-            <div class="text-2xl font-black text-slate-800">ㅅ</div>
-          </div>
-
-          <!-- 윷 4 -->
-          <div id="stick-3" class="yut-stick w-16 h-40 rounded-2xl bg-white border-3 border-slate-800 flex flex-col items-center justify-center shadow-md select-none">
-            <div class="text-2xl font-black text-slate-800">ㅎ</div>
-            <div class="text-sm font-bold text-indigo-600 my-1">^‿^</div>
-            <div class="text-2xl font-black text-slate-800">ㅎ</div>
-          </div>
-
-        </div>
-
         <!-- 결과 알림 및 음성 재청취 버튼 -->
         <div class="game-result mt-4 mb-2 text-center min-h-[54px] flex items-center justify-between gap-2 bg-slate-50 px-4 py-3 rounded-2xl border-2 border-slate-200">
-          <div id="toss-result-text" class="text-lg sm:text-xl font-black text-slate-900 flex-1 text-left">
+          <div id="toss-result-text" role="status" aria-live="polite" class="text-lg sm:text-xl font-black text-slate-900 flex-1 text-left">
             어서 윷을 냅다 던져보시게!
           </div>
           <button id="btn-speak-cue" type="button" title="안내 음성 다시 듣기" class="px-3.5 py-2 text-sm bg-slate-900 hover:bg-slate-700 active:scale-95 text-white font-extrabold rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer shrink-0">
@@ -1156,20 +1157,46 @@
       performToss();
     }
 
+    const tossStage = document.getElementById('yut-sticks-stage');
+    const boardTossResult = document.getElementById('board-toss-result');
+    let tossTimer = null, tossHideTimer = null;
+    function hideBoardToss() {
+      clearTimeout(tossHideTimer);
+      tossStage.removeAttribute('data-phase');
+      boardTossResult.textContent = '';
+    }
+    function clearBoardToss() {
+      clearTimeout(tossTimer);
+      tossTimer = null;
+      hideBoardToss();
+      DOM.sticks.forEach(st => st.classList.remove('is-tossing'));
+    }
+    document.querySelector('.board-slot').addEventListener('pointerdown', () => {
+      if(tossStage.dataset.phase === 'landed') hideBoardToss();
+    });
+    document.querySelector('.game-waiting').addEventListener('pointerdown', () => {
+      if(tossStage.dataset.phase === 'landed') hideBoardToss();
+    });
+
     function performToss() {
+      if(GameState.isTossingAnim || GameState.isGameOver) return;
+      clearBoardToss();
       GameState.isTossingAnim = true;
       GameState.canToss = false;
       updateControlUI();
       sfx.playClack();
 
       DOM.sticks.forEach((st, i) => {
-        st.classList.add('is-tossing');
-        st.style.animationDelay = `${i * 0.05}s`;
+        st.className = 'yut-stick is-tossing';
+        st.innerHTML = '';
+        st.style.animationDelay = `${i * 0.04}s`;
       });
+      tossStage.dataset.phase = 'rolling';
 
       const res = rollYutSticks();
 
-      setTimeout(() => {
+      tossTimer = setTimeout(() => {
+        tossTimer = null;
         DOM.sticks.forEach((st, i) => {
           st.classList.remove('is-tossing');
           const isBelly = res.sticksState[i];
@@ -1186,6 +1213,10 @@
             st.innerHTML = `<div class="text-sm font-extrabold text-slate-300">등</div><div class="w-2.5 h-14 bg-indigo-400/50 rounded-full my-1.5"></div><div class="text-sm font-bold text-slate-300">(ㅠ_ㅠ)</div>`;
           }
         });
+
+        tossStage.dataset.phase = "landed";
+        boardTossResult.textContent = res.name + " · " + (res.steps > 0 ? "+" : "") + res.steps + "칸";
+        tossHideTimer = setTimeout(hideBoardToss, 620);
 
         if (res.extraTurn) {
           sfx.playCorrect();
@@ -1978,6 +2009,7 @@
     }
 
     function resetGame() {
+      clearBoardToss();
       GameState.currentTurn = 'P1';
       GameState.canToss = true;
       GameState.pendingMoves = [];
