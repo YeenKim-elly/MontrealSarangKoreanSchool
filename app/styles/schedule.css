@@ -1,11 +1,9 @@
-/* Afternoon timetable: independent of the morning class schedule. */
-.afterschool-schedule{margin-top:18px;padding:22px;border:1px solid var(--line);border-radius:14px;background:#f7faf6;color:var(--ink)}
-.afterschool-heading{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.afterschool-heading svg{flex-shrink:0;color:var(--green)}
-.schedule-section .afterschool-heading h2{margin:0;font-size:19px;font-weight:700;line-height:1.45}
-.afterschool-periods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.afterschool-period{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:15px 17px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.afterschool-period span{color:var(--muted);font-size:14px}
-.afterschool-period strong{font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
-.afterschool-note{margin:13px 0 0;font-size:13px;line-height:1.7;color:var(--muted)}
-@media(max-width:560px){.afterschool-schedule{padding:17px}.afterschool-periods{grid-template-columns:1fr}.afterschool-period{padding:13px}.afterschool-period strong{font-size:18px}}
+/* One shared card design for morning, afternoon, venue and school-year information. */
+.info-grid>.school-year-card{grid-column:1/-1}
+.info-grid .afterschool-periods{margin-top:6px;display:grid;gap:1px}
+.info-grid .afterschool-period{display:flex;align-items:baseline;gap:10px;margin-top:0;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.info-grid .afterschool-period-label{font-size:14px;color:var(--muted);font-weight:500}
+.info-grid .afterschool-period-time{font-size:inherit;font-weight:inherit;color:inherit;white-space:nowrap}
+.info-grid .afterschool-note{margin:9px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.page-home .home-information .home-hours-note{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.5}
+.page-home .home-hours strong{font-variant-numeric:tabular-nums}

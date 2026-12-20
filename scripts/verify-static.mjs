@@ -49,7 +49,20 @@ for(const file of expected){
  if(['home','classes','schedule'].includes(props.page)){
   assert.ok(html.includes('href="'+registration.url+'"'),file+' registration');
  }
- if(props.page==='schedule'){
+ if(props.page==='home'){
+  const hours=html.match(/<div class="home-hours">([\s\S]*?)<\/div>/)?.[1]||'';
+  for(const t of [afternoon.schoolDayStart,afternoon.periods[afternoon.periods.length-1].end])assert.ok(hours.includes('>'+t+'</time>'),file+' school operating time '+t);
+ }
+ if(props.page==='about'){
+  assert.ok(html.includes('class="about-illustration"'),file+' illustration');
+  assert.ok(html.includes('src="/images/sarang-learning-illustration.webp"'),file+' illustration image');
+  assert.ok(!html.includes('class="about-mark"'),file+' old icon still present');
+  await readFile(join(dir,'images/sarang-learning-illustration.webp'));
+ }
+ if(['schedule','about'].includes(props.page)){
+  const order=['affiliation','location','schedule','afterschool','yearStructure'];
+  const indices=order.map(key=>html.indexOf('data-info="'+key+'"'));
+  assert.ok(indices.every((v,i)=>v>=0&&(i===0||v>indices[i-1])),file+' school info order');
   assert.ok(html.includes('id="afterschool-schedule-heading"'),file+' afternoon timetable');
   for(const period of afternoon.periods){
    for(const t of [period.start,period.end])assert.ok(html.includes('<time dateTime="'+t+'">'+t+'</time>')||html.includes('<time datetime="'+t+'">'+t+'</time>'),file+' afternoon time '+t);

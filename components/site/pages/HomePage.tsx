@@ -3,11 +3,13 @@ import {ArrowRight,Clock3,MapPin} from "lucide-react";
 import {Field} from "../shared/Field";
 import {LocationLink} from "../shared/LocationLink";
 import {RegistrationButton} from "../shared/RegistrationButton";
+import schoolSchedule from "@/config/afterschool-schedule.json";
 import type {ViewProps} from "../types";
 import {SiteLink,SiteImage} from "@/lib/site-paths";
 
 export function HomePage({editor,copy}:ViewProps){
  const {current,admin,setField}=editor;
+ const start=schoolSchedule.schoolDayStart,end=schoolSchedule.periods[schoolSchedule.periods.length-1].end;
  return <>
     <section className="hero home-hero">
      <div className="hero-copy"><span className="eyebrow">MONTRÉAL · CANADA</span>
@@ -18,7 +20,7 @@ export function HomePage({editor,copy}:ViewProps){
       <SiteImage className="book-reveal-art" src="/images/sarang-ink-hero.webp" width="1536" height="1024" fetchPriority="high" alt={copy.heroImage}/>
      </figure>
     </section>
-    <div className="home-information" aria-label={copy.schedule}><div><Clock3/><span>{copy.morning}<strong>{current.schedule}</strong></span></div><div><MapPin/><span>{copy.whereWeMeet}<strong>{current.location}</strong><LocationLink label={copy.openGoogleMaps}/></span></div><SiteLink href="/schedule">{copy.schedule}<ArrowRight size={18}/></SiteLink></div>
+    <div className="home-information" aria-label={copy.schedule}><div className="home-hours"><Clock3/><span>{copy.operatingHours}<strong>{copy.weeklySunday} <time dateTime={start}>{start}</time>–<time dateTime={end}>{end}</time></strong><small className="home-hours-note">{copy.operatingHoursNote}</small></span></div><div><MapPin/><span>{copy.whereWeMeet}<strong>{current.location}</strong><LocationLink label={copy.openGoogleMaps}/></span></div><SiteLink href="/schedule">{copy.schedule}<ArrowRight size={18}/></SiteLink></div>
     <div className="home-shortcuts">{[["/about",copy.about,copy.schoolMission],["/teachers",copy.teachers,copy.teamSummary],["/programs",copy.programs,copy.afternoonSummary]].map(([url,title,subtitle],i)=><SiteLink href={url} key={url}><span className="shortcut-index" aria-hidden="true">0{i+1}</span><span><strong>{title}</strong><small>{subtitle}</small></span><ArrowRight size={18}/></SiteLink>)}</div>
    </>;
 }
