@@ -1,6 +1,6 @@
 "use client";
 
-import {useRef,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import {Dices,Landmark,MessagesSquare,ScrollText} from "lucide-react";
 import {ui,type Language} from "../lib/site-language";
 
@@ -30,6 +30,18 @@ const translated: Record<"en"|"fr",Record<string,[title:string,description:strin
 export default function Resources({basePath,language}:{basePath:string;language:Language}) {
  const [selected,setSelected] = useState<Activity | null>(null);
  const viewerHeading = useRef<HTMLHeadingElement>(null);
+ const gameDialog = useRef<HTMLDialogElement>(null);
+ const launchLink = useRef<HTMLAnchorElement|null>(null);
+ const isYutnori = selected?.id==="yutnori";
+ useEffect(()=>{
+  if(!isYutnori)return;
+  const dialog=gameDialog.current;
+  if(!dialog)return;
+  if(!dialog.open)dialog.showModal();
+  const previousOverflow=document.body.style.overflow;
+  document.body.style.overflow="hidden";
+  return()=>{document.body.style.overflow=previousOverflow;};
+ },[isYutnori]);
  const copy=ui[language];
  const activityHref=(href:string)=>href.startsWith("/")?basePath.replace(/\/$/,"")+href:href;
 
@@ -50,8 +62,9 @@ export default function Resources({basePath,language}:{basePath:string;language:
       onClick={event => {
        if (!embed || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
        event.preventDefault();
+       launchLink.current=event.currentTarget;
        setSelected(activity);
-       requestAnimationFrame(() => viewerHeading.current?.focus());
+       if(activity.id!=="yutnori")requestAnimationFrame(() => viewerHeading.current?.focus());
       }}>
       <span className="resource-icon"><Icon size={26} aria-hidden="true"/></span>
       <strong>{title}</strong>
@@ -61,7 +74,11 @@ export default function Resources({basePath,language}:{basePath:string;language:
     </li>;
    })}
   </ul>
-  {selected&&<section className="resource-viewer" aria-labelledby="activity-title">
+  {selected&&isYutnori&&<dialog className="resource-game-dialog" ref={gameDialog} aria-labelledby="resource-game-title" onClose={()=>{setSelected(null);requestAnimationFrame(()=>launchLink.current?.focus({preventScroll:true}));}}>
+   <div className="resource-game-bar"><strong id="resource-game-title">{selected.title}</strong><a href={activityHref(selected.href)} target="_blank" rel="noopener noreferrer">{language==="ko"?"새 탭":language==="en"?"New tab":"Nouvel onglet"}</a><button type="button" onClick={()=>gameDialog.current?.close()} aria-label={language==="ko"?"게임 닫기":language==="en"?"Close game":"Fermer le jeu"}>{language==="ko"?"닫기":language==="en"?"Close":"Fermer"} ✕</button></div>
+   <iframe title={selected.title} allowFullScreen src={activityHref(selected.href)}/>
+  </dialog>}
+  {selected&&!isYutnori&&<section className="resource-viewer" aria-labelledby="activity-title">
    <div className="resource-viewer-bar">
     <h2 id="activity-title" tabIndex={-1} ref={viewerHeading}>{selected.title}</h2>
     <a href={activityHref(selected.href)} target="_blank" rel="noopener noreferrer">{copy.openLarge}</a>

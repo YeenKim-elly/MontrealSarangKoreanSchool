@@ -80,6 +80,12 @@ for(const file of expected){
   }
  }
 }
+const yut=await read(dir,'activities/yutnori.html');
+assert.ok(!yut.includes('cdn.tailwindcss.com'),'Yutnori still depends on CDN');
+assert.ok(yut.includes('yutnori-utilities.css')&&yut.includes('yutnori-layout.css'),'Yutnori local CSS links');
+assert.ok(yut.includes('class="board-slot"')&&yut.includes('id="game-log-dialog"'),'Yutnori responsive layout');
+assert.ok((await read(dir,'activities/yutnori-utilities.css')).includes('.hidden'),'Yutnori CSS missing');
+assert.ok((await read(dir,'activities/yutnori-layout.css')).includes('.game-layout'),'Yutnori layout CSS missing');
 const files=['CNAME','robots.txt','sitemap.xml','google56cd4103f64c9f4b.html','logo.png','favicon.png'];
 for(const file of files){
  const bytes=await readFile(join(dir,file));

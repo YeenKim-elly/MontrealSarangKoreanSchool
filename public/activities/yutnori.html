@@ -2,12 +2,9 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>한글날 특집! 킹받는 훈민정음 윷놀이 대첩</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./yutnori-utilities.css">
   
   <style>
     body {
@@ -92,12 +89,13 @@
       border-radius: 9999px;
     }
   </style>
+  <link rel="stylesheet" href="./yutnori-layout.css">
 </head>
-<body class="bg-hangul-pop min-h-screen text-slate-900 flex flex-col justify-between overflow-x-hidden">
+<body class="yut-app bg-hangul-pop min-h-screen text-slate-900 flex flex-col justify-between overflow-x-hidden">
 
   <!-- 👑 시작 메뉴 (인트로 오버레이 화면) -->
   <div id="start-screen" class="fixed inset-0 z-50 bg-hangul-pop flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white border-4 border-slate-900 rounded-3xl max-w-2xl w-full p-8 sm:p-12 text-center shadow-[0_16px_0_#0f172a] animate-punch my-auto">
+    <div class="game-start-card bg-white border-4 border-slate-900 rounded-3xl max-w-2xl w-full p-8 sm:p-12 text-center shadow-[0_16px_0_#0f172a] animate-punch my-auto">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-800 font-black text-sm sm:text-base mb-5 border-2 border-indigo-300">
         <span>👑</span>
         <span>세종 28년 한글날 특별 에디션</span>
@@ -147,14 +145,14 @@
     </div>
   </div>
 
-  <header class="bg-slate-900 text-white px-6 py-4 shadow-xl border-b-4 border-indigo-500">
-    <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-4">
-      <div class="flex items-center space-x-3.5">
-        <span class="text-4xl">👑</span>
+  <header class="game-header bg-slate-900 text-white px-6 py-4 shadow-xl border-b-4 border-indigo-500">
+    <div class="game-header-inner max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-4">
+      <div class="game-heading flex items-center space-x-3.5">
+        <span class="game-crown text-4xl">👑</span>
         <div>
           <div class="flex items-center gap-3">
             <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
-              세종대왕의 킹받는 윷놀이
+              <span class="game-title-long">세종대왕의 킹받는 윷놀이</span><span class="game-title-short">훈민정음 윷놀이</span>
             </h1>
             <span class="text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-indigo-500 text-white shadow-sm">한글날 에디션</span>
           </div>
@@ -162,7 +160,7 @@
         </div>
       </div>
 
-      <div class="flex items-center space-x-3">
+      <div class="game-tools flex items-center space-x-3">
         <button id="btn-quiz-chance" class="px-4 py-2.5 text-sm sm:text-base bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold rounded-2xl shadow-md border-2 border-indigo-400 transition active:scale-95 flex items-center gap-2 cursor-pointer">
           <span>💡</span>
           <span id="btn-quiz-chance-text">맞춤법 찬스 (3/3)</span>
@@ -172,19 +170,20 @@
           <span class="hidden sm:inline" id="sound-text">소리 켬</span>
         </button>
         <button id="btn-restart" class="px-4 py-2.5 text-sm sm:text-base bg-rose-600 hover:bg-rose-500 text-white font-extrabold rounded-2xl shadow-md border-2 border-rose-400 transition active:scale-95 cursor-pointer">
-          새 판 짜기
+          새 판
         </button>
+        <button id="btn-game-log" type="button" title="게임 기록 및 대전 모드" aria-label="게임 기록 및 대전 모드">📜 기록</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex-1 flex flex-col lg:flex-row gap-8 items-stretch justify-center">
+  <main class="game-layout max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex-1 flex flex-col lg:flex-row gap-8 items-stretch justify-center">
     
     <!-- 좌측: 대시보드 및 고화질 윷판 -->
-    <div class="flex-1 flex flex-col items-center justify-center">
+    <div class="board-column flex-1 flex flex-col items-center justify-center">
       
       <!-- 점수 및 턴 안내 전광판 -->
-      <div class="w-full max-w-[700px] mb-5 flex items-center justify-between bg-white border-4 border-slate-900 rounded-3xl p-4 sm:p-5 shadow-[0_8px_0_#0f172a]">
+      <div class="game-scoreboard w-full max-w-[700px] mb-5 flex items-center justify-between bg-white border-4 border-slate-900 rounded-3xl p-4 sm:p-5 shadow-[0_8px_0_#0f172a]">
         
         <!-- 청팀 (1P) 세종 힙스터즈 -->
         <div id="p1-card" class="flex items-center space-x-3.5 px-4 py-3 rounded-2xl transition duration-200 bg-blue-50 border-3 border-blue-600 shadow-sm">
@@ -229,7 +228,7 @@
         </div>
       </div>
 
-      <div class="relative w-full max-w-[700px] aspect-square pop-board rounded-3xl p-3 sm:p-6 overflow-hidden">
+      <div class="board-slot"><div class="game-board-frame relative w-full max-w-[700px] aspect-square pop-board rounded-3xl p-3 sm:p-6 overflow-hidden">
         
         <!-- 세련된 워터마크 배경 -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03]">
@@ -282,8 +281,9 @@
 
       </div>
 
+      </div><!-- /board-slot -->
       <!-- 말 대기실 -->
-      <div class="w-full max-w-[700px] mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="game-waiting w-full max-w-[700px] mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
         <!-- 청팀 대기실 -->
         <div class="bg-white border-3 border-slate-900 rounded-2xl p-4 flex items-center justify-between shadow-[0_5px_0_#0f172a]">
           <div class="text-base sm:text-lg text-slate-900 font-black">
@@ -303,10 +303,10 @@
     </div>
 
     <!-- 우측: 윷 던지기 스테이지 & 보유 패 & 로그 -->
-    <div class="w-full lg:w-[440px] flex flex-col gap-5">
+    <div class="control-column w-full lg:w-[440px] flex flex-col gap-5">
       
       <!-- 윷 던지는 스테이지 -->
-      <div class="bg-white border-4 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-[0_8px_0_#0f172a] flex flex-col">
+      <div class="game-toss bg-white border-4 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-[0_8px_0_#0f172a] flex flex-col">
         <div class="flex items-center justify-between mb-4">
           <span class="text-lg sm:text-xl text-slate-900 flex items-center gap-2 font-black">
             <span>🎲</span> 훈민정음 윷 스테이지
@@ -350,7 +350,7 @@
         </div>
 
         <!-- 결과 알림 및 음성 재청취 버튼 -->
-        <div class="mt-4 mb-2 text-center min-h-[54px] flex items-center justify-between gap-2 bg-slate-50 px-4 py-3 rounded-2xl border-2 border-slate-200">
+        <div class="game-result mt-4 mb-2 text-center min-h-[54px] flex items-center justify-between gap-2 bg-slate-50 px-4 py-3 rounded-2xl border-2 border-slate-200">
           <div id="toss-result-text" class="text-lg sm:text-xl font-black text-slate-900 flex-1 text-left">
             어서 윷을 냅다 던져보시게!
           </div>
@@ -368,7 +368,7 @@
       </div>
 
       <!-- 나온 패 보관함 -->
-      <div class="bg-white border-4 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-[0_8px_0_#0f172a] flex flex-col">
+      <div class="game-moves bg-white border-4 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-[0_8px_0_#0f172a] flex flex-col">
         <div class="flex items-center justify-between mb-3">
           <span class="text-base sm:text-lg text-slate-900 flex items-center gap-1.5 font-black">
             <span>🎁</span> 획득한 윷 패 <span class="text-xs sm:text-sm font-bold text-slate-500">(먼저 쓸 패 클릭)</span>
@@ -380,26 +380,27 @@
           <span class="text-sm sm:text-base text-slate-400 font-bold px-2">윷을 던지면 이곳에 패가 모입니다!</span>
         </div>
 
-        <div class="mt-3 text-sm text-slate-700 bg-indigo-50 border border-indigo-200 p-3 rounded-xl font-bold">
+        <div class="game-tip mt-3 text-sm text-slate-700 bg-indigo-50 border border-indigo-200 p-3 rounded-xl font-bold">
           💡 <strong class="text-indigo-900">팁:</strong> 윷이나 모가 나오거나 상대를 잡으면 윷을 또 던집니다!
         </div>
       </div>
 
       <!-- 게임 모드 & 꿀잼 로그 -->
-      <div class="bg-white border-4 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-[0_8px_0_#0f172a] flex-1 flex flex-col">
-        <div class="flex items-center justify-between border-b-2 border-slate-200 pb-3 mb-3">
+      <dialog id="game-log-dialog" aria-label="게임 기록 및 대전 모드"><div class="game-log-panel bg-white border-4 border-slate-900 rounded-3xl p-5 sm:p-6 shadow-[0_8px_0_#0f172a] flex-1 flex flex-col">
+        <div class="game-log-head flex items-center justify-between border-b-2 border-slate-200 pb-3 mb-3">
           <span class="text-base sm:text-lg text-slate-900 font-black">📜 세종대왕 실록 실시간 중계</span>
           <label class="text-sm sm:text-base text-slate-800 font-extrabold cursor-pointer flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl hover:bg-slate-200 transition">
             <input type="checkbox" id="mode-checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-0">
             <span>2인 로컬 대전</span>
           </label>
+          <button id="btn-log-close" type="button" aria-label="기록 닫기">✕</button>
         </div>
 
         <!-- 로그 창 -->
         <div id="game-logs" class="flex-1 max-h-44 overflow-y-auto space-y-2 text-sm sm:text-base text-slate-700 pr-1 font-medium leading-relaxed">
           <div class="text-indigo-700 font-extrabold">✨ 세종 28년, 신명나는 훈민정음 판세가 시작되었도다!</div>
         </div>
-      </div>
+      </div></dialog>
 
     </div>
   </main>
@@ -2082,10 +2083,16 @@
       resetGame();
     });
 
-    window.addEventListener('load', () => {
-      renderBoardNodes();
-      resetGame();
+    const logDialog = document.getElementById('game-log-dialog');
+    document.getElementById('btn-game-log').addEventListener('click', () => {
+      if (!logDialog.open) logDialog.showModal();
+      DOM.gameLogs.scrollTop = DOM.gameLogs.scrollHeight;
     });
+    document.getElementById('btn-log-close').addEventListener('click', () => logDialog.close());
+    logDialog.addEventListener('click', event => { if (event.target === logDialog) logDialog.close(); });
+    // The game script is at the end of the document; no network load event is needed.
+    renderBoardNodes();
+    resetGame();
   </script>
 </body>
 </html>

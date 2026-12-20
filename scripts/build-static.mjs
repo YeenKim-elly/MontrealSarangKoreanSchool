@@ -1,4 +1,5 @@
 import {build} from 'vite';
+import {buildYutnori} from './build-yutnori.mjs';
 import react from '@vitejs/plugin-react';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -11,6 +12,7 @@ if(domain&&!/^[a-z0-9.-]+$/i.test(domain))throw new Error('Invalid CNAME');
 const base=domain?'/':'/MontrealSarangKoreanSchool/';
 const origin=domain?'https://'+domain:'https://yeenkim-elly.github.io';
 const common={configFile:false,root,base,plugins:[react()],resolve:{alias:{'@':root}}};
+await buildYutnori(root);
 await build({...common,publicDir:false,build:{ssr:resolve(root,'static/render.tsx'),outDir:resolve(root,'.static-render'),emptyOutDir:true}});
 await build({...common,build:{outDir:out,emptyOutDir:true,rollupOptions:{input:resolve(root,'static/index.html')}}});
 if(domain)await writeFile(resolve(out,'CNAME'),domain+'\n');
