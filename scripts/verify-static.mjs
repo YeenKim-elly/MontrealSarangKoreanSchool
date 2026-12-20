@@ -86,6 +86,8 @@ assert.ok(yut.includes('yutnori-utilities.css')&&yut.includes('yutnori-layout.cs
 assert.ok(yut.includes('class="board-slot"')&&yut.includes('id="game-log-dialog"'),'Yutnori responsive layout');
 assert.ok(yut.indexOf('id="yut-sticks-stage"')>yut.indexOf('id="yut-board-svg"')&&yut.indexOf('id="yut-sticks-stage"')<yut.indexOf('<!-- /board-slot -->'),'Yutnori toss must be inside board');
 assert.ok(yut.includes("tossStage.dataset.phase = 'rolling'")&&yut.includes('hideBoardToss'),'Yutnori toss lifecycle');
+assert.ok(yut.includes('yutnori-chance.js')&&yut.includes('Chance.timing.settleMs')&&yut.includes('Chance.finishTurn'),'Yutnori chance charge and toss timing');
+assert.ok((await read(dir,'activities/yutnori-chance.js')).includes('turnsPerChance=5,capacity=3,speed=.9'),'Yutnori local chance module');
 assert.ok((await read(dir,'activities/yutnori-utilities.css')).includes('.hidden'),'Yutnori CSS missing');
 assert.ok((await read(dir,'activities/yutnori-layout.css')).includes('.game-layout'),'Yutnori layout CSS missing');
 const files=['CNAME','robots.txt','sitemap.xml','google56cd4103f64c9f4b.html','logo.png','favicon.png'];
