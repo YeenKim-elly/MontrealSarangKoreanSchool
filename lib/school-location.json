@@ -1,0 +1,13 @@
+{
+  "displayAddress": "2315 Rue Rachel E, Montréal, QC H2H 1R6, Canada",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2315 Rue Rachel E",
+    "addressLocality": "Montréal",
+    "addressRegion": "QC",
+    "postalCode": "H2H 1R6",
+    "addressCountry": "CA"
+  },
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=2315%20Rue%20Rachel%20E%2C%20Montr%C3%A9al%2C%20QC%20H2H%201R6%2C%20Canada",
+  "churchUrl": "https://www.sarangchurch.ca/"
+}

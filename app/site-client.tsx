@@ -8,6 +8,7 @@ import BookIntro from "./book-intro";
 import Resources from "./resources";
 import {teacherRank,type ClassInfo,type Program,type SiteContent,type Teacher} from "../lib/site-content";
 import {languagePath,languages,locales,ui,type Language} from "../lib/site-language";
+import schoolLocation from "../lib/school-location.json";
 export type SitePage="home"|"classes"|"class-detail"|"teachers"|"programs"|"about"|"schedule"|"gallery"|"resources";
 const clone=<T,>(v:T):T=>JSON.parse(JSON.stringify(v));
 const classUrl=(id:string)=>"/classes/"+encodeURIComponent(id);
@@ -19,6 +20,9 @@ function Menu({label,children,active=false}:{label:string;children:ReactNode;act
 }
 function MenuLink({href,children}:{href:string;children:ReactNode}){
  return <DropdownMenuItem asChild><SiteLink href={href}>{children}</SiteLink></DropdownMenuItem>;
+}
+function LocationLink({label}:{label:string}){
+ return <SiteLink className="school-map-link" href={schoolLocation.mapsUrl} target="_blank" rel="noopener noreferrer"><span className="school-street-address">{schoolLocation.displayAddress}</span><span className="school-map-action">{label}<ArrowRight size={14} aria-hidden="true"/></span></SiteLink>;
 }
 export default function SiteClient({initialContent,page="home",classId,staticMode=false,basePath="",language="ko"}:{staticMode?:boolean;basePath?:string;initialContent:SiteContent;page?:SitePage;classId?:string;language?:Language}){
  const copy=ui[language];
@@ -89,7 +93,7 @@ export default function SiteClient({initialContent,page="home",classId,staticMod
  function info(){
   return <div className="info-grid">{([
    [copy.affiliation,"affiliation",School],[copy.location,"location",MapPin],[copy.morning,"schedule",Clock3],[copy.academicYear,"yearStructure",CalendarDays]
-  ] as const).map(([label,key,Icon])=><div key={key}><Icon/><div>{admin?<Field label={label} value={current[key]} onChange={v=>setField(key,v)}/>:<><span>{label}</span><strong>{current[key]}</strong></>}</div></div>)}</div>;
+  ] as const).map(([label,key,Icon])=><div key={key}><Icon/><div>{admin?<Field label={label} value={current[key]} onChange={v=>setField(key,v)}/>:<><span>{label}</span><strong>{current[key]}</strong>{key==="location"&&<LocationLink label={copy.openGoogleMaps}/>}</>}</div></div>)}</div>;
  }
  function teacherCard(t:Teacher,i:number){
   return <article className="teacher-card" key={t.id}><div className="teacher-photo">
@@ -147,7 +151,7 @@ export default function SiteClient({initialContent,page="home",classId,staticMod
       <SiteImage className="book-reveal-art" src="/images/sarang-ink-hero.webp" width="1536" height="1024" fetchPriority="high" alt={copy.heroImage}/>
      </figure>
     </section>
-    <div className="home-information" aria-label={copy.schedule}><div><Clock3/><span>{copy.morning}<strong>{current.schedule}</strong></span></div><div><MapPin/><span>{copy.whereWeMeet}<strong>{current.location}</strong></span></div><SiteLink href="/schedule">{copy.schedule}<ArrowRight size={18}/></SiteLink></div>
+    <div className="home-information" aria-label={copy.schedule}><div><Clock3/><span>{copy.morning}<strong>{current.schedule}</strong></span></div><div><MapPin/><span>{copy.whereWeMeet}<strong>{current.location}</strong><LocationLink label={copy.openGoogleMaps}/></span></div><SiteLink href="/schedule">{copy.schedule}<ArrowRight size={18}/></SiteLink></div>
     <div className="home-shortcuts">{[["/about",copy.about,copy.schoolMission],["/teachers",copy.teachers,copy.teamSummary],["/programs",copy.programs,copy.afternoonSummary]].map(([url,title,subtitle],i)=><SiteLink href={url} key={url}><span className="shortcut-index" aria-hidden="true">0{i+1}</span><span><strong>{title}</strong><small>{subtitle}</small></span><ArrowRight size={18}/></SiteLink>)}</div>
    </>}
    {page==="classes"&&<section className="section classes-section">
@@ -162,7 +166,7 @@ export default function SiteClient({initialContent,page="home",classId,staticMod
      <div className="learning-block"><h2>{copy.skills}</h2>{admin?<Field label="항목마다 한 줄씩 입력" value={detail.skills.join("\n")} multiline onChange={v=>editClass(classIndex,{skills:v.split("\n")})}/>:<ul className="skill-list">{detail.skills.filter(Boolean).map((s,i)=><li key={i}>{s}</li>)}</ul>}</div>
      <div className="learning-block"><h2>{copy.goals}</h2>{admin?<Field label="학습 목표" value={detail.goals||""} multiline onChange={v=>editClass(classIndex,{goals:v})}/>:<p>{detail.goals}</p>}</div>
      <div className="learning-block"><h2>{copy.examples}</h2>{admin?<Field label="활동 예시" value={detail.activities||""} multiline onChange={v=>editClass(classIndex,{activities:v})}/>:<p>{detail.activities}</p>}</div>
-     <div className="class-time"><Clock3 size={19}/><span>{current.schedule}<br/>{current.location}</span><SiteLink href="/schedule">{copy.schedule}<ArrowRight size={16}/></SiteLink></div>
+     <div className="class-time"><Clock3 size={19}/><span>{current.schedule}<br/>{current.location}<LocationLink label={copy.openGoogleMaps}/></span><SiteLink href="/schedule">{copy.schedule}<ArrowRight size={16}/></SiteLink></div>
     </article>
    </section>}
    {page==="teachers"&&<section className="section teachers-section">
@@ -180,7 +184,7 @@ export default function SiteClient({initialContent,page="home",classId,staticMod
    {page==="about"&&<section className="section about-section"><div className="about-mark"><School/></div><div><span className="kicker">{copy.about}</span>{admin?<><Field label="학교 이름" value={current.schoolName} onChange={v=>setField("schoolName",v)}/><Field label="학교 소개 제목" value={current.aboutTitle} onChange={v=>setField("aboutTitle",v)}/><Field label={copy.about} value={current.aboutText} multiline onChange={v=>setField("aboutText",v)}/></>:<><h1>{current.aboutTitle}</h1><p>{current.aboutText}</p></>}{info()}<SiteLink className="detail-link" href="/teachers">{copy.meetTeam}<ArrowRight size={17}/></SiteLink></div></section>}
    {page==="schedule"&&<section className="section schedule-section"><div className="section-head left"><span className="kicker">{copy.schedule}</span>{admin?<>{textField("scheduleTitle","운영 안내 제목")}{textField("scheduleIntro","운영 안내 소개",true)}</>:<><h1>{pageText("scheduleTitle")}</h1><p>{pageText("scheduleIntro")}</p></>}</div><div className="class-registration schedule-registration"><div><strong>{copy.registration}</strong><span>{copy.registrationHelp}</span></div><SiteLink href="https://forms.gle/YRUp6xC3Z4L9cRTdA" target="_blank" rel="noopener noreferrer">{copy.registerNow}<ArrowRight size={18}/></SiteLink></div>{info()}<div className="schedule-links"><SiteLink href="/classes"><strong>{copy.morning}</strong><span>{copy.classesSummary}</span><ArrowRight/></SiteLink><SiteLink href="/programs"><strong>{copy.programs}</strong><span>{copy.programsSummary}</span><ArrowRight/></SiteLink></div></section>}
   </div>
-  <footer><SiteImage src="/logo.png" alt=""/><div><strong>{current.schoolName}</strong><span>{current.affiliation}</span></div>{admin&&page==="about"?textField("footerText","하단 문구"):<p>{pageText("footerText")}</p>}{page==="home"&&<button ref={replayRef} className="replay-intro" type="button" onClick={()=>{window.scrollTo({top:0,behavior:"instant"});setIntroRun(n=>n+1);setIntroVisible(true)}}><RotateCcw size={15}/>{copy.replayIntro}</button>}</footer>
+  <footer><SiteImage src="/logo.png" alt=""/><div><strong>{current.schoolName}</strong><span>{current.affiliation}</span><LocationLink label={copy.openGoogleMaps}/></div>{admin&&page==="about"?textField("footerText","하단 문구"):<p>{pageText("footerText")}</p>}{page==="home"&&<button ref={replayRef} className="replay-intro" type="button" onClick={()=>{window.scrollTo({top:0,behavior:"instant"});setIntroRun(n=>n+1);setIntroVisible(true)}}><RotateCcw size={15}/>{copy.replayIntro}</button>}</footer>
   {showLogin&&<div className="modal-backdrop" onMouseDown={()=>setShowLogin(false)}><form className="login-card" role="dialog" aria-modal="true" aria-labelledby="login-title" onSubmit={login} onMouseDown={e=>e.stopPropagation()}><button type="button" className="close" aria-label="로그인 창 닫기" onClick={()=>setShowLogin(false)}><X/></button><div className="lock"><LockKeyhole/></div><h2 id="login-title">운영자 모드</h2><p>기존 운영자 비밀번호를 입력해 주세요.</p><label>비밀번호<input autoFocus autoComplete="current-password" type="password" value={password} onChange={e=>setPassword(e.target.value)}/></label>{message&&<span className="error" role="alert">{message}</span>}<button type="submit">운영자 모드 시작</button></form></div>}
  </main></SitePaths>;
 }

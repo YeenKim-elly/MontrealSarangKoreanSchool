@@ -312,3 +312,13 @@ html[lang="ko"] .home-hero .hero-copy>p{word-break:keep-all}
 /* Blend the complete illustration layer into the paper background. */
 .home-hero .home-illustration{mix-blend-mode:multiply}
 .home-hero .book-reveal-art{mix-blend-mode:normal}
+
+/* Verified venue and accessible map link */
+.school-map-link{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:fit-content;max-width:100%;min-height:44px;margin-top:6px;padding:4px 0;color:var(--green);text-decoration:none;line-height:1.45}
+.school-map-link .school-street-address{display:block;max-width:100%;font-family:var(--editorial-sans,system-ui,sans-serif);font-size:13px;line-height:1.5;font-weight:450;color:var(--ink);overflow-wrap:anywhere}
+.school-map-link .school-map-action{display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.5;font-weight:650;color:#285f46;text-decoration:underline;text-underline-offset:3px}
+.school-map-link .school-map-action svg{width:14px;height:14px;flex:none;margin:0;color:currentColor}
+.school-map-link:hover .school-map-action{color:#0e513b}
+.class-time .school-map-link{margin:6px 0 0;align-items:flex-start;gap:4px}
+footer .school-map-link{margin:0;min-height:44px;padding:3px 0}
+@media(max-width:600px){footer>div{max-width:calc(100% - 50px)}.school-map-link .school-street-address{font-size:13px}}

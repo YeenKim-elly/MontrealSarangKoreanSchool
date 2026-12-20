@@ -3,7 +3,7 @@ import {pageMetadata} from "../lib/seo";
 import "./globals.css";
 
 export async function generateMetadata(){
- return {...pageMetadata(await loadContent()),icons:{icon:{url:"/logo.png",type:"image/png",sizes:"1254x1254"},apple:"/logo.png"}};
+ return {...pageMetadata(await loadContent()),icons:{icon:{url:"/favicon.png",type:"image/png",sizes:"96x96"},apple:"/logo.png"}};
 }
 
 export default function RootLayout({

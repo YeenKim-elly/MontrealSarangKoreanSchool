@@ -1,6 +1,7 @@
 import type {Metadata} from "next";
 import {env} from "cloudflare:workers";
 import type {SiteContent} from "./site-content";
+import schoolLocation from "./school-location.json";
 
 export function siteOrigin(){
  const fallback="https://sarang-hangeul-school.yeen0528.chatgpt.site";
@@ -28,7 +29,8 @@ export function schoolStructuredData(content:SiteContent){
   "@context":"https://schema.org","@type":"School","@id":origin+"/#school",
   name:content.schoolName,alternateName:["사랑 한글학교","몬트리올 사랑한글학교"],url:origin,
   description:content.heroText,logo:origin+"/logo.png",image:origin+"/images/sarang-ink-hero.webp",
-  address:{"@type":"PostalAddress",addressLocality:"Montréal",addressRegion:"QC",addressCountry:"CA"},
-  parentOrganization:{"@type":"Church",name:"몬트리올 사랑교회",alternateName:["몬트리올 사랑장로교회","몬트리올 사랑 장로 교회"]},
+  address:schoolLocation.address,
+  location:{"@type":"Place",name:"Montréal Sarang Church",address:schoolLocation.address,hasMap:schoolLocation.mapsUrl},
+  parentOrganization:{"@type":"Organization",name:"몬트리올 사랑교회",url:schoolLocation.churchUrl,alternateName:["몬트리올 사랑장로교회","몬트리올 사랑 장로 교회"]},
  };
 }
