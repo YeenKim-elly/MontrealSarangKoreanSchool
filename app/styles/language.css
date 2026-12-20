@@ -1,0 +1,17 @@
+.language-switch{position:relative;color:var(--green);font-family:system-ui,sans-serif;flex-shrink:0}
+.language-switch summary{list-style:none;display:flex;align-items:center;gap:5px;min-height:44px;padding:0 8px;cursor:pointer;font-size:14px;font-weight:600}
+.language-switch summary::-webkit-details-marker{display:none}
+.language-switch nav{position:absolute;z-index:20;top:100%;right:0;min-width:132px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 25px #193c3026}
+.language-switch a{display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:5px;font-size:15px}
+.language-switch a[aria-current],.language-switch a:hover{background:var(--paper)}
+.language-switch :focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.has-language-switch .brand span{white-space:normal}
+.has-language-switch .header-actions{margin-left:auto}
+.mobile-links .mobile-class-link{display:grid;grid-template-columns:minmax(6.5rem,36%) minmax(0,1fr);align-items:start;justify-content:stretch;column-gap:12px}
+.mobile-class-link span,.mobile-class-link small{min-width:0;line-height:1.4;overflow-wrap:break-word}
+.mobile-class-link small{padding-top:2px}
+html:is([lang="en"],[lang="fr"]) .book-cover-name{font-size:clamp(42px,7vw,100px);white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){html:is([lang="en"],[lang="fr"]) .has-language-switch .brand{font-size:21px}}
+@media(max-width:1140px){html[lang="fr"] .has-language-switch .desktop-nav{display:none}html[lang="fr"] .has-language-switch .mobile-menu-button{display:flex}}
+
+

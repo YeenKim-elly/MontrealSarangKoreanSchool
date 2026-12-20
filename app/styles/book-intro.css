@@ -1,0 +1,19 @@
+/* The cover peels away as one surface, with only a narrow paper underside. */
+.book-intro{position:fixed;inset:0;z-index:100;overflow:hidden;isolation:isolate}
+.book-intro[data-ready=false]{animation:intro-failsafe 12s step-end forwards}
+@keyframes intro-failsafe{0%,99%{visibility:visible}100%{visibility:hidden;pointer-events:none}}
+.book-cover{position:absolute;inset:0;z-index:1;will-change:clip-path}
+.book-curl{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;overflow:visible;pointer-events:none;filter:drop-shadow(12px 0 14px #16392825)}
+.book-cover-face{position:absolute;inset:0;overflow:hidden;background:#0b422f}
+.book-cover-face{border-left:12px solid #073624;box-shadow:inset 15px 0 22px #001e1b66,inset -2px 0 0 #d4b957}
+.book-cover-printing{position:absolute;inset:0;will-change:transform}
+.book-cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.25)}
+.book-cover-shade{position:absolute;inset:0;background:linear-gradient(90deg,#063824f2 0%,#083e2cc9 40%,#07372430 100%)}
+.book-cover-content{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:9vh clamp(36px,9vw,150px);color:#fff}
+.book-edition{font-size:12px;letter-spacing:.19em;color:#e5e8c5;margin-bottom:38px}
+.book-cover-name{font-size:clamp(42px,7vw,104px);font-weight:550;letter-spacing:-.065em;line-height:1.25;word-break:keep-all}
+.book-cover-caption{font-family:var(--calligraphy);font-size:clamp(30px,3.8vw,58px);font-weight:400;letter-spacing:-.01em;color:#f6d46b;margin-top:24px}
+.book-cover-rule{height:2px;background:#f6d46b;width:72px;margin-top:36px}
+.book-cover-bottom{position:absolute;bottom:36px;left:clamp(36px,9vw,150px);color:#e4d98e;font-size:12px;letter-spacing:.25em}
+.book-skip{position:absolute;z-index:5;right:clamp(24px,4vw,64px);bottom:28px;background:#fff;color:var(--green);border:1px solid #dbe4d7;border-radius:50px;min-height:44px;display:flex;align-items:center;gap:12px;padding:12px 19px;font-size:14px;box-shadow:0 4px 24px #123c2520}
+

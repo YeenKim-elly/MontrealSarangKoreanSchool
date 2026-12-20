@@ -1,26 +1,38 @@
-# GitHub Pages 정적 배포
+name: Rebuild static site
 
-현재 공개 Sites 사이트는 그대로 유지합니다. 이 저장소의 `docs/`는 별도의 GitHub Pages용 정적 사이트입니다. Cloudflare 계정, API, 데이터베이스, 환경변수가 필요하지 않습니다.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "static/**"
+      - "public/**"
 
-## 최초 게시
+permissions:
+  contents: write
 
-저장소 Settings → Pages → Build and deployment에서 다음을 선택하고 Save를 누릅니다.
+jobs:
+  rebuild:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:static
+      - name: Commit generated site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "Rebuild published site"
+          git push
 
-- Source: Deploy from a branch
-- Branch: main
-- Folder: /docs
+## 유지보수와 검증
 
-예상 주소: https://yeenkim-elly.github.io/MontrealSarangKoreanSchool/
-
-Custom domain은 비워 둡니다. 도메인은 교회 허락 후 별도로 연결합니다.
-
-## 내용 수정
-
-1. `static/content.json`에서 학교·반·교직원·프로그램 내용을 수정합니다.
-2. 사진을 `public/images/`에 추가한 뒤 `photo`에 `/images/파일명`을 적습니다.
-3. Node 22.13 이상에서 저장소 의존성을 설치하고 `npm run build:static`을 실행합니다.
-4. 변경된 원본과 `docs/` 전체를 함께 커밋합니다. Pages가 다시 게시합니다.
-
-운영자 로그인과 서버 편집 기능은 정적 버전에 표시되지 않습니다. 기존 Sites 사이트의 운영자 기능은 변경하지 않습니다. 정적 내용은 자동 동기화되지 않습니다.
-
-`docs/`에는 11개 사전 렌더링 HTML 페이지, 로컬 글꼴·이미지, 사이트맵, 검색 설명과 구조화 데이터가 포함됩니다. Google 검색 노출 시점과 순위는 보장되지 않습니다.
+신청서는 `config/registration.json`, 주소는 `lib/school-location.json`, 영어와 불어 콘텐츠는 `static/locales/`에서 수정합니다. UI는 `components/site/`, CSS는 `app/styles/`에 있습니다. `app/globals.css`의 import 순서는 cascade를 보존합니다. `main`에 원본을 커밋하면 자동 빌드 및 검증 후 `docs/`가 갱신됩니다. `docs/`는 생성물입니다.

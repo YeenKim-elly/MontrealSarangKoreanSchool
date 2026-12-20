@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import {readFile,readdir} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+const dir=resolve(process.argv[2]||'docs');
+const baseline=process.argv[3]?resolve(process.argv[3]):null;
+const data=JSON.parse(await readFile(new URL('../static/content.json',import.meta.url),'utf8'));
+const registration=JSON.parse(await readFile(new URL('../config/registration.json',import.meta.url),'utf8'));
+const location=JSON.parse(await readFile(new URL('../lib/school-location.json',import.meta.url),'utf8'));
+const languages=['ko','en','fr'];
+const routes=['','about','teachers','gallery','schedule','classes','programs','resources',...data.classes.map(c=>'classes/'+c.id)];
+const expected=languages.flatMap(lang=>routes.map(route=>[lang==='ko'?'':lang,route,'index.html'].filter(Boolean).join('/'))).sort();
+async function list(dir,prefix=''){
+ const items=await readdir(join(dir,prefix),{withFileTypes:true});
+ const paths=[];
+ for(const item of items){
+  const path=prefix?prefix+'/'+item.name:item.name;
+  if(item.isDirectory())paths.push(...await list(dir,path));
+  else if(item.name==='index.html')paths.push(path);
+ }
+ return paths.sort();
+}
+const actual=await list(dir);
+assert.deepEqual(actual,expected,'Route set changed');
+const read=(root,file)=>readFile(join(root,file),'utf8');
+const origin='https://school.sarangchurch.ca';
+const canon=path=>origin+'/'+path.replace(/index\.html$/,'');
+const unescape=s=>s.replaceAll('&amp;','&');
+function normalize(html){
+ return html.replace(/<!--\s*-->/g,'')
+   .replace(/radix-_R_[a-zA-Z0-9_-]+/g,'radix-REACT-ID')
+   .replace(/\/assets\/[^"'\s<>]+\.(js|css)(?=["'])/g,'/assets/BUNDLE.$1');
+}
+for(const file of expected){
+ const html=await read(dir,file),lang=file.startsWith('en/')?'en':file.startsWith('fr/')?'fr':'ko';
+ assert.ok(html.includes('<html lang="'+lang+'"'),file+' lang');
+ assert.ok(html.includes('<link rel="canonical" href="'+canon(file)+'">'),file+' canonical');
+ assert.ok(html.includes('href="'+origin+'/favicon.png"'),file+' favicon');
+ assert.ok(html.includes('name="description"'),file+' description');
+ for(const language of [...languages,'x-default'])assert.ok(html.includes('hreflang="'+language+'"'),file+' alternate '+language);
+ const raw=html.match(/<script type="application\/json" id="site-props">([\s\S]*?)<\/script>/);
+ assert.ok(raw,file+' hydration props');
+ const props=JSON.parse(raw[1]);
+ assert.equal(props.language,lang,file+' props language');
+ assert.equal(props.staticMode,true,file+' static mode');
+ assert.ok(html.includes(location.displayAddress),file+' address');
+ assert.ok(unescape(html).includes(location.mapsUrl),file+' map');
+ assert.ok(html.includes('"@type":"PostalAddress"'),file+' structured address');
+ if(['home','classes','schedule'].includes(props.page)){
+  assert.ok(html.includes('href="'+registration.url+'"'),file+' registration');
+ }
+ for(const m of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)){
+  await readFile(join(dir,m[1].slice(1)));
+ }
+ if(baseline){
+  const old=await read(baseline,file);
+  const a=normalize(old),b=normalize(html);
+  if(a!==b){
+   let i=0;while(i<Math.min(a.length,b.length)&&a[i]===b[i])i++;
+   throw new Error(file+' SSR markup differs at '+i+'\nBEFORE: '+a.slice(Math.max(0,i-60),i+160)+'\nAFTER: '+b.slice(Math.max(0,i-60),i+160));
+  }
+ }
+}
+const files=['CNAME','robots.txt','sitemap.xml','google56cd4103f64c9f4b.html','logo.png','favicon.png'];
+for(const file of files){
+ const bytes=await readFile(join(dir,file));
+ assert.ok(bytes.length>0,file+' missing');
+ if(baseline)assert.deepEqual(bytes,await readFile(join(baseline,file)),file+' changed');
+}
+const sitemap=await read(dir,'sitemap.xml');
+for(const path of expected)assert.ok(sitemap.includes('<loc>'+canon(path)+'</loc>'),'Missing sitemap entry '+path);
+assert.equal((sitemap.match(/<loc>/g)||[]).length,expected.length);
+console.log('PASS: '+expected.length+' localized pages, SEO, registration, location, and assets'+(baseline?' — SSR equivalent to baseline':''));

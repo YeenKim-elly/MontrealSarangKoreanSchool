@@ -2,10 +2,18 @@ name: Rebuild static site
 
 on:
   push:
-    branches: [main]
+    branches: [main, "refactor/**"]
     paths:
+      - "app/**"
+      - "components/**"
+      - "config/**"
+      - "hooks/**"
+      - "lib/**"
       - "static/**"
       - "public/**"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/rebuild-static.yml"
 
 permissions:
   contents: write
@@ -24,7 +32,16 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Save pre-refactor baseline
+        if: startsWith(github.ref_name, 'refactor/')
+        run: cp -a docs "$RUNNER_TEMP/site-before"
       - run: pnpm build:static
+      - name: Verify static pages
+        run: node scripts/verify-static.mjs docs
+      - name: Compare refactor to published pages
+        if: startsWith(github.ref_name, 'refactor/')
+        run: node scripts/verify-static.mjs docs "$RUNNER_TEMP/site-before"
+      - run: node --experimental-strip-types --test tests/book-motion.test.mjs
       - name: Commit generated site
         run: |
           git config user.name "github-actions[bot]"

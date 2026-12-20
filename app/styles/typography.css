@@ -1,0 +1,27 @@
+/* Brush lettering and a warm, lightly drawn Korean serif share the same tone. */
+body{font-synthesis:none;font-size:17px;letter-spacing:-.015em}
+.brand{font-family:var(--calligraphy);font-size:35px;font-weight:400;letter-spacing:-.035em;line-height:1.1}
+.nav-trigger,.home-link{font-size:17px;font-weight:400;letter-spacing:-.025em}.desktop-nav{gap:28px}.admin-pill{font-size:15px;font-weight:400}
+.site-dropdown a{font-size:17px;line-height:1.6}.site-dropdown small{font-size:14px;line-height:1.65}
+.home-title{font-family:var(--calligraphy);font-size:clamp(58px,5.3vw,76px);font-weight:400;letter-spacing:-.04em;line-height:1.05;margin-bottom:25px}
+.home-title em{font-family:var(--calligraphy);font-size:1.24em;font-weight:400;line-height:1.04;letter-spacing:-.035em;padding-right:.12em;margin-top:.05em;box-shadow:none;position:relative}
+.home-title em:after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--yellow);border-radius:65% 30% 50% 20%;transform:rotate(-2deg)}
+.home-hero .eyebrow{font-size:12px;letter-spacing:.1em;font-weight:400;margin-bottom:26px}.hero-copy>p{font-size:18px;line-height:1.9;max-width:440px;color:#566f5e}
+.primary-link,.home-secondary-link,.detail-link,.light-link{font-size:17px;font-weight:400}.primary-link{padding:12px 22px;border-radius:4px}.hero-actions{gap:27px;margin-top:26px}
+.home-information span{font-size:14px}.home-information strong{font-size:17px;font-weight:400}.home-information>a{font-size:15px}
+.home-shortcuts strong{font-family:var(--calligraphy);font-size:31px;font-weight:400;letter-spacing:-.025em;line-height:1.15}.home-shortcuts small{font-size:15px;line-height:1.65}.shortcut-index{font-size:14px}
+.section h1{font-family:var(--calligraphy);font-weight:400;font-size:clamp(46px,4.3vw,62px);line-height:1.18;letter-spacing:-.025em}
+.section h2,.section .group-heading,.section .learning-block h2{font-family:var(--calligraphy);font-size:36px;font-weight:400;letter-spacing:-.02em;line-height:1.25}
+.class-card h2{font-size:39px}.class-card>strong{font-weight:400;font-size:18px}.class-card p,.program-list p,.section-head p{font-size:17px;line-height:1.9}
+.teacher-card h3{font-family:var(--calligraphy);font-size:34px;font-weight:400}.teacher-card span{font-weight:400;font-size:16px}.teacher-card p{font-size:17px}.info-grid strong{font-size:17px;font-weight:400}
+.mobile-navigation [data-slot=sheet-title]{font-family:var(--calligraphy);font-size:32px;font-weight:400}.mobile-links a{font-size:18px;font-weight:400}.mobile-links>div>span{font-size:14px}.mobile-links small{font-size:14px}
+footer strong{font-family:var(--calligraphy);font-size:26px;line-height:1.1;font-weight:400}footer>div{font-size:13px}.replay-intro{font-size:14px}
+.book-cover-name{font-family:var(--calligraphy);font-size:clamp(78px,8.5vw,130px);line-height:1.12;font-weight:400;letter-spacing:-.035em}.book-cover-caption{font-family:var(--text);font-size:clamp(22px,2.1vw,32px);font-weight:400;letter-spacing:.015em;margin-top:25px}.book-edition{font-size:13px;letter-spacing:.2em}.book-skip{font-size:15px}.book-cover-rule{height:2px;opacity:.8;width:60px}
+@media(min-width:941px){.home-hero{padding-top:40px;padding-bottom:43px;min-height:clamp(478px,55vh,535px)}.home-hero .hero-copy{max-width:500px}.home-shortcuts{padding-top:26px;padding-bottom:31px}}
+@media(max-width:940px){.brand{font-size:32px}.home-title{font-size:58px}.home-shortcuts strong{font-size:29px}}
+@media(max-width:600px){
+ .brand{font-size:29px;gap:7px}.brand img{width:34px;height:34px}.home-title{font-size:clamp(49px,13.5vw,65px);line-height:1.12;margin-bottom:25px}.home-title em{font-size:1.35em;line-height:1.05}.hero-copy>p{font-size:17px;line-height:1.9}.home-hero .eyebrow{font-size:11px;letter-spacing:.06em;margin-bottom:25px}.primary-link,.home-secondary-link{font-size:16px}.hero-actions{gap:24px}
+ .home-information strong{font-size:17px}.home-information span{font-size:14px}.home-shortcuts strong{font-size:31px}.home-shortcuts small{font-size:15px}.home-shortcuts>a{padding:23px 0}.section h1{font-size:45px}.section h2,.section .group-heading,.section .learning-block h2{font-size:33px}.section-head p{font-size:17px}.class-card h2{font-size:37px}
+ .book-cover-name{font-size:clamp(53px,14vw,77px);white-space:nowrap}.book-cover-caption{font-size:22px;line-height:1.6;letter-spacing:-.035em}.book-edition{font-size:10px;letter-spacing:.08em}.book-skip{font-size:14px}.book-curl{filter:drop-shadow(7px 0 8px #16392825)}
+}
+
