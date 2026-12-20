@@ -6,6 +6,7 @@ const baseline=process.argv[3]?resolve(process.argv[3]):null;
 const data=JSON.parse(await readFile(new URL('../static/content.json',import.meta.url),'utf8'));
 const registration=JSON.parse(await readFile(new URL('../config/registration.json',import.meta.url),'utf8'));
 const location=JSON.parse(await readFile(new URL('../lib/school-location.json',import.meta.url),'utf8'));
+const afternoon=JSON.parse(await readFile(new URL('../config/afterschool-schedule.json',import.meta.url),'utf8'));
 const languages=['ko','en','fr'];
 const routes=['','about','teachers','gallery','schedule','classes','programs','resources',...data.classes.map(c=>'classes/'+c.id)];
 const expected=languages.flatMap(lang=>routes.map(route=>[lang==='ko'?'':lang,route,'index.html'].filter(Boolean).join('/'))).sort();
@@ -47,6 +48,12 @@ for(const file of expected){
  assert.ok(html.includes('"@type":"PostalAddress"'),file+' structured address');
  if(['home','classes','schedule'].includes(props.page)){
   assert.ok(html.includes('href="'+registration.url+'"'),file+' registration');
+ }
+ if(props.page==='schedule'){
+  assert.ok(html.includes('id="afterschool-schedule-heading"'),file+' afternoon timetable');
+  for(const period of afternoon.periods){
+   for(const t of [period.start,period.end])assert.ok(html.includes('<time dateTime="'+t+'">'+t+'</time>')||html.includes('<time datetime="'+t+'">'+t+'</time>'),file+' afternoon time '+t);
+  }
  }
  for(const m of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)){
   await readFile(join(dir,m[1].slice(1)));
