@@ -1,0 +1,184 @@
+/* Local, responsive game layout; the existing game engine and rules are unchanged. */
+:root{color-scheme:light;--gap:10px;--game-ink:#17233c;--game-line:#d6dfeb;--panel:#fff}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body.yut-app{height:100vh;height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:#eef2f7;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.35}
+.hidden{display:none!important}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #7c83ed;outline-offset:2px}
+.game-header{padding:7px 14px;border-bottom:2px solid #6366f1;box-shadow:0 2px 12px #17233c1a}
+.game-header-inner{max-width:1600px;gap:8px;flex-wrap:wrap}
+.game-heading{min-width:0}
+.game-heading .game-crown{font-size:24px}
+.game-heading h1{font-size:clamp(15px,1.8vw,25px);line-height:1.2;letter-spacing:-.04em;margin:0}
+.game-heading h1+span,.game-heading p{display:none}
+.game-title-short{display:none}
+.game-tools{display:flex;align-items:center;gap:6px;margin:0;flex-wrap:wrap}
+.game-tools>*{margin:0!important}
+.game-tools button{padding:6px 9px;min-height:36px;border-radius:9px;border-width:1px;font-size:12px;white-space:nowrap;font-weight:750}
+#btn-game-log{color:#fff;background:#334155;border:1px solid #64748b;cursor:pointer}
+#btn-sound #sound-text{display:none}
+.game-layout{width:100%;height:100%;min-height:0;max-width:1600px;margin:0 auto;padding:var(--gap);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);grid-template-rows:minmax(0,1fr);gap:var(--gap);align-items:stretch;justify-content:stretch}
+.board-column,.control-column{min-width:0;min-height:0;width:auto;max-width:none;display:grid;align-items:stretch;justify-content:stretch;gap:var(--gap)}
+.board-column{grid-template-rows:auto minmax(0,1fr) auto}
+.control-column{grid-template-rows:auto auto;align-content:center}
+.game-scoreboard,.game-waiting>div,.game-toss,.game-moves{border:1px solid var(--game-line);border-radius:15px;background:var(--panel);box-shadow:0 3px 9px #17233c0b;color:var(--game-ink)}
+.game-scoreboard{max-width:none;width:100%;margin:0;padding:7px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px}
+#p1-card,#p2-card{min-width:0;margin:0;padding:6px;gap:5px;border-radius:10px;scale:1;transform:none;opacity:1}
+#p1-card>*,#p2-card>*{margin:0!important}
+#p1-card>div:first-child,#p2-card>div:last-child{width:34px;height:34px;flex-shrink:0;border-radius:9px;font-size:19px}
+#p1-card>div:last-child,#p2-card>div:first-child{min-width:0}
+#p1-card .flex,#p2-card .flex{gap:4px;flex-wrap:wrap}
+#p1-card .flex>span,#p2-card .flex>span{font-size:12px;line-height:1.2}
+#p1-card .flex>span strong,#p2-card .flex>span strong{font-size:15px}
+#p1-turn-badge,#p2-turn-badge{padding:2px 5px;font-size:10px!important;white-space:nowrap}
+.game-scoreboard>div:nth-child(2){padding:0 3px;justify-content:center}
+.game-scoreboard>div:nth-child(2)>span{font-size:10px;padding:2px 5px}
+#match-mode-display{font-size:9px;line-height:1.2;text-align:center;max-width:60px}
+.board-slot{min-width:0;min-height:0;display:grid;place-items:center;container-type:size}
+.game-board-frame{width:min(100cqw,100cqh);height:min(100cqw,100cqh);max-width:700px;max-height:700px;min-width:0;min-height:0;aspect-ratio:1;margin:0;padding:0;border:1px solid #bdc9d9;border-radius:16px;box-shadow:0 3px 12px #17233c15;background:#fff}
+.game-board-frame>div:not(#effect-overlay){display:none}
+#yut-board-svg{display:block;width:100%;height:100%;max-height:100%;overflow:visible}
+#effect-banner{font-size:clamp(12px,2.2vw,24px);padding:10px 14px;border-width:2px;max-width:96%;overflow-wrap:anywhere}
+.game-waiting{max-width:none;width:100%;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.game-waiting>div{min-width:0;display:flex;align-items:flex-start;flex-direction:column;gap:4px;padding:6px 8px;border-radius:10px}
+.game-waiting>div>div:first-child{font-size:11px;line-height:1.2}
+#p1-waiting-tokens,#p2-waiting-tokens{display:flex;width:100%;gap:5px;min-height:28px;align-items:center}
+#p1-waiting-tokens>button,#p2-waiting-tokens>button{flex:0 1 36px;min-width:0;width:36px;height:32px;margin:0!important;border-radius:8px;font-size:16px;animation:none}
+.game-toss,.game-moves{padding:12px;min-width:0;gap:7px}
+.game-toss>div:first-child,.game-moves>div:first-child{margin:0;gap:5px;flex-wrap:wrap;align-items:center}
+.game-toss>div:first-child>span,.game-moves>div:first-child>span{font-size:13px}
+#toss-indicator,#queue-count{font-size:11px;padding:3px 7px;white-space:nowrap}
+#yut-sticks-stage{height:clamp(58px,22dvh,165px);padding:6px;gap:7px;overflow:hidden;border:1px solid #d6dfeb;border-radius:12px;box-shadow:none}
+#yut-sticks-stage .yut-stick{height:calc(100% - 4px);width:clamp(24px,11%,54px);min-width:24px;border-width:2px;border-radius:10px;gap:1px;line-height:1.05}
+#yut-sticks-stage .yut-stick>div{margin:0;font-size:clamp(10px,2dvh,17px);line-height:1.05}
+#yut-sticks-stage .yut-stick>div.w-2\.5{height:35%;width:5px}
+.game-result{margin:0;min-height:0;padding:6px 8px;gap:5px;border:1px solid var(--game-line);border-radius:10px}
+#toss-result-text{font-size:13px;line-height:1.3;min-width:0}
+#toss-result-text span{font-size:inherit}
+#toss-result-text span.text-2xl{font-size:19px}
+#btn-speak-cue{padding:6px 8px;min-height:32px;border-radius:8px;font-size:11px}
+#btn-toss{margin:0;min-height:44px;padding:8px 10px;font-size:17px;line-height:1.2;border-radius:10px;border-width:1px;box-shadow:0 2px 0 #312e81}
+.game-moves>div:first-child>span:first-child>span:last-child{font-size:10px}
+#pending-moves-list{margin:0;min-height:40px;max-width:100%;padding:4px;gap:6px;border-width:1px;border-radius:9px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;align-items:center}
+#pending-moves-list>span{font-size:11px;white-space:normal}
+#pending-moves-list>button{font-size:12px;min-height:32px;flex:0 0 auto;padding:4px 9px;border-width:1px;scale:1;border-radius:7px}
+#pending-moves-list>button span{font-size:11px}
+.game-tip{font-size:11px;margin:0;padding:7px;line-height:1.4}
+#game-log-dialog{position:fixed;inset:0;margin:auto;width:min(640px,calc(100% - 20px));max-height:calc(100dvh - 20px);padding:0;border:0;border-radius:15px;background:white;color:var(--game-ink);overflow:auto}
+#game-log-dialog::backdrop{background:#17233c99}
+.game-log-panel{padding:16px;border:0;box-shadow:none}
+.game-log-head{flex-wrap:wrap;gap:6px}
+.game-log-head>span,.game-log-head label{font-size:13px}
+#btn-log-close{padding:7px 10px;border-radius:9px;background:#eef2f7;color:var(--game-ink);cursor:pointer}
+#game-logs{max-height:min(60dvh,440px);overflow-y:auto;font-size:13px}
+#start-screen,#quiz-modal,#victory-modal{overflow:auto;padding:8px;overscroll-behavior:contain}
+#start-screen>div,#quiz-modal>div,#victory-modal>div{max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;margin:auto;border-radius:17px;padding:clamp(12px,3dvh,28px);border-width:2px;box-shadow:0 5px 16px #17233c30;animation:none}
+.game-start-card h1{font-size:clamp(23px,5dvh,42px);margin:0 0 8px}
+.game-start-card>p{font-size:12px;margin:0 0 10px;padding:8px}
+.game-start-card>div{margin-bottom:9px}
+.game-start-card>.grid{gap:5px;max-width:340px}
+.game-start-card>.grid>div{font-size:17px;padding:6px;border-width:1px;box-shadow:none;border-radius:8px}
+.game-start-card .grid button{padding:7px;font-size:13px;border-width:1px;box-shadow:none;border-radius:10px}
+.game-start-card .grid button span:first-child{font-size:19px}
+.game-start-card .text-left{font-size:11px;padding:8px;line-height:1.4}
+#btn-start-game{position:sticky;bottom:0;font-size:17px;padding:10px;min-height:44px;box-shadow:none;border-radius:10px;border-width:1px}
+#quiz-modal h3,#victory-modal h3{font-size:clamp(18px,4dvh,26px)}
+#quiz-modal #btn-quiz-close{top:7px;right:7px}
+#quiz-options,#chance-cards-container{gap:7px}
+#quiz-options button{min-height:44px;padding:8px;font-size:14px}
+#chance-cards-container{grid-template-columns:repeat(4,minmax(0,1fr))}
+#chance-cards-container button{height:clamp(65px,23dvh,140px);padding:4px;min-width:0}
+#chance-cards-container button div{font-size:clamp(10px,2.4dvh,19px);overflow-wrap:anywhere}
+#drawn-card-result{padding:9px}
+#toast{top:auto;bottom:10px;max-width:calc(100% - 24px);width:max-content;padding:7px 13px;font-size:12px;line-height:1.35;white-space:normal;text-align:center}
+@media(min-width:1000px) and (min-height:650px){
+ .game-layout{grid-template-columns:minmax(0,1.3fr) minmax(320px,.7fr);gap:16px;padding:14px}
+ .game-scoreboard{padding:12px;gap:8px}
+ #p1-card,#p2-card{padding:12px;gap:8px}
+ #p1-card .flex>span,#p2-card .flex>span{font-size:14px}
+ .game-waiting>div{flex-direction:row;align-items:center;justify-content:space-between;padding:10px}
+ #p1-waiting-tokens,#p2-waiting-tokens{width:auto}
+ #p1-waiting-tokens>button,#p2-waiting-tokens>button{width:42px;height:40px;flex-basis:42px}
+ .game-toss,.game-moves{padding:16px;gap:12px}
+ .game-toss>div:first-child>span,.game-moves>div:first-child>span{font-size:17px}
+ #btn-toss{min-height:52px;font-size:20px}
+}
+@media(max-width:740px) and (orientation:portrait){
+ :root{--gap:6px}
+ .game-header{padding:6px 8px}
+ .game-header-inner{gap:5px;justify-content:center}
+ .game-heading{width:100%;justify-content:center}
+ .game-heading .game-crown{font-size:18px}
+ .game-heading h1{font-size:16px}
+ .game-title-long{display:none}.game-title-short{display:inline}
+ .game-tools{justify-content:center;gap:5px}
+ .game-tools button{min-height:32px;padding:4px 7px;font-size:11px}
+ .game-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;grid-template-areas:"scores" "board" "waiting" "toss" "moves"}
+ .board-column,.control-column{display:contents}
+ .game-scoreboard{grid-area:scores;padding:4px}
+ .board-slot{grid-area:board}
+ .game-waiting{grid-area:waiting}
+ .game-toss{grid-area:toss}
+ .game-moves{grid-area:moves}
+ #p1-card>div:first-child,#p2-card>div:last-child{display:none}
+ #match-mode-display{display:none}
+ .game-toss,.game-moves{padding:7px;gap:4px;border-radius:11px}
+ .game-toss>div:first-child>span:first-child{font-size:11px}
+ #yut-sticks-stage{height:62px;padding:3px}
+ .game-tip{display:none}
+ .game-waiting>div{padding:4px 6px}
+ #btn-toss{min-height:40px;font-size:15px;padding:6px}
+ #btn-speak-cue{min-height:27px;padding:3px 6px}
+ .game-result{padding:4px 6px}
+ #toss-result-text{font-size:12px}
+ #pending-moves-list{min-height:32px}
+ #pending-moves-list>button{min-height:28px}
+ .game-moves>div:first-child>span:first-child>span:last-child{display:none}
+}
+@media(max-height:580px) and (orientation:landscape){
+ :root{--gap:5px}
+ .game-header{padding:3px 7px}
+ .game-header-inner{flex-wrap:nowrap;gap:4px}
+ .game-heading .game-crown{font-size:17px}
+ .game-heading h1{font-size:15px;white-space:nowrap}
+ .game-title-long{display:none}.game-title-short{display:inline}
+ .game-tools{flex-wrap:nowrap;gap:4px}
+ .game-tools button{min-height:29px;font-size:10px;padding:3px 6px}
+ .game-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"board scores" "board waiting" "board toss" "board moves"}
+ .board-column,.control-column{display:contents}
+ .game-scoreboard{grid-area:scores;padding:3px}
+ .board-slot{grid-area:board}
+ .game-waiting{grid-area:waiting}
+ .game-toss{grid-area:toss}
+ .game-moves{grid-area:moves}
+ #p1-card,#p2-card{padding:4px}
+ #p1-card>div:first-child,#p2-card>div:last-child{display:none}
+ #p1-card .flex>span,#p2-card .flex>span{font-size:10px}
+ #match-mode-display{display:none}
+ .game-waiting>div{padding:3px 5px;gap:2px}
+ #p1-waiting-tokens,#p2-waiting-tokens{min-height:25px}
+ #p1-waiting-tokens>button,#p2-waiting-tokens>button{height:25px;flex-basis:30px;font-size:13px}
+ .game-toss,.game-moves{padding:5px;gap:3px;min-height:0;border-radius:9px}
+ .game-toss{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch}
+ .game-toss>div:first-child{grid-column:1/-1}
+ .game-toss>div:first-child>span:first-child{font-size:11px}
+ #yut-sticks-stage{grid-row:2/4;grid-column:1;height:auto;min-height:0;padding:2px;gap:3px}
+ #yut-sticks-stage .yut-stick{width:20%;min-width:0;border-radius:6px;border-width:1px}
+ #yut-sticks-stage .yut-stick>div{font-size:9px}
+ .game-result{grid-column:2;grid-row:2;padding:3px;min-height:0}
+ #toss-result-text{font-size:10px}
+ #toss-result-text span.text-2xl{font-size:15px}
+ #btn-speak-cue{min-height:25px;padding:3px;font-size:10px}
+ #btn-speak-cue span:last-child{display:none}
+ #btn-toss{grid-column:2;grid-row:3;min-height:36px;font-size:12px;padding:4px}
+ .game-tip,.game-moves>div:first-child>span:first-child>span:last-child{display:none}
+ .game-moves>div:first-child>span{font-size:11px}
+ #pending-moves-list{min-height:30px;padding:2px}
+ #pending-moves-list>button{min-height:25px;padding:3px 7px}
+}
+@media(max-width:350px){
+ .game-scoreboard>div:nth-child(2){display:none}
+ .game-scoreboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #p1-waiting-tokens,#p2-waiting-tokens{gap:3px}
+ .game-tools button{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.is-tossing,.animate-punch,.animate-bounce{animation:none!important}.token-piece{transition:none}}
