@@ -1,5 +1,5 @@
 export type ClassInfo={id:string;name:string;focus:string;description:string;skills:string[];goals?:string;activities?:string};
-export type Teacher={id:string;name:string;role:string;bio:string;photo?:string};
+export type Teacher={id:string;name:string;role:string;bio:string;photo?:string;linkedin?:string};
 export function teacherRank(role:string){
  if(role==="교장")return 0;
  if(role==="교감")return 1;

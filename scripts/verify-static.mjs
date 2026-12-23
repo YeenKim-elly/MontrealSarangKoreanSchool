@@ -59,6 +59,12 @@ for(const file of expected){
   const hours=html.match(/<div class="home-hours">([\s\S]*?)<\/div>/)?.[1]||'';
   for(const t of [afternoon.schoolDayStart,afternoon.periods[afternoon.periods.length-1].end])assert.ok(hours.includes('>'+t+'</time>'),file+' school operating time '+t);
  }
+ if(props.page==='teachers'){
+  const links=[...html.matchAll(/<a class="teacher-linkedin" href="([^"]+)"/g)].map(m=>m[1]);
+  const expectedLinks=data.teachers.filter(t=>t.linkedin).map(t=>t.linkedin).sort();
+  assert.deepEqual(links.sort(),expectedLinks,file+' professional profile links');
+  for(const url of expectedLinks)assert.ok(url.startsWith('https://www.linkedin.com/in/'),file+' approved LinkedIn host');
+ }
  if(props.page==='about'){
   assert.ok(html.includes('class="about-illustration"'),file+' illustration');
   assert.ok(html.includes('src="/images/sarang-learning-illustration.webp"'),file+' illustration image');
