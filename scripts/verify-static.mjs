@@ -89,7 +89,8 @@ for(const file of expected){
  }
  if(props.page==='about'){
   assert.ok(html.includes('class="school-history"')||html.includes('section school-history'),file+' documented history');
-  assert.ok(html.includes('https://opengovca.com/charity/889455671RR0001'),file+' history source');
+  assert.ok(!html.includes('class="history-note"')&&!html.includes('class="history-source"')&&!html.includes('opengovca.com/charity/'),file+' no public history footnote or source link');
+  for(const year of ['2000','2018'])assert.ok(html.includes('class="history-year">'+year+'</div>'),file+' preserve history milestone '+year);
   assert.ok(html.includes('class="about-illustration"'),file+' illustration');
   assert.ok(html.includes('src="/images/sarang-learning-illustration.webp"'),file+' illustration image');
   assert.ok(!html.includes('class="about-mark"'),file+' old icon still present');

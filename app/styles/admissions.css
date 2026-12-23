@@ -47,7 +47,7 @@
 .admissions-cta h2{font-size:24px;margin:8px 0}
 .admissions-cta svg{color:var(--green)}
 .admissions-primary svg{color:white}
-.admissions-primary:focus-visible,.admissions-text-link:focus-visible,.admissions-faq summary:focus-visible,.history-source:focus-visible{outline:3px solid #afc8ad;outline-offset:3px}
+.admissions-primary:focus-visible,.admissions-text-link:focus-visible,.admissions-faq summary:focus-visible{outline:3px solid #afc8ad;outline-offset:3px}
 .page-home .home-hero .hero-copy>.home-free-morning{font-size:13px;font-weight:700;line-height:1.5;color:#245c40;margin-top:12px}
 .footer-admissions{font-size:13px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
 .program-intro .program-fee{margin:18px 0 8px;border:1px solid #ffffff3a;border-radius:12px;padding:15px}
@@ -61,8 +61,6 @@
 .history-year{font-size:29px;font-weight:750;color:#23553d;line-height:1.2;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .history-timeline h3{font-size:17px;margin:12px 0 7px;color:var(--ink);line-height:1.45}
 .history-timeline p{font-size:14px;color:var(--muted);line-height:1.75;margin:0}
-.history-note{font-size:13px;color:var(--muted);line-height:1.7;margin:18px 0 8px}
-.history-source{display:inline-flex;gap:7px;align-items:center;color:var(--green);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1250px){html:is([lang="en"],[lang="fr"]) .has-language-switch .desktop-nav{display:none}html:is([lang="en"],[lang="fr"]) .has-language-switch .mobile-menu-button{display:flex}}
 @media(max-width:1080px){.has-language-switch .desktop-nav{display:none}.has-language-switch .mobile-menu-button{display:flex}}
 @media(max-width:740px){.admissions-hero,.admissions-fees,.admissions-context,.admissions-steps,.history-timeline{grid-template-columns:minmax(0,1fr)}.admissions-hero{padding:23px;gap:20px}.admissions-free{padding:18px}.admissions-free>strong{font-size:42px}.admissions-fees article,.admissions-context article,.admissions-steps li,.history-timeline li{padding:20px}.admissions-reference{padding:16px}.admissions-reference th,.admissions-reference td{font-size:13px;padding-inline:5px}.admissions-cta{flex-direction:column;align-items:stretch;padding:22px}.admissions-cta .admissions-primary{width:100%}.admissions-hero p{font-size:15px}}

@@ -238,9 +238,7 @@ export const historyContent = {
         "수준별 교육과 학습 자료",
         "0–4반 및 성인반 한글 수업, 오후 방과후 수업, 디지털 학습 자료를 안내하고 있습니다."
       ]
-    ],
-    "note": "2000년은 현재 확인한 명확한 한국어 교육 기록의 연도이며, 사랑한글학교의 공식 개교 연도나 중단 없는 운영 기간을 확정한 것은 아닙니다.",
-    "source": "자료 출처: 캐나다 자선단체 연차 신고자료 공개 재게시본 (2000·2018년 활동 기록)"
+    ]
   },
   "en": {
     "kicker": "Our history",
@@ -262,9 +260,7 @@ export const historyContent = {
         "Level-based learning and resources",
         "The school presents Levels 0–4, adult Korean classes, afternoon programmes and digital learning resources."
       ]
-    ],
-    "note": "2000 is an early documented year of Korean language education in the records reviewed, not a verified founding date or proof of uninterrupted operation.",
-    "source": "Source: public reproduction of Canadian charity annual returns (2000 and 2018 activity records)"
+    ]
   },
   "fr": {
     "kicker": "Notre histoire",
@@ -286,9 +282,6 @@ export const historyContent = {
         "Cours par niveau et ressources",
         "L’école présente les niveaux 0 à 4, des cours pour adultes, des activités parascolaires et des ressources pédagogiques numériques."
       ]
-    ],
-    "note": "2000 est une année ancienne clairement documentée dans les archives consultées, et non une date de fondation vérifiée ni une preuve de fonctionnement ininterrompu.",
-    "source": "Source : reproduction publique des déclarations annuelles d’organismes de bienfaisance canadiens (activités de 2000 et 2018)"
+    ]
   }
 };
-export const historySource = "https://opengovca.com/charity/889455671RR0001";
