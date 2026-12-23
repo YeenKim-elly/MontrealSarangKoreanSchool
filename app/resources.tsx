@@ -4,6 +4,9 @@ import {useEffect,useRef,useState} from "react";
 import {Dices,Landmark,MessagesSquare,ScrollText} from "lucide-react";
 import {ui,type Language} from "../lib/site-language";
 import {resourceLearning} from "../lib/learning-resources";
+import {learningApproach} from "../lib/learning-approach";
+import {SiteLink} from "../lib/site-paths";
+import {philosophyUrl} from "../lib/site-page";
 
 const activities = [
  {id:"yutnori", title:"윷놀이", description:"윷을 던지고 말을 움직이는 전통 놀이", href:"/activities/yutnori.html", embed:true, Icon:Dices},
@@ -35,8 +38,9 @@ export default function Resources({basePath,language}:{basePath:string;language:
 
  return <section className="section resources-section" aria-labelledby="resources-title">
   <div className="section-head left">
-   <span className="kicker">{copy.resources}</span><h1 id="resources-title">{learning.heading}</h1>
-   <p>{learning.intro} {copy.activityLanguage}</p>
+   <span className="kicker">{learning.heading}</span><h1 id="resources-title">{copy.resources}</h1>
+   <p>{copy.resourcesIntro} {learning.intro} {copy.activityLanguage}</p>
+   <SiteLink href={philosophyUrl} className="philosophy-text-link resources-philosophy-link">{learningApproach[language].philosophyAction}<span aria-hidden="true">→</span></SiteLink>
   </div>
   <ul className="resource-grid">
    {activities.map(original => {
@@ -44,7 +48,7 @@ export default function Resources({basePath,language}:{basePath:string;language:
     const activity={...original,title:educational.title,description:educational.description};
     const {id,href,embed,Icon,title,description} = activity;
     return <li key={id}>
-     <article className={"resource-card"+(selected?.id===id?" selected":"")} data-resource={id}>
+     <article id={"resource-"+id} className={"resource-card"+(selected?.id===id?" selected":"")} data-resource={id}>
       <div className="resource-card-head"><span className="resource-icon"><Icon size={26} aria-hidden="true"/></span><div><span className="resource-category">{educational.category}</span><h2>{title}</h2></div></div>
       <p className="resource-description">{description}</p>
       <dl className="resource-learning-details"><div data-learning-field="purpose"><dt>{learning.purpose}</dt><dd>{educational.purpose}</dd></div><div data-learning-field="audience"><dt>{learning.audience}</dt><dd>{educational.audience}</dd></div><div data-learning-field="method"><dt>{learning.method}</dt><dd>{educational.method}</dd></div></dl>

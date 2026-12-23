@@ -1,7 +1,7 @@
 // Localised educational descriptions; audiences are recommendations, not enrolment requirements.
 export const resourceLearning = {
   "ko": {
-    "heading": "놀이와 이야기로 배우는 한국어",
+    "heading": "교사 자체 개발 · 놀이와 이야기로 배우는 한국어",
     "intro": "한국어와 한국 문화를 직접 탐구하고, 생각을 말하고 쓰는 활동을 만나 보세요. 각 자료의 교육 목표와 추천 대상에 맞추어 교실 또는 가정에서 활용할 수 있습니다.",
     "purpose": "교육 목적",
     "audience": "추천 학습자",
@@ -42,7 +42,7 @@ export const resourceLearning = {
     }
   },
   "en": {
-    "heading": "Learn Korean through play and stories",
+    "heading": "Teacher-developed · Learn through play and stories",
     "intro": "Explore language, culture and history through activities that encourage reading, speaking and reasoning. Choose resources by learning objective and suggested audience for use in class or at home.",
     "purpose": "Learning objective",
     "audience": "Suggested learners",
@@ -83,7 +83,7 @@ export const resourceLearning = {
     }
   },
   "fr": {
-    "heading": "Apprendre le coréen par le jeu et les histoires",
+    "heading": "Ressources conçues par nos enseignants",
     "intro": "Explorez la langue, la culture et l’histoire grâce à des activités qui encouragent la lecture, l’expression orale et le raisonnement. Choisissez une ressource selon ses objectifs et le public conseillé, en classe ou à la maison.",
     "purpose": "Objectif pédagogique",
     "audience": "Public conseillé",

@@ -9,7 +9,7 @@ const identity=JSON.parse(await readFile(new URL('../config/school-identity.json
 const location=JSON.parse(await readFile(new URL('../lib/school-location.json',import.meta.url),'utf8'));
 const afternoon=JSON.parse(await readFile(new URL('../config/afterschool-schedule.json',import.meta.url),'utf8'));
 const languages=['ko','en','fr'];
-const routes=['','about','teachers','gallery','schedule','classes','programs','resources','admissions','teachers/history',...data.classes.map(c=>'classes/'+c.id)];
+const routes=['','about','teachers','gallery','schedule','classes','programs','resources','admissions','teachers/history','about/philosophy',...data.classes.map(c=>'classes/'+c.id)];
 const expected=languages.flatMap(lang=>routes.map(route=>[lang==='ko'?'':lang,route,'index.html'].filter(Boolean).join('/'))).sort();
 async function list(dir,prefix=''){
  const items=await readdir(join(dir,prefix),{withFileTypes:true});
@@ -61,6 +61,8 @@ for(const file of expected){
   assert.ok(html.includes('class="admissions-faq"'),file+' admissions FAQ');
  }
  if(props.page==='resources'){
+  assert.ok(html.includes('href="'+(lang==='ko'?'':'/'+lang)+'/about/philosophy/"'),file+' learning philosophy link');
+  for(const id of ['yutnori','admiral-yi','hangeul-party','mock-trial'])assert.ok(html.includes('id="resource-'+id+'"'),file+' stable resource anchor '+id);
   for(const id of ['yutnori','admiral-yi','hangeul-party','mock-trial']){
    const card=html.match(new RegExp('data-resource="'+id+'"[\\s\\S]*?</article>'))?.[0]||'';
    for(const field of ['purpose','audience','method'])assert.ok(card.includes('data-learning-field="'+field+'"'),file+' '+id+' '+field);
@@ -73,6 +75,8 @@ for(const file of expected){
   assert.ok(!html.includes('매월 첫째 주일은 휴강입니다.'),file+' ambiguous closure note removed');
  }
  if(props.page==='home'){
+  for(const id of ['levels','teacher-developed','interactive','afterschool'])assert.ok(html.includes('data-learning-highlight="'+id+'"'),file+' visible education highlight '+id);
+  assert.ok(html.includes('href="'+(lang==='ko'?'':'/'+lang)+'/about/philosophy/"'),file+' philosophy link');
   const hours=html.match(/<div class="home-hours">([\s\S]*?)<\/div>/)?.[1]||'';
   for(const t of [afternoon.schoolDayStart,afternoon.periods[afternoon.periods.length-1].end])assert.ok(hours.includes('>'+t+'</time>'),file+' school operating time '+t);
  }
@@ -94,7 +98,18 @@ for(const file of expected){
   assert.ok(html.includes('href="'+(lang==='ko'?'':'/'+lang)+'/teachers/"'),file+' parent teachers link');
   for(const language of languages)assert.ok(html.includes('href="'+(language==='ko'?'':'/'+language)+'/teachers/history/"'),file+' language switching to nested archive '+language);
  }
+ if(props.page==='philosophy'){
+  assert.ok(html.includes('data-philosophy="hongik"')&&html.includes('弘益人間'),file+' Hongik Ingan');
+  assert.ok(html.includes('data-historical-figure="sejong"')&&html.includes('data-historical-figure="yi"'),file+' historical figures');
+  assert.ok(html.includes('1997')&&html.includes('2013'),file+' UNESCO documentary heritage');
+  for(const id of ['yutnori','admiral-yi'])assert.ok(html.includes('href="'+(lang==='ko'?'':'/'+lang)+'/resources/#resource-'+id+'"'),file+' philosophy linked resource '+id);
+  assert.ok(!html.includes('name="robots" content="noindex'),file+' philosophy indexable');
+ }
+ if(props.page==='class-detail'&&props.classId!=='class-0'){
+  assert.ok(html.includes('data-linked-resource='),file+' class-related learning resources');
+ }
  if(props.page==='about'){
+  assert.ok(html.includes('href="'+(lang==='ko'?'':'/'+lang)+'/about/philosophy/"'),file+' philosophy subpage');
   assert.ok(html.includes('class="school-history"')||html.includes('section school-history'),file+' documented history');
   assert.ok(!html.includes('class="history-note"')&&!html.includes('class="history-source"')&&!html.includes('opengovca.com/charity/'),file+' no public history footnote or source link');
   assert.equal((html.match(/class="history-year"/g)||[]).length,2,file+' two school history milestones');
