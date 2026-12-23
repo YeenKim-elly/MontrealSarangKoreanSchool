@@ -49,6 +49,12 @@ for(const file of expected){
  if(['home','classes','schedule'].includes(props.page)){
   assert.ok(html.includes('href="'+registration.url+'"'),file+' registration');
  }
+ if(['home','about','schedule','programs'].includes(props.page)){
+  const closureByLanguage={"ko":"학기 중 매월 첫째 주일에는 오후 방과후 수업만 휴강하며, 오전 정규 한글 수업은 정상적으로 진행됩니다.","en":"During the school term, only afternoon programmes are cancelled on the first Sunday of each month. Regular morning Korean classes continue as scheduled.","fr":"Pendant les sessions scolaires, seules les activités parascolaires de l’après-midi sont suspendues le premier dimanche de chaque mois. Les cours réguliers de coréen du matin ont lieu comme prévu."};
+  assert.ok(html.includes('data-afterschool-closure="true"'),file+' explicit afternoon-only closure note');
+  assert.ok(html.includes(closureByLanguage[lang]),file+' morning classes remain scheduled');
+  assert.ok(!html.includes('매월 첫째 주일은 휴강입니다.'),file+' ambiguous closure note removed');
+ }
  if(props.page==='home'){
   const hours=html.match(/<div class="home-hours">([\s\S]*?)<\/div>/)?.[1]||'';
   for(const t of [afternoon.schoolDayStart,afternoon.periods[afternoon.periods.length-1].end])assert.ok(hours.includes('>'+t+'</time>'),file+' school operating time '+t);

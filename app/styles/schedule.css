@@ -7,3 +7,9 @@
 .info-grid .afterschool-note{margin:9px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
 .page-home .home-information .home-hours-note{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.5}
 .page-home .home-hours strong{font-variant-numeric:tabular-nums}
+
+/* The first-Sunday exception applies only to afternoon programmes. */
+.afterschool-closure-note{font-weight:600}
+.info-grid .afterschool-closure-note{display:block;color:var(--ink);margin-bottom:4px}
+.page-home .home-information .afterschool-closure-note{color:var(--green)}
+.program-intro .program-closure-note{color:#fff;border-left:2px solid var(--yellow);padding-left:14px;margin-top:20px;line-height:1.65;font-size:15px}
