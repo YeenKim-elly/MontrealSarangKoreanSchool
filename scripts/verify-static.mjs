@@ -5,6 +5,7 @@ const dir=resolve(process.argv[2]||'docs');
 const baseline=process.argv[3]?resolve(process.argv[3]):null;
 const data=JSON.parse(await readFile(new URL('../static/content.json',import.meta.url),'utf8'));
 const registration=JSON.parse(await readFile(new URL('../config/registration.json',import.meta.url),'utf8'));
+const identity=JSON.parse(await readFile(new URL('../config/school-identity.json',import.meta.url),'utf8'));
 const location=JSON.parse(await readFile(new URL('../lib/school-location.json',import.meta.url),'utf8'));
 const afternoon=JSON.parse(await readFile(new URL('../config/afterschool-schedule.json',import.meta.url),'utf8'));
 const languages=['ko','en','fr'];
@@ -46,6 +47,12 @@ for(const file of expected){
  assert.ok(html.includes(location.displayAddress),file+' address');
  assert.ok(unescape(html).includes(location.mapsUrl),file+' map');
  assert.ok(html.includes('"@type":"PostalAddress"'),file+' structured address');
+ assert.equal(props.initialContent.affiliation,identity[lang].affiliation,file+' correct school status');
+ assert.equal(props.initialContent.aboutText,identity[lang].about,file+' school registration and government support');
+ assert.ok(html.includes(identity[lang].summary),file+' visible school identity');
+ assert.ok(html.includes(identity[lang].meta),file+' structured school description');
+ assert.ok(!html.includes('"parentOrganization"'),file+' no unconfirmed parent organization');
+ for(const old of ['몬트리올 사랑교회 소속','Part of Montréal Sarang Church','Rattachée à l’Église Sarang de Montréal'])assert.ok(!html.includes(old),file+' no misleading affiliation');
  const admissionsPath=(lang==='ko'?'':'/'+lang)+'/admissions/';
  assert.ok(html.includes('href="'+admissionsPath+'"'),file+' admissions navigation');
  if(props.page==='admissions'){
@@ -101,6 +108,8 @@ for(const file of expected){
   await readFile(join(dir,'images/sarang-learning-illustration.webp'));
  }
  if(['schedule','about'].includes(props.page)){
+  assert.ok(html.includes('data-school-registration="true"')&&html.includes(identity[lang].registrationAuthority),file+' registration authority');
+  assert.ok(html.includes('data-school-support="true"')&&html.includes(identity[lang].supportAuthority),file+' operational support authority');
   const order=['affiliation','location','schedule','afterschool','yearStructure'];
   const indices=order.map(key=>html.indexOf('data-info="'+key+'"'));
   assert.ok(indices.every((v,i)=>v>=0&&(i===0||v>indices[i-1])),file+' school info order');

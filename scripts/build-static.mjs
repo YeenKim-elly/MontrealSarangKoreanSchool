@@ -23,7 +23,8 @@ const routes=[['','home'],...sections.map(section=>[section,section]),['teachers
 const pageUrl=(language,path)=>origin+languagePath(base,language,path);
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const homeTitles={"ko":"몬트리올 한글학교 | 사랑한글학교","en":"Korean Language School in Montréal | Sarang Korean School","fr":"Cours de coréen à Montréal | École de coréen Sarang"};
-const homeDescriptions={"ko":"몬트리올 사랑교회 소속 사랑한글학교입니다. 0–4반과 성인반 한글 수업, 방과후 프로그램, 등록 안내 및 학습 자료를 제공합니다.","en":"Sarang Korean School in Montréal offers Korean language classes for levels 0–4 and adults, after-school programmes, registration information and learning resources.","fr":"L’École de coréen Sarang à Montréal propose des cours de coréen pour les niveaux 0 à 4 et les adultes, des activités parascolaires, des renseignements sur l’inscription et des ressources pédagogiques."};
+const identity=JSON.parse(await readFile(resolve(root,'config/school-identity.json'),'utf8'));
+const homeDescriptions=Object.fromEntries(Object.entries(identity).map(([language,status])=>[language,status.meta]));
 const schoolLocation=JSON.parse(await readFile(resolve(root,'lib/school-location.json'),'utf8'));
 const siteNames=["몬트리올 사랑한글학교","Sarang Korean School","École de coréen Sarang"];
 for(const language of locales){
@@ -31,10 +32,10 @@ for(const language of locales){
  for(const [path,page,classId] of routes){
   const props={initialContent,page,classId,language,staticMode:true,basePath:base};
   const url=pageUrl(language,path), classInfo=initialContent.classes.find(c=>c.id===classId);
-  const {schoolName,heroText,affiliation,schedule,pageText}=initialContent;
+  const {schoolName,heroText,affiliation,schedule,pageText,aboutText}=initialContent;
   const title=classInfo?`${classInfo.name} · ${classInfo.focus} | ${schoolName}`:page==='home'?homeTitles[language]:`${ui[language][page]} | ${schoolName}`;
-  const description=page==='home'?homeDescriptions[language]:(classInfo?.description || pageText?.[page+'Intro'] || (page==='resources'?ui[language].resourcesIntro:page==='admissions'?ui[language].admissionsIntro:page==='teacher-history'?ui[language].teacherHistoryIntro:`${heroText} ${affiliation}. ${schedule}`));
-  const schema={'@context':'https://schema.org','@type':'EducationalOrganization',name:schoolName,url:pageUrl(language,''),description,inLanguage:language,logo:origin+base+'logo.png',address:schoolLocation.address,location:{'@type':'Place',name:'Montréal Sarang Church',address:schoolLocation.address,hasMap:schoolLocation.mapsUrl},parentOrganization:{'@type':'Organization',name:'몬트리올 사랑교회',url:schoolLocation.churchUrl}};
+  const description=page==='home'?homeDescriptions[language]:page==='about'?aboutText:(classInfo?.description || pageText?.[page+'Intro'] || (page==='resources'?ui[language].resourcesIntro:page==='admissions'?ui[language].admissionsIntro:page==='teacher-history'?ui[language].teacherHistoryIntro:`${heroText} ${affiliation}. ${schedule}`));
+  const schema={'@context':'https://schema.org','@type':'EducationalOrganization',name:schoolName,url:pageUrl(language,''),description:homeDescriptions[language],inLanguage:language,logo:origin+base+'logo.png',address:schoolLocation.address,location:{'@type':'Place',name:'Montréal Sarang Church',address:schoolLocation.address,hasMap:schoolLocation.mapsUrl}};
   const alternate=[...locales,'x-default'].map(code=>`<link rel="alternate" hreflang="${code}" href="${pageUrl(code==='x-default'?'ko':code,path)}">`).join('');
   const websiteSchema=page==='home'&&language==='ko'?{'@context':'https://schema.org','@type':'WebSite',name:schoolName,alternateName:siteNames,url:pageUrl('ko','')}:null;
   const websiteTag=websiteSchema?`<script type="application/ld+json">${JSON.stringify(websiteSchema).replaceAll('<','\\u003c')}</script>`:'';

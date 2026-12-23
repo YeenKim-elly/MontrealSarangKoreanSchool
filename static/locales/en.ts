@@ -5,8 +5,8 @@ export const en: Translation = {
  heroTitle: "Connected through Korean",
  heroText: "A Sunday Korean school in Montréal where we learn to speak, read and write together.",
  aboutTitle: "A caring place to learn",
- aboutText: "Sarang Korean School is part of Montréal Sarang Church. We help learners at different starting points get comfortable with the Korean language and culture and express their own ideas in Korean.",
- affiliation: "Part of Montréal Sarang Church", location: "Montréal Sarang Church building",
+ aboutText: "Building on a Korean language education tradition dating back to 2000, Sarang Korean School is an overseas Korean language school registered with the Consulate General of the Republic of Korea in Montréal and supported by the Overseas Koreans Agency. We help learners at different starting points become comfortable with the Korean language and culture and express their own ideas in Korean.",
+ affiliation: "Registered overseas Korean language school", location: "Montréal Sarang Church building",
  schedule: "Sundays, 9:50–10:40 a.m.", yearStructure: "First term · Winter break · Second term · Summer break",
  pageText: {
   classesTitle: "Find the right class for you",

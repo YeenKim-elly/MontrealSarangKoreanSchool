@@ -243,7 +243,7 @@ export const historyContent = {
       [
         "2000",
         "Korean language education for children",
-        "Our church offered Korean language education for children in Montréal."
+        "Montréal Sarang Church offered Korean language education for children."
       ],
       [
         "Today",
@@ -260,7 +260,7 @@ export const historyContent = {
       [
         "2000",
         "Enseignement du coréen aux enfants",
-        "Notre église offrait des cours de coréen aux enfants de Montréal."
+        "L’église Sarang de Montréal offrait des cours de coréen aux enfants."
       ],
       [
         "Aujourd’hui",

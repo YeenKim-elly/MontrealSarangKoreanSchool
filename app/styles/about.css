@@ -8,3 +8,11 @@
 .about-details .info-grid{margin-top:0}
 @media(max-width:940px){.about-section{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "art" "details";gap:22px}.about-illustration{max-width:600px;margin-inline:auto}}
 @media(max-width:600px){.about-section{gap:18px}.about-illustration img{border-radius:16px}}
+
+/* Distinguish the school's registration and support from its physical venue. */
+.info-grid .school-identity-details{display:grid;gap:10px;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
+.school-identity-details>div{min-width:0}
+.school-identity-details dt{font-size:12px;font-weight:650;color:var(--green);line-height:1.4;margin-bottom:3px}
+.school-identity-details dd{font-size:13px;line-height:1.55;margin:0;color:var(--ink);overflow-wrap:break-word}
+.page-home .home-hero .hero-copy>.home-school-status{font-size:12px;line-height:1.6;color:#496356;margin-top:7px}
+footer .footer-school-status{font-size:12px;line-height:1.5;max-width:420px;overflow-wrap:break-word}

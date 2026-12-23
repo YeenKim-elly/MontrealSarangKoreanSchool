@@ -1,0 +1,32 @@
+{
+  "ko": {
+    "affiliation": "등록 재외 한글학교",
+    "registrationLabel": "등록 기관",
+    "registrationAuthority": "주몬트리올 대한민국 총영사관",
+    "supportLabel": "운영 지원",
+    "supportAuthority": "대한민국 재외동포청",
+    "summary": "주몬트리올 총영사관 등록 · 재외동포청 지원",
+    "about": "사랑한글학교는 2000년부터 이어진 한국어 교육의 전통을 바탕으로, 주몬트리올 대한민국 총영사관에 등록되어 재외동포청의 지원을 받는 재외 한글학교입니다. 서로 다른 출발점의 학습자들이 한국어와 한국 문화를 편안하게 만나고, 자신의 생각을 한글로 표현하도록 돕습니다.",
+    "meta": "주몬트리올 대한민국 총영사관에 등록되어 재외동포청의 지원을 받는 사랑한글학교입니다. 무료 오전 한글 수업(0–4반·성인반)과 다양한 방과후 프로그램을 제공합니다."
+  },
+  "en": {
+    "affiliation": "Registered overseas Korean language school",
+    "registrationLabel": "Registration",
+    "registrationAuthority": "Consulate General of the Republic of Korea in Montréal",
+    "supportLabel": "Operational support",
+    "supportAuthority": "Overseas Koreans Agency, Republic of Korea",
+    "summary": "Registered with the Korean Consulate General in Montréal · Supported by the Overseas Koreans Agency",
+    "about": "Building on a Korean language education tradition dating back to 2000, Sarang Korean School is an overseas Korean language school registered with the Consulate General of the Republic of Korea in Montréal and supported by the Overseas Koreans Agency. We help learners at different starting points become comfortable with the Korean language and culture and express their own ideas in Korean.",
+    "meta": "Sarang Korean School in Montréal is registered with the Korean Consulate General and supported by the Overseas Koreans Agency. Free morning Korean classes (Levels 0–4 and adults) and optional after-school programmes."
+  },
+  "fr": {
+    "affiliation": "École de coréen enregistrée à l’étranger",
+    "registrationLabel": "Enregistrement",
+    "registrationAuthority": "Consulat général de la République de Corée à Montréal",
+    "supportLabel": "Soutien au fonctionnement",
+    "supportAuthority": "Agence des Coréens d’outre-mer, République de Corée",
+    "summary": "Enregistrée auprès du consulat général de Corée à Montréal · Soutenue par l’Agence des Coréens d’outre-mer",
+    "about": "Forte d’une tradition d’enseignement du coréen remontant à 2000, l’École de coréen Sarang est une école de langue coréenne à l’étranger, enregistrée auprès du Consulat général de la République de Corée à Montréal et soutenue par l’Agence des Coréens d’outre-mer. Nous aidons les élèves, quel que soit leur point de départ, à se familiariser avec la langue et la culture coréennes et à exprimer leurs idées en coréen.",
+    "meta": "L’École de coréen Sarang à Montréal est enregistrée auprès du consulat général de Corée et soutenue par l’Agence des Coréens d’outre-mer. Cours du matin gratuits (niveaux 0 à 4 et adultes) et activités parascolaires."
+  }
+}

@@ -5,8 +5,8 @@ export const fr: Translation = {
  heroTitle: "Le coréen nous rassemble",
  heroText: "Une école de coréen du dimanche à Montréal où l’on apprend ensemble à parler, à lire et à écrire.",
  aboutTitle: "Un lieu d’apprentissage bienveillant",
- aboutText: "L’École de coréen Sarang fait partie de l’Église Sarang de Montréal. Nous aidons les élèves, quel que soit leur point de départ, à se familiariser avec la langue et la culture coréennes et à exprimer leurs idées en coréen.",
- affiliation: "Rattachée à l’Église Sarang de Montréal", location: "Dans les locaux de l’Église Sarang de Montréal",
+ aboutText: "Forte d’une tradition d’enseignement du coréen remontant à 2000, l’École de coréen Sarang est une école de langue coréenne à l’étranger, enregistrée auprès du Consulat général de la République de Corée à Montréal et soutenue par l’Agence des Coréens d’outre-mer. Nous aidons les élèves, quel que soit leur point de départ, à se familiariser avec la langue et la culture coréennes et à exprimer leurs idées en coréen.",
+ affiliation: "École de coréen enregistrée à l’étranger", location: "Dans les locaux de l’Église Sarang de Montréal",
  schedule: "Le dimanche, de 9 h 50 à 10 h 40", yearStructure: "1re session · Congé d’hiver · 2e session · Congé d’été",
  pageText: {
   classesTitle: "Trouvez le cours qui vous convient",

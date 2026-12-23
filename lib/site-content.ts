@@ -12,8 +12,8 @@ export type GalleryPhoto={id:string;src:string;alt:string;caption?:string};
 export type SiteContent={schoolName:string;heroTitle:string;heroText:string;aboutTitle:string;aboutText:string;affiliation:string;location:string;schedule:string;yearStructure:string;classes:ClassInfo[];teachers:Teacher[];programs:Program[];gallery:GalleryPhoto[];contentVersion?:number;pageText?:Record<string,string>};
 export const defaultContent:SiteContent={
  schoolName:"사랑한글학교",heroTitle:"한글로 이어지는 우리",heroText:"말하고, 읽고, 쓰는 즐거움을 함께 키우는 몬트리올의 주일 한글학교입니다.",
- aboutTitle:"배움이 사랑이 되는 곳",aboutText:"사랑한글학교는 몬트리올 사랑교회에 소속된 한글학교입니다. 서로 다른 출발점의 학습자들이 한국어와 한국 문화를 편안하게 만나고, 자신의 생각을 한글로 표현하도록 돕습니다.",
- affiliation:"몬트리올 사랑교회 소속",location:"몬트리올 사랑교회 건물",schedule:"매주 일요일 09:50–10:40",yearStructure:"1학기 · 겨울방학 · 2학기 · 여름방학",
+ aboutTitle:"배움이 사랑이 되는 곳",aboutText:"사랑한글학교는 2000년부터 이어진 한국어 교육의 전통을 바탕으로, 주몬트리올 대한민국 총영사관에 등록되어 재외동포청의 지원을 받는 재외 한글학교입니다. 서로 다른 출발점의 학습자들이 한국어와 한국 문화를 편안하게 만나고, 자신의 생각을 한글로 표현하도록 돕습니다.",
+ affiliation:"등록 재외 한글학교",location:"몬트리올 사랑교회 건물",schedule:"매주 일요일 09:50–10:40",yearStructure:"1학기 · 겨울방학 · 2학기 · 여름방학",
  classes:[
   {id:"class-0",name:"0반",focus:"놀이로 만나는 한글",description:"한국어를 처음 접하는 어린 학습자를 위한 준비 반입니다. 노래와 그림책, 말놀이와 손동작 활동을 통해 한국어의 소리와 기본 낱말에 친숙해지고 한글의 모양을 자연스럽게 만납니다.",skills:["듣고 말하기","한글 소리 익히기","그림책과 노래","선 긋기와 글자 모양"]},
   {id:"class-1",name:"1반",focus:"한글 첫걸음",description:"한글을 처음 만나는 어린 학습자를 위한 반입니다. 놀이와 소리 중심 활동으로 자음과 모음을 익히고 짧은 낱말과 문장을 읽고 씁니다.",skills:["자음·모음","글자와 소리 연결","기초 낱말","짧은 문장"]},
@@ -51,6 +51,9 @@ export const defaultPageText:Record<string,string>={
 // Once saved at v2, deleted leadership entries stay deleted.
 export function normalizeContent(saved:Partial<SiteContent>={}):SiteContent{
  const content={...defaultContent,...saved};
+ // Replace legacy boilerplate, without overwriting independently edited school descriptions.
+ if(content.aboutText==="사랑한글학교는 몬트리올 사랑교회에 소속된 한글학교입니다. 서로 다른 출발점의 학습자들이 한국어와 한국 문화를 편안하게 만나고, 자신의 생각을 한글로 표현하도록 돕습니다.")content.aboutText=defaultContent.aboutText;
+ if(content.affiliation==="몬트리올 사랑교회 소속")content.affiliation=defaultContent.affiliation;
  let teachers=[...content.teachers];
  if((saved.contentVersion??0)<2){
   for(const leader of leadership){
