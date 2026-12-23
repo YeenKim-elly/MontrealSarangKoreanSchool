@@ -14,7 +14,7 @@ export function HomePage({editor,copy}:ViewProps){
     <section className="hero home-hero">
      <div className="hero-copy"><span className="eyebrow">MONTRÉAL · CANADA</span>
       {admin?<><Field label="홈 제목" value={current.heroTitle} onChange={v=>setField("heroTitle",v)}/><Field label="홈 소개" value={current.heroText} multiline onChange={v=>setField("heroText",v)}/></>:<><h1 className="home-title">{current.heroTitle==="한글로 이어지는 우리"?<>한글로 이어지는<br/><em>우리</em></>:current.heroTitle}</h1><p>{current.heroText}</p></>}
-      <div className="hero-actions"><RegistrationButton className="primary-link" label={copy.registerNow}/><SiteLink className="home-secondary-link" href="/classes">{copy.exploreClasses}</SiteLink></div>
+      <div className="hero-actions"><RegistrationButton className="primary-link" label={copy.admissions}/><SiteLink className="home-secondary-link" href="/classes">{copy.exploreClasses}</SiteLink></div><p className="home-free-morning">{copy.freeMorning}</p>
      </div>
      <figure className="home-illustration">
       <SiteImage className="book-reveal-art" src="/images/sarang-ink-hero.webp" width="1536" height="1024" fetchPriority="high" alt={copy.heroImage}/>

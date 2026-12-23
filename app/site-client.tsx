@@ -18,6 +18,7 @@ import {GalleryPage} from "@/components/site/pages/GalleryPage";
 import {ProgramsPage} from "@/components/site/pages/ProgramsPage";
 import {AboutPage} from "@/components/site/pages/AboutPage";
 import {SchedulePage} from "@/components/site/pages/SchedulePage";
+import {AdmissionsPage} from "@/components/site/pages/AdmissionsPage";
 export type {SitePage} from "../lib/site-page";
 export default function SiteClient({initialContent,page="home",classId,staticMode=false,basePath="",language="ko"}:{staticMode?:boolean;basePath?:string;initialContent:SiteContent;page?:SitePage;classId?:string;language?:Language}){
  const copy=ui[language];
@@ -51,6 +52,7 @@ export default function SiteClient({initialContent,page="home",classId,staticMod
   {page==="programs"&&<ProgramsPage {...view}/>}
   {page==="about"&&<AboutPage {...view}/>}
   {page==="schedule"&&<SchedulePage {...view}/>}
+  {page==="admissions"&&<AdmissionsPage {...view}/>}
   </div>
   <Footer {...view} page={page} replayRef={replayRef} onReplay={()=>{window.scrollTo({top:0,behavior:"instant"});setIntroRun(n=>n+1);setIntroVisible(true)}}/>
   {showLogin&&<LoginDialog editor={editor}/>}

@@ -18,7 +18,7 @@ await build({...common,build:{outDir:out,emptyOutDir:true,rollupOptions:{input:r
 if(domain)await writeFile(resolve(out,'CNAME'),domain+'\n');
 const {render,data,languagePath,locales,ui,localizeContent}=await import('../.static-render/render.js');
 const template=await readFile(resolve(out,'static/index.html'),'utf8');
-const sections=['about','teachers','gallery','schedule','classes','programs','resources'];
+const sections=['about','teachers','gallery','schedule','classes','programs','resources','admissions'];
 const routes=[['','home'],...sections.map(section=>[section,section]),...data.classes.map(c=>['classes/'+c.id,'class-detail',c.id])];
 const pageUrl=(language,path)=>origin+languagePath(base,language,path);
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
@@ -33,7 +33,7 @@ for(const language of locales){
   const url=pageUrl(language,path), classInfo=initialContent.classes.find(c=>c.id===classId);
   const {schoolName,heroText,affiliation,schedule,pageText}=initialContent;
   const title=classInfo?`${classInfo.name} · ${classInfo.focus} | ${schoolName}`:page==='home'?homeTitles[language]:`${ui[language][page]} | ${schoolName}`;
-  const description=page==='home'?homeDescriptions[language]:(classInfo?.description || pageText?.[page+'Intro'] || (page==='resources'?ui[language].resourcesIntro:`${heroText} ${affiliation}. ${schedule}`));
+  const description=page==='home'?homeDescriptions[language]:(classInfo?.description || pageText?.[page+'Intro'] || (page==='resources'?ui[language].resourcesIntro:page==='admissions'?ui[language].admissionsIntro:`${heroText} ${affiliation}. ${schedule}`));
   const schema={'@context':'https://schema.org','@type':'EducationalOrganization',name:schoolName,url:pageUrl(language,''),description,inLanguage:language,logo:origin+base+'logo.png',address:schoolLocation.address,location:{'@type':'Place',name:'Montréal Sarang Church',address:schoolLocation.address,hasMap:schoolLocation.mapsUrl},parentOrganization:{'@type':'Organization',name:'몬트리올 사랑교회',url:schoolLocation.churchUrl}};
   const alternate=[...locales,'x-default'].map(code=>`<link rel="alternate" hreflang="${code}" href="${pageUrl(code==='x-default'?'ko':code,path)}">`).join('');
   const websiteSchema=page==='home'&&language==='ko'?{'@context':'https://schema.org','@type':'WebSite',name:schoolName,alternateName:siteNames,url:pageUrl('ko','')}:null;
