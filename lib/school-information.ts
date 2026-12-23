@@ -220,67 +220,52 @@ export const admissionsContent = {
 export const historyContent = {
   "ko": {
     "kicker": "학교의 발자취",
-    "title": "공개 기록에서 확인하는 한국어 교육의 역사",
-    "intro": "몬트리올 사랑교회의 어린이 한국어 교육은 오래전부터 공개 기록에 등장합니다. 현재의 사랑한글학교는 이러한 지역사회 한국어 교육의 맥락 속에서 배움을 이어갑니다.",
+    "title": "2000년부터 이어진 한국어 교육",
+    "intro": "사랑한글학교는 몬트리올 사랑교회의 오랜 한국어 교육 전통을 이어, 어린이부터 성인까지 한국어와 한국 문화를 즐겁게 배우는 공간을 만들어 가고 있습니다.",
     "items": [
       [
         "2000",
         "어린이 한국어 교육",
-        "사랑교회의 2000년 회계연도 공개 자선단체 활동 기록에 어린이 한국어 교육 프로그램이 기재되어 있습니다."
-      ],
-      [
-        "2018",
-        "한글학교 운영 기록",
-        "2018년 회계연도 공개 활동 기록에는 한글학교(한국어 수업)가 명시되어 있습니다."
+        "몬트리올 사랑교회에서 어린이들을 위한 한국어 교육을 운영했습니다."
       ],
       [
         "현재",
-        "수준별 교육과 학습 자료",
-        "0–4반 및 성인반 한글 수업, 오후 방과후 수업, 디지털 학습 자료를 안내하고 있습니다."
+        "함께 성장하는 사랑한글학교",
+        "0–4반과 성인반의 수준별 한글 수업, 다양한 방과후 프로그램과 디지털 학습 자료를 통해 배움을 넓혀 가고 있습니다."
       ]
     ]
   },
   "en": {
     "kicker": "Our history",
-    "title": "Korean language education in the public record",
-    "intro": "Public records document a long history of Korean language education for children at Montréal Sarang Church. Sarang Korean School carries forward this community learning tradition.",
+    "title": "A Korean language education tradition since 2000",
+    "intro": "At Sarang Korean School, we build on Montréal Sarang Church’s long tradition of Korean language education, creating a welcoming place for children and adults to explore the Korean language and culture.",
     "items": [
       [
         "2000",
         "Korean language education for children",
-        "The church’s publicly reproduced charity activity report for fiscal year 2000 lists a Korean language programme for young children."
-      ],
-      [
-        "2018",
-        "Korean school documented",
-        "The publicly reproduced activity report for fiscal year 2018 explicitly mentions a Korean school and language classes."
+        "Our church offered Korean language education for children in Montréal."
       ],
       [
         "Today",
-        "Level-based learning and resources",
-        "The school presents Levels 0–4, adult Korean classes, afternoon programmes and digital learning resources."
+        "Learning and growing together",
+        "We offer level-based Korean classes from Level 0 to Level 4 and adult classes, alongside a range of after-school programmes and digital learning resources."
       ]
     ]
   },
   "fr": {
     "kicker": "Notre histoire",
-    "title": "L’enseignement du coréen dans les archives publiques",
-    "intro": "Des archives publiques témoignent d’une longue tradition d’enseignement du coréen aux enfants à l’église Sarang de Montréal. L’École de coréen Sarang s’inscrit dans cette tradition éducative communautaire.",
+    "title": "Une tradition d’enseignement du coréen depuis 2000",
+    "intro": "À l’École de coréen Sarang, nous perpétuons la tradition d’enseignement du coréen de l’église Sarang de Montréal. Nous offrons aux enfants et aux adultes un lieu accueillant pour découvrir la langue et la culture coréennes.",
     "items": [
       [
         "2000",
         "Enseignement du coréen aux enfants",
-        "Le rapport d’activités de bienfaisance de l’église pour l’exercice 2000, reproduit publiquement, mentionne un programme de coréen destiné aux jeunes enfants."
-      ],
-      [
-        "2018",
-        "École de coréen dans les archives",
-        "Le rapport d’activités de l’exercice 2018 mentionne explicitement une école de coréen et des cours de langue."
+        "Notre église offrait des cours de coréen aux enfants de Montréal."
       ],
       [
         "Aujourd’hui",
-        "Cours par niveau et ressources",
-        "L’école présente les niveaux 0 à 4, des cours pour adultes, des activités parascolaires et des ressources pédagogiques numériques."
+        "Apprendre et grandir ensemble",
+        "Nous proposons des cours de coréen par niveau, du niveau 0 au niveau 4, ainsi que des cours pour adultes, des activités parascolaires variées et des ressources pédagogiques numériques."
       ]
     ]
   }

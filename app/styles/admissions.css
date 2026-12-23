@@ -56,7 +56,7 @@
 .school-history{max-width:1320px;margin:0 auto;padding-top:clamp(22px,3vw,40px);border-top:1px solid var(--line)}
 .school-history .section-head{max-width:840px;margin-bottom:24px}
 .school-history h2{font-size:clamp(24px,3vw,36px);line-height:1.35;margin:12px 0}
-.history-timeline{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.history-timeline{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .history-timeline li{background:#f7faf5;border:1px solid #dce7d9;border-radius:14px;padding:22px;min-width:0}
 .history-year{font-size:29px;font-weight:750;color:#23553d;line-height:1.2;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .history-timeline h3{font-size:17px;margin:12px 0 7px;color:var(--ink);line-height:1.45}

@@ -90,7 +90,11 @@ for(const file of expected){
  if(props.page==='about'){
   assert.ok(html.includes('class="school-history"')||html.includes('section school-history'),file+' documented history');
   assert.ok(!html.includes('class="history-note"')&&!html.includes('class="history-source"')&&!html.includes('opengovca.com/charity/'),file+' no public history footnote or source link');
-  for(const year of ['2000','2018'])assert.ok(html.includes('class="history-year">'+year+'</div>'),file+' preserve history milestone '+year);
+  assert.equal((html.match(/class="history-year"/g)||[]).length,2,file+' two school history milestones');
+  assert.ok(html.includes('class="history-year">2000</div>'),file+' preserve 2000 educational history');
+  assert.ok(!html.includes('class="history-year">2018</div>'),file+' remove 2018 milestone');
+  const historyTitle={ko:'2000년부터 이어진 한국어 교육',en:'A Korean language education tradition since 2000',fr:'Une tradition d’enseignement du coréen depuis 2000'}[lang];
+  assert.ok(html.includes(historyTitle),file+' school-owned history heading');
   assert.ok(html.includes('class="about-illustration"'),file+' illustration');
   assert.ok(html.includes('src="/images/sarang-learning-illustration.webp"'),file+' illustration image');
   assert.ok(!html.includes('class="about-mark"'),file+' old icon still present');
