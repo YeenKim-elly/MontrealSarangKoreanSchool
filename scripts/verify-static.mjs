@@ -8,7 +8,7 @@ const registration=JSON.parse(await readFile(new URL('../config/registration.jso
 const location=JSON.parse(await readFile(new URL('../lib/school-location.json',import.meta.url),'utf8'));
 const afternoon=JSON.parse(await readFile(new URL('../config/afterschool-schedule.json',import.meta.url),'utf8'));
 const languages=['ko','en','fr'];
-const routes=['','about','teachers','gallery','schedule','classes','programs','resources','admissions',...data.classes.map(c=>'classes/'+c.id)];
+const routes=['','about','teachers','gallery','schedule','classes','programs','resources','admissions','teachers/history',...data.classes.map(c=>'classes/'+c.id)];
 const expected=languages.flatMap(lang=>routes.map(route=>[lang==='ko'?'':lang,route,'index.html'].filter(Boolean).join('/'))).sort();
 async function list(dir,prefix=''){
  const items=await readdir(join(dir,prefix),{withFileTypes:true});
@@ -70,11 +70,22 @@ for(const file of expected){
   for(const t of [afternoon.schoolDayStart,afternoon.periods[afternoon.periods.length-1].end])assert.ok(hours.includes('>'+t+'</time>'),file+' school operating time '+t);
  }
  if(props.page==='teachers'){
+  assert.ok(html.includes('href="'+(lang==='ko'?'':'/'+lang)+'/teachers/history/"'),file+' history link');
   const links=[...html.matchAll(/<a class="teacher-linkedin" href="([^"]+)"/g)].map(m=>m[1]);
   const expectedLinks=data.teachers.filter(t=>t.linkedin).map(t=>t.linkedin).sort();
   assert.deepEqual(links.sort(),expectedLinks,file+' professional profile links');
   assert.ok(!html.includes('<span>LinkedIn</span>'),file+' icon-only LinkedIn links');
   for(const url of expectedLinks)assert.ok(url.startsWith('https://www.linkedin.com/in/'),file+' approved LinkedIn host');
+ }
+ if(props.page==='teacher-history'){
+  assert.ok(html.includes('<meta name="robots" content="noindex,follow">'),file+' unfinished archive noindex');
+  assert.ok(html.includes('id="staff-history-heading"'),file+' archive heading');
+  for(const role of ['regular','assistant','afterschool'])assert.ok(html.includes('data-history-role="'+role+'"'),file+' archive group '+role);
+  assert.equal((html.match(/class="staff-history-table"/g)||[]).length,3,file+' three empty tables');
+  assert.equal((html.match(/class="history-empty"/g)||[]).length,3,file+' three empty states');
+  assert.ok(!html.includes('data-history-record="true"'),file+' no roster records published');
+  assert.ok(html.includes('href="'+(lang==='ko'?'':'/'+lang)+'/teachers/"'),file+' parent teachers link');
+  for(const language of languages)assert.ok(html.includes('href="'+(language==='ko'?'':'/'+language)+'/teachers/history/"'),file+' language switching to nested archive '+language);
  }
  if(props.page==='about'){
   assert.ok(html.includes('class="school-history"')||html.includes('section school-history'),file+' documented history');
@@ -127,6 +138,8 @@ for(const file of files){
  if(baseline)assert.deepEqual(bytes,await readFile(join(baseline,file)),file+' changed');
 }
 const sitemap=await read(dir,'sitemap.xml');
-for(const path of expected)assert.ok(sitemap.includes('<loc>'+canon(path)+'</loc>'),'Missing sitemap entry '+path);
-assert.equal((sitemap.match(/<loc>/g)||[]).length,expected.length);
+const sitemapExpected=expected.filter(path=>!path.endsWith('teachers/history/index.html'));
+for(const path of sitemapExpected)assert.ok(sitemap.includes('<loc>'+canon(path)+'</loc>'),'Missing sitemap entry '+path);
+for(const path of expected.filter(path=>path.endsWith('teachers/history/index.html')))assert.ok(!sitemap.includes('<loc>'+canon(path)+'</loc>'),'Unfinished archive must stay out of sitemap');
+assert.equal((sitemap.match(/<loc>/g)||[]).length,sitemapExpected.length);
 console.log('PASS: '+expected.length+' localized pages, SEO, registration, location, and assets'+(baseline?' — SSR equivalent to baseline':''));

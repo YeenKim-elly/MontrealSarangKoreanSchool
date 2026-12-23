@@ -5,7 +5,7 @@ import BookIntro from "./book-intro";
 import Resources from "./resources";
 import type {SiteContent} from "../lib/site-content";
 import {ui,type Language} from "../lib/site-language";
-import {classUrl,type SitePage} from "../lib/site-page";
+import {classUrl,teacherHistoryUrl,type SitePage} from "../lib/site-page";
 import {useSiteEditor} from "../hooks/use-site-editor";
 import {Header} from "@/components/site/layout/Header";
 import {Footer} from "@/components/site/layout/Footer";
@@ -19,10 +19,11 @@ import {ProgramsPage} from "@/components/site/pages/ProgramsPage";
 import {AboutPage} from "@/components/site/pages/AboutPage";
 import {SchedulePage} from "@/components/site/pages/SchedulePage";
 import {AdmissionsPage} from "@/components/site/pages/AdmissionsPage";
+import {TeacherHistoryPage} from "@/components/site/pages/TeacherHistoryPage";
 export type {SitePage} from "../lib/site-page";
 export default function SiteClient({initialContent,page="home",classId,staticMode=false,basePath="",language="ko"}:{staticMode?:boolean;basePath?:string;initialContent:SiteContent;page?:SitePage;classId?:string;language?:Language}){
  const copy=ui[language];
- const sectionPath=page==="home"?"/":page==="class-detail"&&classId?classUrl(classId):"/"+page;
+ const sectionPath=page==="home"?"/":page==="class-detail"&&classId?classUrl(classId):page==="teacher-history"?teacherHistoryUrl:"/"+page;
  const editor=useSiteEditor(initialContent,staticMode);
  const {current,admin,showLogin}=editor;
  const [introVisible,setIntroVisible]=useState(page==="home");
@@ -42,12 +43,13 @@ export default function SiteClient({initialContent,page="home",classId,staticMod
   <Header {...view} page={page} staticMode={staticMode} basePath={basePath} sectionPath={sectionPath}/>
   {admin&&<EditBar editor={editor}/>}
   <div id="page-content" tabIndex={-1} className={"page-body page-"+page}>
-   {page!=="home"&&<div className="breadcrumb"><SiteLink href="/">{copy.home}</SiteLink><span>/</span>{page==="class-detail"?<><SiteLink href="/classes">{copy.classes}</SiteLink><span>/</span><span>{detail?.name}</span></>:<span>{copy[page]}</span>}</div>}
+   {page!=="home"&&<div className="breadcrumb"><SiteLink href="/">{copy.home}</SiteLink><span>/</span>{page==="class-detail"?<><SiteLink href="/classes">{copy.classes}</SiteLink><span>/</span><span>{detail?.name}</span></>:page==="teacher-history"?<><SiteLink href="/teachers">{copy.teachers}</SiteLink><span>/</span><span>{copy["teacher-history"]}</span></>:<span>{copy[page]}</span>}</div>}
    {page==="resources"&&<Resources basePath={basePath} language={language}/>}
   {page==="home"&&<HomePage {...view}/>}
   {page==="classes"&&<ClassesPage {...view}/>}
   {page==="class-detail"&&<ClassDetailPage {...view} classId={classId}/>}
   {page==="teachers"&&<TeachersPage {...view}/>}
+  {page==="teacher-history"&&<TeacherHistoryPage {...view}/> }
   {page==="gallery"&&<GalleryPage {...view}/>}
   {page==="programs"&&<ProgramsPage {...view}/>}
   {page==="about"&&<AboutPage {...view}/>}

@@ -16,6 +16,7 @@ export function languagePath(base: string, language: Language, path: string) {
 const ko = {
  home: "홈", about: "학교 소개", classes: "한글 수업", teachers: "교직원 소개",
  programs: "방과후 수업", gallery: "학교 사진첩", schedule: "수업·학기 안내", resources: "자료실",
+ "teacher-history": "교사 재직 이력", teacherHistoryIntro: "사랑한글학교의 배움과 성장을 함께 만들어 온 정교사, 보조교사 및 방과후 교사들의 발자취를 기록합니다.",
  admissions: "입학·등록 안내", admissionsIntro: "무료 오전 한글 수업부터 선택형 오후 방과후 수업까지. 2027-2028학년도 등록 방법과 수업료를 확인하세요.", freeMorning: "오전 정규 한글 수업 등록비 무료",
  language: "언어 선택", skipContent: "본문으로 이동", mainMenu: "주 메뉴", menu: "전체 메뉴 열기",
  mobileMenu: "모바일 주 메뉴", menuDescription: "학교와 수업 안내", allClasses: "전체 반 보기",
@@ -41,6 +42,7 @@ export const ui: Record<Language, typeof ko> = {
  en: {
   home: "Home", about: "About", classes: "Korean classes", teachers: "Our team",
   programs: "After-school", gallery: "Photo gallery", schedule: "Schedule", resources: "Resources",
+ "teacher-history": "Teaching staff history", teacherHistoryIntro: "Recognizing the classroom teachers, teaching assistants and after-school instructors who have contributed to learning at Sarang Korean School.",
  admissions: "Admissions", admissionsIntro: "Explore registration for the 2027–2028 school year, including free morning Korean classes and optional afternoon programmes.", freeMorning: "Free registration for regular morning Korean classes",
   language: "Choose a language", skipContent: "Skip to content", mainMenu: "Main menu", menu: "Open menu",
   mobileMenu: "Mobile menu", menuDescription: "School and class information", allClasses: "View all classes",
@@ -64,6 +66,7 @@ export const ui: Record<Language, typeof ko> = {
  fr: {
   home: "Accueil", about: "À propos", classes: "Cours de coréen", teachers: "Notre équipe",
   programs: "Activités parascolaires", gallery: "Galerie photo", schedule: "Horaire", resources: "Ressources",
+ "teacher-history": "Parcours du personnel enseignant", teacherHistoryIntro: "Un hommage aux enseignants, aux aides-enseignants et aux responsables des activités parascolaires qui ont contribué à l’apprentissage à l’École de coréen Sarang.",
  admissions: "Inscription", admissionsIntro: "Renseignez-vous sur les inscriptions pour l’année scolaire 2027-2028 : cours de coréen du matin gratuits et activités parascolaires facultatives.", freeMorning: "Inscription gratuite aux cours réguliers de coréen du matin",
   language: "Choisir la langue", skipContent: "Aller au contenu", mainMenu: "Menu principal", menu: "Ouvrir le menu",
   mobileMenu: "Menu mobile", menuDescription: "Renseignements sur l’école et les cours", allClasses: "Voir tous les cours",
