@@ -8,7 +8,7 @@ const registration=JSON.parse(await readFile(new URL('../config/registration.jso
 const location=JSON.parse(await readFile(new URL('../lib/school-location.json',import.meta.url),'utf8'));
 const afternoon=JSON.parse(await readFile(new URL('../config/afterschool-schedule.json',import.meta.url),'utf8'));
 const languages=['ko','en','fr'];
-const routes=['','about','teachers','gallery','schedule','classes','programs','resources',...data.classes.map(c=>'classes/'+c.id)];
+const routes=['','about','teachers','gallery','schedule','classes','programs','resources','admissions',...data.classes.map(c=>'classes/'+c.id)];
 const expected=languages.flatMap(lang=>routes.map(route=>[lang==='ko'?'':lang,route,'index.html'].filter(Boolean).join('/'))).sort();
 async function list(dir,prefix=''){
  const items=await readdir(join(dir,prefix),{withFileTypes:true});
@@ -46,10 +46,20 @@ for(const file of expected){
  assert.ok(html.includes(location.displayAddress),file+' address');
  assert.ok(unescape(html).includes(location.mapsUrl),file+' map');
  assert.ok(html.includes('"@type":"PostalAddress"'),file+' structured address');
- if(['home','classes','schedule'].includes(props.page)){
-  assert.ok(html.includes('href="'+registration.url+'"'),file+' registration');
+ const admissionsPath=(lang==='ko'?'':'/'+lang)+'/admissions/';
+ assert.ok(html.includes('href="'+admissionsPath+'"'),file+' admissions navigation');
+ if(props.page==='admissions'){
+  assert.ok(html.includes('href="'+registration.url+'"'),file+' application form');
+  assert.ok(html.includes('data-morning-fee="free"')&&html.includes('data-fee-reference="2026-fall"'),file+' confirmed free morning and dated reference fees');
+  assert.ok(html.includes('class="admissions-faq"'),file+' admissions FAQ');
  }
- if(['home','about','schedule','programs'].includes(props.page)){
+ if(props.page==='resources'){
+  for(const id of ['yutnori','admiral-yi','hangeul-party','mock-trial']){
+   const card=html.match(new RegExp('data-resource="'+id+'"[\\s\\S]*?</article>'))?.[0]||'';
+   for(const field of ['purpose','audience','method'])assert.ok(card.includes('data-learning-field="'+field+'"'),file+' '+id+' '+field);
+  }
+ }
+ if(['home','about','schedule','programs','admissions'].includes(props.page)){
   const closureByLanguage={"ko":"학기 중 매월 첫째 주일에는 오후 방과후 수업만 휴강하며, 오전 정규 한글 수업은 정상적으로 진행됩니다.","en":"During the school term, only afternoon programmes are cancelled on the first Sunday of each month. Regular morning Korean classes continue as scheduled.","fr":"Pendant les sessions scolaires, seules les activités parascolaires de l’après-midi sont suspendues le premier dimanche de chaque mois. Les cours réguliers de coréen du matin ont lieu comme prévu."};
   assert.ok(html.includes('data-afterschool-closure="true"'),file+' explicit afternoon-only closure note');
   assert.ok(html.includes(closureByLanguage[lang]),file+' morning classes remain scheduled');
@@ -63,9 +73,12 @@ for(const file of expected){
   const links=[...html.matchAll(/<a class="teacher-linkedin" href="([^"]+)"/g)].map(m=>m[1]);
   const expectedLinks=data.teachers.filter(t=>t.linkedin).map(t=>t.linkedin).sort();
   assert.deepEqual(links.sort(),expectedLinks,file+' professional profile links');
+  assert.ok(!html.includes('<span>LinkedIn</span>'),file+' icon-only LinkedIn links');
   for(const url of expectedLinks)assert.ok(url.startsWith('https://www.linkedin.com/in/'),file+' approved LinkedIn host');
  }
  if(props.page==='about'){
+  assert.ok(html.includes('class="school-history"')||html.includes('section school-history'),file+' documented history');
+  assert.ok(html.includes('https://opengovca.com/charity/889455671RR0001'),file+' history source');
   assert.ok(html.includes('class="about-illustration"'),file+' illustration');
   assert.ok(html.includes('src="/images/sarang-learning-illustration.webp"'),file+' illustration image');
   assert.ok(!html.includes('class="about-mark"'),file+' old icon still present');

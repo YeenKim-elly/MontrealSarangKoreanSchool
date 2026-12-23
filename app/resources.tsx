@@ -3,6 +3,7 @@
 import {useEffect,useRef,useState} from "react";
 import {Dices,Landmark,MessagesSquare,ScrollText} from "lucide-react";
 import {ui,type Language} from "../lib/site-language";
+import {resourceLearning} from "../lib/learning-resources";
 
 const activities = [
  {id:"yutnori", title:"윷놀이", description:"윷을 던지고 말을 움직이는 전통 놀이", href:"/activities/yutnori.html", embed:true, Icon:Dices},
@@ -12,20 +13,6 @@ const activities = [
 ];
 
 type Activity = (typeof activities)[number];
-const translated: Record<"en"|"fr",Record<string,[title:string,description:string]>> = {
- en: {
-  "yutnori": ["Yutnori", "Throw the sticks and move your pieces in this traditional Korean game"],
-  "admiral-yi": ["Admiral Yi Sun-sin", "Explore the turtle ship and the crane-wing formation"],
-  "hangeul-party": ["Hangul Party", "Celebrate Hangul with a classroom quiz"],
-  "mock-trial": ["A Trial of Feelings", "Take on courtroom roles and consider how each character feels"],
- },
- fr: {
-  "yutnori": ["Yutnori", "Lancez les bâtons et déplacez vos pions dans ce jeu traditionnel coréen"],
-  "admiral-yi": ["L’amiral Yi Sun-sin", "Explorez le bateau-tortue et la formation en ailes de grue"],
-  "hangeul-party": ["La fête du hangeul", "Célébrez le hangeul avec un jeu-questionnaire"],
-  "mock-trial": ["Le procès des émotions", "Jouez les rôles d’un procès et explorez les émotions des personnages"],
- },
-};
 
 export default function Resources({basePath,language}:{basePath:string;language:Language}) {
  const [selected,setSelected] = useState<Activity | null>(null);
@@ -43,22 +30,27 @@ export default function Resources({basePath,language}:{basePath:string;language:
   return()=>{document.body.style.overflow=previousOverflow;};
  },[isYutnori]);
  const copy=ui[language];
+ const learning=resourceLearning[language];
  const activityHref=(href:string)=>href.startsWith("/")?basePath.replace(/\/$/,"")+href:href;
 
  return <section className="section resources-section" aria-labelledby="resources-title">
   <div className="section-head left">
-   <h1 id="resources-title">{copy.resources}</h1>
-   <p>{copy.resourcesIntro} {copy.activityLanguage}</p>
+   <span className="kicker">{copy.resources}</span><h1 id="resources-title">{learning.heading}</h1>
+   <p>{learning.intro} {copy.activityLanguage}</p>
   </div>
   <ul className="resource-grid">
    {activities.map(original => {
-    const [title,description]=language==="ko"?[original.title,original.description]:translated[language][original.id];
-    const activity={...original,title,description};
-    const {id,href,embed,Icon} = activity;
+    const educational=learning.activities[original.id as keyof typeof learning.activities];
+    const activity={...original,title:educational.title,description:educational.description};
+    const {id,href,embed,Icon,title,description} = activity;
     return <li key={id}>
+     <article className={"resource-card"+(selected?.id===id?" selected":"")} data-resource={id}>
+      <div className="resource-card-head"><span className="resource-icon"><Icon size={26} aria-hidden="true"/></span><div><span className="resource-category">{educational.category}</span><h2>{title}</h2></div></div>
+      <p className="resource-description">{description}</p>
+      <dl className="resource-learning-details"><div data-learning-field="purpose"><dt>{learning.purpose}</dt><dd>{educational.purpose}</dd></div><div data-learning-field="audience"><dt>{learning.audience}</dt><dd>{educational.audience}</dd></div><div data-learning-field="method"><dt>{learning.method}</dt><dd>{educational.method}</dd></div></dl>
      <a href={activityHref(href)} target="_blank" rel="noopener noreferrer"
-      className={"resource-card"+(selected?.id===id?" selected":"")}
-      aria-current={selected?.id===id?"true":undefined}
+      className="resource-action"
+      aria-current={selected?.id===id?"true":undefined} aria-label={title+" · "+copy.openActivity}
       onClick={event => {
        if (!embed || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
        event.preventDefault();
@@ -66,11 +58,8 @@ export default function Resources({basePath,language}:{basePath:string;language:
        setSelected(activity);
        if(activity.id!=="yutnori")requestAnimationFrame(() => viewerHeading.current?.focus());
       }}>
-      <span className="resource-icon"><Icon size={26} aria-hidden="true"/></span>
-      <strong>{title}</strong>
-      <span className="resource-description">{description}</span>
-      <span className="resource-action">{embed?copy.openActivity:copy.openTab}</span>
-     </a>
+      {embed?copy.openActivity:copy.openTab}<span aria-hidden="true">→</span>
+     </a></article>
     </li>;
    })}
   </ul>
