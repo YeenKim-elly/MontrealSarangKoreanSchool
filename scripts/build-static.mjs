@@ -19,7 +19,7 @@ if(domain)await writeFile(resolve(out,'CNAME'),domain+'\n');
 const {render,data,languagePath,locales,ui,localizeContent}=await import('../.static-render/render.js');
 const template=await readFile(resolve(out,'static/index.html'),'utf8');
 const sections=['about','teachers','gallery','schedule','classes','programs','resources','admissions'];
-const routes=[['','home'],...sections.map(section=>[section,section]),['teachers/history','teacher-history'],...data.classes.map(c=>['classes/'+c.id,'class-detail',c.id])];
+const routes=[['','home'],...sections.map(section=>[section,section]),['teachers/history','teacher-history'],['about/philosophy','philosophy'],...data.classes.map(c=>['classes/'+c.id,'class-detail',c.id])];
 const pageUrl=(language,path)=>origin+languagePath(base,language,path);
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const homeTitles={"ko":"몬트리올 한글학교 | 사랑한글학교","en":"Korean Language School in Montréal | Sarang Korean School","fr":"Cours de coréen à Montréal | École de coréen Sarang"};
@@ -34,7 +34,7 @@ for(const language of locales){
   const url=pageUrl(language,path), classInfo=initialContent.classes.find(c=>c.id===classId);
   const {schoolName,heroText,affiliation,schedule,pageText,aboutText}=initialContent;
   const title=classInfo?`${classInfo.name} · ${classInfo.focus} | ${schoolName}`:page==='home'?homeTitles[language]:`${ui[language][page]} | ${schoolName}`;
-  const description=page==='home'?homeDescriptions[language]:page==='about'?aboutText:(classInfo?.description || pageText?.[page+'Intro'] || (page==='resources'?ui[language].resourcesIntro:page==='admissions'?ui[language].admissionsIntro:page==='teacher-history'?ui[language].teacherHistoryIntro:`${heroText} ${affiliation}. ${schedule}`));
+  const description=page==='home'?homeDescriptions[language]:page==='about'?aboutText:(classInfo?.description || pageText?.[page+'Intro'] || (page==='resources'?ui[language].resourcesIntro:page==='admissions'?ui[language].admissionsIntro:page==='teacher-history'?ui[language].teacherHistoryIntro:page==='philosophy'?ui[language].philosophyIntro:`${heroText} ${affiliation}. ${schedule}`));
   const schema={'@context':'https://schema.org','@type':'EducationalOrganization',name:schoolName,url:pageUrl(language,''),description:homeDescriptions[language],inLanguage:language,logo:origin+base+'logo.png',address:schoolLocation.address,location:{'@type':'Place',name:'Montréal Sarang Church',address:schoolLocation.address,hasMap:schoolLocation.mapsUrl}};
   const alternate=[...locales,'x-default'].map(code=>`<link rel="alternate" hreflang="${code}" href="${pageUrl(code==='x-default'?'ko':code,path)}">`).join('');
   const websiteSchema=page==='home'&&language==='ko'?{'@context':'https://schema.org','@type':'WebSite',name:schoolName,alternateName:siteNames,url:pageUrl('ko','')}:null;
